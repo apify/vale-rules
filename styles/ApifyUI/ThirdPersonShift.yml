@@ -6,11 +6,17 @@ ignorecase: true
 exceptions:
   # Don't fire if "you/your" already appears - prevents "you... pay you" incoherence
   # where the two "you"s refer to different people (user vs developer).
-  - 'a user (?:can|will|should|must|may|could|would)[\s\S]*\byou(?:r)?\b'
-  - '\byou(?:r)?\b[\s\S]*a user (?:can|will|should|must|may|could|would)'
+  # [Yy]: guards with regex syntax compile case-sensitive, so "Your Actor" needs the class.
+  # Trailing \s: Vale skips an alert only when an exception match contains the whole
+  # swap match, and swap keys end with a space ("Users can ").
+  - 'a user (?:can|will|should|must|may|could|would)[\s\S]*\b[Yy]ou(?:r)?\b'
+  - '\b[Yy]ou(?:r)?\b[\s\S]*a user (?:can|will|should|must|may|could|would)\s'
   # Plural "Users will/can..." with "you/your" already present - same incoherence risk
-  - 'Users (?:can|will|should|must|may|could|would)[\s\S]*\byou(?:r)?\b'
-  - '\byou(?:r)?\b[\s\S]*Users (?:can|will|should|must|may|could|would)'
+  - 'Users (?:can|will|should|must|may|could|would)[\s\S]*\b[Yy]ou(?:r)?\b'
+  - '\b[Yy]ou(?:r)?\b[\s\S]*Users (?:can|will|should|must|may|could|would)\s'
+  # "Users can run it/them" after an Actor is named: the users are the Actor's
+  # users, not the reader (creator notifications about delisting).
+  - '\bActors?\b[\s\S]*Users (?:can|will|may) \w+ (?:it|them)\b'
   # Admin context: describing what users of the Actor/platform can do (third-party reference)
   - '(?:If|When|Once) (?:a |the )?user(?:s)?\s+(?:is|are|has|have|creates?|joins?|leaves?|subscribes?|logs?\s+in)'
   # Permissions/access descriptions: "Let users read/write/access" in IAM context
@@ -24,7 +30,9 @@ exceptions:
   # Sentence-start "Users will" = addressing the reader (transforms to "You will").
   # Mid-sentence "...users will" = third-party ("Its users will", "paying users will").
   # Pattern: any lowercase word or possessive immediately before "users" signals context.
-  - '\w+\s+users\s+(?:will|can|must|should|may|could|would|need|won.t|can.t)'
+  - '\w+\s+users\s+(?:will|can|must|should|may|could|would|need|won.t|can.t)\s'
+  # Same after a clause comma: "If changed, users must reauthorize" (admin copy about end users).
+  - '\w+[,;:]\s+users\s+(?:will|can|must|should|may|could|would|need|won.t|can.t)\s'
   - '\w+\s+[Aa]llows? users'
   - '\w+\s+[Ee]nables? users'
 
