@@ -3433,5 +3433,26 @@
     "input": "This is a big improvement for teams.",
     "want": "",
     "rule": "../styles/Apify/NonLocalizableIdioms.yml"
+  },
+  {
+    "name": "RoboticPhrases: flag Don't hesitate to",
+    "format": "md",
+    "input": "Don't hesitate to contact us.",
+    "want": "1:1:ApifyUI.RoboticPhrases:Replace robotic phrase: '' instead of 'Don't hesitate to'.\n",
+    "rule": "../styles/ApifyUI/RoboticPhrases.yml"
+  },
+  {
+    "name": "RoboticPhrases: flag don't hesitate to with a curly apostrophe",
+    "format": "md",
+    "input": "Please don\u2019t hesitate to ask.",
+    "want": "1:8:ApifyUI.RoboticPhrases:Replace robotic phrase: '' instead of 'don\u2019t hesitate to'.\n",
+    "rule": "../styles/ApifyUI/RoboticPhrases.yml"
+  },
+  {
+    "name": "RoboticPhrases: allow a direct instruction",
+    "format": "md",
+    "input": "Contact us with any questions.",
+    "want": "",
+    "rule": "../styles/ApifyUI/RoboticPhrases.yml"
   }
 ]

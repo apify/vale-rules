@@ -152,6 +152,7 @@ swap:
   'in order for': 'for'
   'feel free to': ''
   'do not hesitate to': ''
+  '[Dd]on[\x27’]t hesitate to': ''
   'we just need to': 'we need to'
   'just received a new': 'received a new'
   'seek advice from': 'get advice from'
