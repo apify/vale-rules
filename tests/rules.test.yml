@@ -3377,5 +3377,33 @@
     "input": "It costs $5 a month.",
     "want": "",
     "rule": "../styles/ApifyUI/CurrencyFormat.yml"
+  },
+  {
+    "name": "Spelling: flag a capitalized British form at the start of a sentence",
+    "format": "md",
+    "input": "Whilst it runs, check the logs.",
+    "want": "1:1:Apify.Spelling:Use American spelling: 'while' instead of 'Whilst'.\n",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "Spelling: flag summarise",
+    "format": "md",
+    "input": "We summarise the results.",
+    "want": "1:4:Apify.Spelling:Use American spelling: 'summarize' instead of 'summarise'.\n",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "Spelling: allow British spelling inside a name",
+    "format": "md",
+    "input": "See the National Cyber Security Centre guidance on the Open Government Licence and the Travelling Salesman Problem.",
+    "want": "",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "Spelling: allow American spelling",
+    "format": "md",
+    "input": "While it runs, we summarize the results.",
+    "want": "",
+    "rule": "../styles/Apify/Spelling.yml"
   }
 ]
