@@ -6,6 +6,13 @@ scope:
   - summary
   - heading
 vocab: false
+# Vale checks an exception in one of two ways:
+# - An entry with no whitespace and no \s is tested against the matched word
+#   alone, so it can't see the text around it. '\w+\.com' never matches the
+#   word "amazon", even inside "amazon.com".
+# - An entry containing a space or \s is tested against the surrounding text
+#   and suppresses any match inside it. Vale prefixes these entries with (?-i),
+#   so write (?i:...) for one that must ignore case.
 exceptions:
   # URLs - don't capitalize inside href="https://..." or any URL
   - 'https?://\S+'
@@ -13,14 +20,10 @@ exceptions:
   - "https?://"
   # HTML/XML tags - don't capitalize inside tag attributes or tag names like <githubLink>
   - "<[^>]+>"
-  # Domain names - don't capitalize inside apify.com, github.com etc.
-  - '[a-zA-Z0-9._-]+\.[a-zA-Z]{2,}'
-  # Bare domain references in backticks or with TLD suffix
-  - '\w+\.com'
-  - '\w+\.org'
-  - '\w+\.io'
-  - '\w+\.dev'
-  - '\w+\.net'
+  # Domain names - "amazon.com", "docs.docker.com", "support@mongodb.com".
+  # The lookahead's \s makes Vale check the surrounding text. The TLD list
+  # leaves out .js so "node.js" is still corrected to "Node.js".
+  - '[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|io|dev|ai|app|co|cz|sh|so|me|tech|cloud)(?=\s|[^\w.-]|\.(?:\s|$)|$)'
   # MIME types - lowercase is correct in these contexts
   - "text/html"
   - 'text/\w+'
@@ -38,8 +41,9 @@ exceptions:
   - '\w+\.json\b'
   - "application/json"
   - "content-type"
-  # "the rest" / "rest of" - common English, not the REST acronym
-  - '\bthe rest\b'
+  # "the rest" / "rest of" - common English, not the REST acronym.
+  # (?i:...) so "The rest" at the start of a sentence matches too.
+  - '(?i:\bthe rest\b)'
   - '\brest of\b'
   - '\brest will\b'
   - '\brest are\b'
@@ -52,11 +56,10 @@ exceptions:
   # Slash-prefixed or suffixed "apify" - slug context
   - "apify/"
   - "/apify"
-  # npm package names - hyphenated identifiers like "apify-client", "apify-shared"
-  # and quoted package names like 'apify'. Case-sensitive on npm.
-  # NOTE: patterns with regex metacharacters get case-sensitive 'g' flag.
-  # Use [a-z] to ensure only lowercase forms are guarded (not incorrectly-capitalized ones).
-  - '[a-z]pify-\w+'
+  # Package and repository names with a lowercase "apify" part - "apify-sdk-rs",
+  # "langchain-apify", "n8n-nodes-apify" - so their other parts aren't recased.
+  # (?-i:...) keeps capitalized swaps such as "Apify-client" reported.
+  - '(?-i:(?:[a-z0-9]+-)*apify(?:-[a-z0-9]+)+|(?:[a-z0-9]+-)+apify)(?=\s|[^\w-]|$)'
   - '[.\"]apify[.\"]'
   # Parenthesized actor references - "(apify/web-scraper)"
   - '\(apify/'
