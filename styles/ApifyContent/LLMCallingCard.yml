@@ -3,18 +3,18 @@ message: "LLM calling card '%s'. This phrase signals AI authorship. Rewrite or c
 level: suggestion
 scope: sentence
 tokens:
-  - 'In today..s digital age'
-  - 'In today..s fast-paced world'
+  # [\x27’] matches a straight or curly apostrophe
+  - 'In today[\x27’]s (?:[\w-]+ ){0,3}(?:world|landscape|market|era|age|environment)'
   - 'In the ever-evolving'
   - 'In an era where'
   - 'In the realm of'
   - 'Navigate the complexities'
   - 'rich tapestry'
-  - 'Let..s unpack'
+  - 'Let[\x27’]s unpack'
   - 'This is where it gets interesting'
   - 'Without further ado'
-  - 'Let..s dive in'
-  - 'Let..s get started'
+  - 'Let[\x27’]s dive in'
+  - 'Let[\x27’]s get started'
   - 'deep dive'
   - 'the future looks bright'
   - 'exciting times'

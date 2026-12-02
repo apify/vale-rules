@@ -3335,5 +3335,33 @@
     "input": "Install the Apify-client package.",
     "want": "1:13:Apify.Brands:Use the correct brand name or casing: 'apify-client' instead of 'Apify-client'.\n",
     "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "LLMCallingCard: flag In today's with a straight apostrophe",
+    "format": "md",
+    "input": "In today's fast-paced world, data matters.",
+    "want": "1:1:ApifyContent.LLMCallingCard:LLM calling card 'In today's fast-paced world'. This phrase signals AI authorship. Rewrite or cut.\n",
+    "rule": "../styles/ApifyContent/LLMCallingCard.yml"
+  },
+  {
+    "name": "LLMCallingCard: flag In today's with a curly apostrophe and three modifiers",
+    "format": "md",
+    "input": "In today\u2019s rapidly evolving digital landscape, data matters.",
+    "want": "1:1:ApifyContent.LLMCallingCard:LLM calling card 'In today\u2019s rapidly evolving digital landscape'. This phrase signals AI authorship. Rewrite or cut.\n",
+    "rule": "../styles/ApifyContent/LLMCallingCard.yml"
+  },
+  {
+    "name": "LLMCallingCard: flag Let's unpack",
+    "format": "md",
+    "input": "Let's unpack the results.",
+    "want": "1:1:ApifyContent.LLMCallingCard:LLM calling card 'Let's unpack'. This phrase signals AI authorship. Rewrite or cut.\n",
+    "rule": "../styles/ApifyContent/LLMCallingCard.yml"
+  },
+  {
+    "name": "LLMCallingCard: allow In today's with a concrete noun",
+    "format": "md",
+    "input": "In today's update, we fixed the proxy bug. Let's look at the logs.",
+    "want": "",
+    "rule": "../styles/ApifyContent/LLMCallingCard.yml"
   }
 ]
