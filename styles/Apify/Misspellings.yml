@@ -1,0 +1,16 @@
+extends: spelling
+level: warning
+message: "Check the spelling of '%s'."
+# Word list, one per line. A lowercase entry also accepts the capitalized form; a capitalized entry does not accept lowercase.
+ignore: Apify/Misspellings.accept.txt
+filters:
+  # camelCase, PascalCase, and snake_case identifiers
+  - '[a-z]+[A-Z]\w*'
+  - '[A-Z][a-z]+[A-Z]\w*'
+  - '\w+_\w+'
+  # Acronyms and their plurals or possessives: API, URLs, CAPTCHAs, SDK's
+  - "[A-Z]{2,}(?:s|'s)?"
+  # Possessives of proper nouns: Apify's, Crawlee's
+  - "[A-Z]\\w+'s"
+  # Tokens with digits: v2, h1, base64
+  - '\w*\d\w*'
