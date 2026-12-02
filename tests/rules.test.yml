@@ -3363,5 +3363,19 @@
     "input": "In today's update, we fixed the proxy bug. Let's look at the logs.",
     "want": "",
     "rule": "../styles/ApifyContent/LLMCallingCard.yml"
+  },
+  {
+    "name": "CurrencyFormat: flag a one-digit amount before the symbol",
+    "format": "md",
+    "input": "It costs 5$ a month.",
+    "want": "1:10:ApifyUI.CurrencyFormat:Currency format: '5$': put the currency symbol before the amount ($49, not 49$).\n",
+    "rule": "../styles/ApifyUI/CurrencyFormat.yml"
+  },
+  {
+    "name": "CurrencyFormat: allow the symbol before a one-digit amount",
+    "format": "md",
+    "input": "It costs $5 a month.",
+    "want": "",
+    "rule": "../styles/ApifyUI/CurrencyFormat.yml"
   }
 ]
