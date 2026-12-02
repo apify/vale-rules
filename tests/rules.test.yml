@@ -3405,5 +3405,19 @@
     "input": "While it runs, we summarize the results.",
     "want": "",
     "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "ActorNameArticle: The E-commerce Scraping Tool extracts product data.",
+    "format": "md",
+    "input": "The E-commerce Scraping Tool extracts product data.",
+    "want": "1:1:Apify.ActorNameArticle:Drop 'the' before an Actor name: 'The E-commerce Scraping Tool'. Treat Actor names as proper nouns.\n",
+    "rule": "../styles/Apify/ActorNameArticle.yml"
+  },
+  {
+    "name": "ActorNameArticle: The Snipping Tool is useful.",
+    "format": "md",
+    "input": "The Snipping Tool is useful.",
+    "want": "",
+    "rule": "../styles/Apify/ActorNameArticle.yml"
   }
 ]
