@@ -3888,5 +3888,26 @@
     "input": "```text\nWe're glad you're getting so much value from Apify.\n```",
     "want": "",
     "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PerformativeEmotion: flag sad to see you go",
+    "format": "md",
+    "input": "We're sad to see you go.",
+    "want": "1:7:ApifyUI.PerformativeEmotion:Performative emotion: 'sad to see you go': state the consequence factually instead of editorializing.\n",
+    "rule": "../styles/ApifyUI/PerformativeEmotion.yml"
+  },
+  {
+    "name": "PerformativeEmotion: flag sorry to see you go",
+    "format": "md",
+    "input": "Sorry to see you go. Your account will be deleted in 30 days.",
+    "want": "1:1:ApifyUI.PerformativeEmotion:Performative emotion: 'Sorry to see you go': state the consequence factually instead of editorializing.\n",
+    "rule": "../styles/ApifyUI/PerformativeEmotion.yml"
+  },
+  {
+    "name": "PerformativeEmotion: allow see you without a farewell",
+    "format": "md",
+    "input": "Sorry, we can't find that Actor. See your runs to go back.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PerformativeEmotion.yml"
   }
 ]
