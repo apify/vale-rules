@@ -3454,5 +3454,27 @@
     "input": "Contact us with any questions.",
     "want": "",
     "rule": "../styles/ApifyUI/RoboticPhrases.yml"
+  },
+  {
+    "name": "Brands: flag names moved from TechnologyNames",
+    "format": "md",
+    "input": "We use python, N8n, and Chat GPT. Install node.js first.",
+    "want": "1:8:Apify.Brands:Use the correct brand name or casing: 'Python' instead of 'python'.\n1:16:Apify.Brands:Use the correct brand name or casing: 'n8n' instead of 'N8n'.\n1:25:Apify.Brands:Use the correct brand name or casing: 'ChatGPT' instead of 'Chat GPT'.\n1:43:Apify.Brands:Use the correct brand name or casing: 'Node.js' instead of 'node.js'.\n",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: allow technology names in domains and package names",
+    "format": "md",
+    "input": "See python.org, nodejs.org, n8n.io, and the crawlee-python package.",
+    "want": "",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Retired TechnologyNames rule: one alert for Github",
+    "format": "md",
+    "input": "We host the code on Github.",
+    "absent": [
+      "Apify.TechnologyNames"
+    ]
   }
 ]
