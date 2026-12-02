@@ -3419,5 +3419,19 @@
     "input": "The Snipping Tool is useful.",
     "want": "",
     "rule": "../styles/Apify/ActorNameArticle.yml"
+  },
+  {
+    "name": "NonLocalizableIdioms: flag hyphenated game-changer",
+    "format": "md",
+    "input": "This is a game-changer for teams.",
+    "want": "1:11:Apify.NonLocalizableIdioms:Non-localizable idiom: 'improvement' instead of 'game-changer'. Use plain language that translates cleanly.\n",
+    "rule": "../styles/Apify/NonLocalizableIdioms.yml"
+  },
+  {
+    "name": "NonLocalizableIdioms: allow plain language",
+    "format": "md",
+    "input": "This is a big improvement for teams.",
+    "want": "",
+    "rule": "../styles/Apify/NonLocalizableIdioms.yml"
   }
 ]
