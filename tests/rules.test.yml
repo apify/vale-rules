@@ -3279,5 +3279,61 @@
       "Apify.LatinAbbreviations",
       "Apify.RepeatedExampleIntroducer"
     ]
+  },
+  {
+    "name": "flag a misspelled word",
+    "format": "md",
+    "input": "We recieved the webhook after the run ended.",
+    "want": "1:4:Apify.Misspellings:Check the spelling of 'recieved'.\n",
+    "rule": "../styles/Apify/Misspellings.yml"
+  },
+  {
+    "name": "flag only the misspelled line",
+    "format": "md",
+    "input": "The run finished.\n\nThe datset is empty.",
+    "want": "3:5:Apify.Misspellings:Check the spelling of 'datset'.\n",
+    "rule": "../styles/Apify/Misspellings.yml"
+  },
+  {
+    "name": "allow accepted Apify and partner terms",
+    "format": "md",
+    "input": "Crawlee and Keboola both support actorization.",
+    "want": "",
+    "rule": "../styles/Apify/Misspellings.yml"
+  },
+  {
+    "name": "allow identifiers in prose",
+    "format": "md",
+    "input": "Set maxItems and start_urls before you call SessionPool.",
+    "want": "",
+    "rule": "../styles/Apify/Misspellings.yml"
+  },
+  {
+    "name": "allow acronyms and their plurals",
+    "format": "md",
+    "input": "The API returns URLs and solves CAPTCHAs.",
+    "want": "",
+    "rule": "../styles/Apify/Misspellings.yml"
+  },
+  {
+    "name": "allow possessives of proper nouns",
+    "format": "md",
+    "input": "Use Apify's scheduler with Crawlee's router.",
+    "want": "",
+    "rule": "../styles/Apify/Misspellings.yml"
+  },
+  {
+    "name": "allow tokens with digits",
+    "format": "md",
+    "input": "Encode the value as base64 for the v2 endpoint.",
+    "want": "",
+    "rule": "../styles/Apify/Misspellings.yml"
+  },
+  {
+    "name": "ignore misspellings inside inline code",
+    "format": "md",
+    "input": "Run `recieve` to fetch the item.",
+    "want": "",
+    "rule": "../styles/Apify/Misspellings.yml"
   }
 ]
