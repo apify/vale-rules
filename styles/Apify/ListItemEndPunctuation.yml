@@ -1,0 +1,9 @@
+# Lists in any audience. The style guide says never to end a list item with a
+# comma or semicolon: end it with a period, or with nothing.
+extends: existence
+level: warning
+message: "List item ends with '%s'. End it with a period, or with nothing."
+scope: list
+nonword: true
+tokens:
+  - '[,;](?=[ \t]*$)'

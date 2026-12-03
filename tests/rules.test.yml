@@ -3279,5 +3279,19 @@
       "Apify.LatinAbbreviations",
       "Apify.RepeatedExampleIntroducer"
     ]
+  },
+  {
+    "name": "ListItemEndPunctuation: flag list items ending in a comma or semicolon",
+    "format": "md",
+    "input": "Before you start:\n\n- Install Node.js,\n- Create an account;\n- Run the Actor",
+    "want": "3:18:Apify.ListItemEndPunctuation:List item ends with ','. End it with a period, or with nothing.\n4:20:Apify.ListItemEndPunctuation:List item ends with ';'. End it with a period, or with nothing.\n",
+    "rule": "../styles/Apify/ListItemEndPunctuation.yml"
+  },
+  {
+    "name": "ListItemEndPunctuation: allow list items ending in a period or nothing",
+    "format": "md",
+    "input": "Before you start:\n\n- Install Node.js\n- Create an account.",
+    "want": "",
+    "rule": "../styles/Apify/ListItemEndPunctuation.yml"
   }
 ]
