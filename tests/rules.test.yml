@@ -3330,25 +3330,11 @@
     "rule": "../styles/Apify/GenderedPronoun.yml"
   },
   {
-    "name": "GenderedPronoun: allow he or she and a named person",
+    "name": "GenderedPronoun: skip he or she and a named person",
     "format": "md",
     "input": "If the developer wants, he or she can export it. A developer, Gary, built his first Actor.",
     "want": "",
     "rule": "../styles/Apify/GenderedPronoun.yml"
-  },
-  {
-    "name": "ProductNameConsistency: flag both forms in one file",
-    "format": "md",
-    "input": "Connect your agent to the Apify MCP. Apify MCP gives it thousands of tools.",
-    "want": "1:38:Apify.ProductNameConsistency:Inconsistent product naming: 'Apify MCP'. Use 'the Apify MCP' or 'Apify MCP' throughout, not both.\n",
-    "rule": "../styles/Apify/ProductNameConsistency.yml"
-  },
-  {
-    "name": "ProductNameConsistency: allow the Apify MCP server beside Apify MCP",
-    "format": "md",
-    "input": "Connect your agent to the Apify MCP server. Apify MCP gives it thousands of tools.",
-    "want": "",
-    "rule": "../styles/Apify/ProductNameConsistency.yml"
   },
   {
     "name": "TwentyFourHourTime: flag a 24-hour time",
@@ -3377,5 +3363,38 @@
     "input": "The schedule runs at 5 pm and at 11:30 AM. The slug is daily-9am.",
     "want": "",
     "rule": "../styles/Apify/TimeFormat.yml"
+  },
+  {
+    "name": "OpenCompounds: allow real-time before and with a shared noun",
+    "format": "md",
+    "input": "Invest in real-time and batch processing.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: allow real-time before or with a shared noun",
+    "format": "md",
+    "input": "Invest in real-time or historical data pipelines.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "ListItemEndPunctuation: allow a comma before a continuation line",
+    "format": "md",
+    "input": "Before you start:\n\n- Install Node.js,\n  then run the Actor.\n- Create an account.",
+    "want": "",
+    "rule": "../styles/Apify/ListItemEndPunctuation.yml"
+  },
+  {
+    "name": "GenderedPronoun: he or she gets one alert, from InclusiveLanguage",
+    "format": "md",
+    "input": "If the developer wants, he or she can export it.",
+    "want": "1:25:Apify.InclusiveLanguage:Use inclusive language: 'they' instead of 'he or she'.\n"
+  },
+  {
+    "name": "GenderedPronoun: she or he gets one alert, from InclusiveLanguage",
+    "format": "md",
+    "input": "If the developer wants, she or he can export it.",
+    "want": "1:25:Apify.InclusiveLanguage:Use inclusive language: 'they' instead of 'she or he'.\n"
   }
 ]

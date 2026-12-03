@@ -1,8 +1,8 @@
 # Any audience. The style guide leaves a compound open when it isn't modifying
 # a noun: "in real time", not "in real-time". Flagged only before punctuation,
 # the end of a sentence, or a word that can't be the noun it modifies, so
-# "in real-time data pipelines" passes, and so does a pair of modifiers such as
-# "in real-time, market-wide visibility".
+# "in real-time data pipelines" passes, and so do paired modifiers such as
+# "in real-time, market-wide visibility" and "in real-time and batch processing".
 extends: substitution
 message: "Don't hyphenate this phrase when no noun follows: '%s' instead of '%s'."
 level: warning
@@ -10,4 +10,4 @@ ignorecase: true
 nonword: true
 scope: sentence
 swap:
-  '\bin real-time(?![ \t]*,[ \t]*\w+-\w)(?=$|[^\w-]*$|[ \t]*[.,;:!?)]|[ \t]+(?:and|or|to|for|with|without|so|when|while|if|as|by|from|on|at|using|via|because|instead|rather|across)\b)': in real time
+  '\bin real-time(?![ \t]*,[ \t]*\w+-\w)(?=$|[^\w-]*$|[ \t]*[.,;:!?)]|[ \t]+(?:to|for|with|without|so|when|while|if|as|by|from|on|at|using|via|because|instead|rather|across)\b)': in real time

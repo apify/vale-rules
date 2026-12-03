@@ -1,9 +1,10 @@
 # Lists in any audience. The style guide says never to end a list item with a
-# comma or semicolon: end it with a period, or with nothing.
+# comma or semicolon: end it with a period, or with nothing. Checks the end of
+# the whole item, so a comma before a continuation line passes.
 extends: existence
 level: warning
 message: "List item ends with '%s'. End it with a period, or with nothing."
 scope: list
 nonword: true
 tokens:
-  - '[,;](?=[ \t]*$)'
+  - '[,;](?=[ \t]*\z)'
