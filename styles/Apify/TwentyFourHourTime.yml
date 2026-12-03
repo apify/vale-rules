@@ -1,0 +1,12 @@
+# Any audience. The style guide asks for the 12-hour clock because some US
+# readers don't follow 17:00, with an exception for emails to people in
+# Europe. Matches only hours that must be on the 24-hour clock (00-09 with a
+# leading zero, or 13-23), so "11:30" passes. Skips times with seconds or
+# AM/PM, and timestamps such as "2026-11-02T11:00:00+01:00". A suggestion,
+# given the exception and times quoted in UTC.
+extends: existence
+message: "Use the 12-hour clock: '%s' (for example, 8 am or 3:30 pm)."
+level: suggestion
+nonword: true
+tokens:
+  - '(?<![T+\-:\d])\b(?:0\d|1[3-9]|2[0-3]):[0-5]\d\b(?!:\d|[ \t]?(?:[AaPp]\.?[Mm]\b))'

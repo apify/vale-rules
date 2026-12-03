@@ -3349,5 +3349,33 @@
     "input": "Connect your agent to the Apify MCP server. Apify MCP gives it thousands of tools.",
     "want": "",
     "rule": "../styles/Apify/ProductNameConsistency.yml"
+  },
+  {
+    "name": "TwentyFourHourTime: flag a 24-hour time",
+    "format": "md",
+    "input": "The run starts at 17:00 every day.",
+    "want": "1:19:Apify.TwentyFourHourTime:Use the 12-hour clock: '17:00' (for example, 8 am or 3:30 pm).\n",
+    "rule": "../styles/Apify/TwentyFourHourTime.yml"
+  },
+  {
+    "name": "TwentyFourHourTime: allow 12-hour times, seconds, and timestamps",
+    "format": "md",
+    "input": "The run starts at 11:30 or 09:00 AM. It finished at 08:36:12, as 2026-11-02T11:00:00+01:00 shows.",
+    "want": "",
+    "rule": "../styles/Apify/TwentyFourHourTime.yml"
+  },
+  {
+    "name": "TimeFormat: flag a missing space and periods in am and pm",
+    "format": "md",
+    "input": "The schedule runs at 5pm and at 9 a.m.",
+    "want": "1:22:Apify.TimeFormat:Time format: '5pm'. Put a space before am or pm, and no periods: '5 pm' or '11:30 AM'.\n1:33:Apify.TimeFormat:Time format: '9 a.m.'. Put a space before am or pm, and no periods: '5 pm' or '11:30 AM'.\n",
+    "rule": "../styles/Apify/TimeFormat.yml"
+  },
+  {
+    "name": "TimeFormat: allow 5 pm, 11:30 AM, and a slug",
+    "format": "md",
+    "input": "The schedule runs at 5 pm and at 11:30 AM. The slug is daily-9am.",
+    "want": "",
+    "rule": "../styles/Apify/TimeFormat.yml"
   }
 ]
