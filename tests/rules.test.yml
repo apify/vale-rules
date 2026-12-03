@@ -3476,5 +3476,19 @@
     "absent": [
       "Apify.TechnologyNames"
     ]
+  },
+  {
+    "name": "Spelling: allow Opt-in as a modifier",
+    "format": "md",
+    "input": "Opt-in notifications are disabled.",
+    "want": "",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "Spelling: allow Opted-out as a modifier",
+    "format": "md",
+    "input": "Opted-out users receive no emails.",
+    "want": "",
+    "rule": "../styles/Apify/Spelling.yml"
   }
 ]
