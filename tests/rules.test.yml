@@ -3335,5 +3335,19 @@
     "input": "If the developer wants, he or she can export it. A developer, Gary, built his first Actor.",
     "want": "",
     "rule": "../styles/Apify/GenderedPronoun.yml"
+  },
+  {
+    "name": "ProductNameConsistency: flag both forms in one file",
+    "format": "md",
+    "input": "Connect your agent to the Apify MCP. Apify MCP gives it thousands of tools.",
+    "want": "1:38:Apify.ProductNameConsistency:Inconsistent product naming: 'Apify MCP'. Use 'the Apify MCP' or 'Apify MCP' throughout, not both.\n",
+    "rule": "../styles/Apify/ProductNameConsistency.yml"
+  },
+  {
+    "name": "ProductNameConsistency: allow the Apify MCP server beside Apify MCP",
+    "format": "md",
+    "input": "Connect your agent to the Apify MCP server. Apify MCP gives it thousands of tools.",
+    "want": "",
+    "rule": "../styles/Apify/ProductNameConsistency.yml"
   }
 ]
