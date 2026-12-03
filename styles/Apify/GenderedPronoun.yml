@@ -1,0 +1,12 @@
+# Any audience. The style guide uses "they" and "their" for a person who isn't
+# named, and allows "he or she" as a fallback, so "he or she", "him or her"
+# and "his or hers" pass. To stay off named people in profiles and case
+# studies, the person word must follow "the", "each", "every", "any" or
+# "your", with no capitalized word before the pronoun.
+extends: existence
+message: "Gendered pronoun for an unnamed person: '%s'. Use 'they' or 'their'."
+level: suggestion
+scope: sentence
+nonword: true
+tokens:
+  - '\b(?:[Tt]he|[Ee]ach|[Ee]very|[Aa]ny|[Yy]our)[ \t]+(?:user|developer|customer|analyst|reader|admin|engineer|manager|marketer|owner|person|writer|client)\b(?:(?![A-Z])[^.!?]){0,80}?(?:\b(?:he|him|his|himself)\b(?![ \t]+or[ \t]+(?:she|her|hers|herself)\b)|(?<!\b(?:he|him|his)[ \t]+or[ \t]+)\b(?:she|her|hers|herself)\b)'

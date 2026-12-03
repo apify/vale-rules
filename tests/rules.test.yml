@@ -3321,5 +3321,19 @@
     "input": "Build in real-time data pipelines, or rely on real-time, market-wide visibility.",
     "want": "",
     "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "GenderedPronoun: flag he for an unnamed user",
+    "format": "md",
+    "input": "When the user logs in, his dashboard opens.",
+    "want": "1:6:Apify.GenderedPronoun:Gendered pronoun for an unnamed person: 'the user logs in, his'. Use 'they' or 'their'.\n",
+    "rule": "../styles/Apify/GenderedPronoun.yml"
+  },
+  {
+    "name": "GenderedPronoun: allow he or she and a named person",
+    "format": "md",
+    "input": "If the developer wants, he or she can export it. A developer, Gary, built his first Actor.",
+    "want": "",
+    "rule": "../styles/Apify/GenderedPronoun.yml"
   }
 ]
