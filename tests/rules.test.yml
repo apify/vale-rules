@@ -3293,5 +3293,33 @@
     "input": "Before you start:\n\n- Install Node.js\n- Create an account.",
     "want": "",
     "rule": "../styles/Apify/ListItemEndPunctuation.yml"
+  },
+  {
+    "name": "CompoundModifiers: flag an open compound before a noun",
+    "format": "md",
+    "input": "The Actor streams real time data to your app.",
+    "want": "1:19:Apify.CompoundModifiers:Hyphenate the compound modifier before a noun: 'real-time' instead of 'real time'.\n",
+    "rule": "../styles/Apify/CompoundModifiers.yml"
+  },
+  {
+    "name": "CompoundModifiers: allow real time used as a noun",
+    "format": "md",
+    "input": "The Actor returns data in real time. He started putting real time into it.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundModifiers.yml"
+  },
+  {
+    "name": "OpenCompounds: flag in real-time with no noun after it",
+    "format": "md",
+    "input": "The Actor processes data in real-time, so you can act on it.",
+    "want": "1:26:Apify.OpenCompounds:Don't hyphenate this phrase when no noun follows: 'in real time' instead of 'in real-time'.\n",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: allow in real-time before a noun or a paired modifier",
+    "format": "md",
+    "input": "Build in real-time data pipelines, or rely on real-time, market-wide visibility.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
   }
 ]
