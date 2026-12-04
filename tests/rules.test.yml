@@ -3279,5 +3279,117 @@
       "Apify.LatinAbbreviations",
       "Apify.RepeatedExampleIntroducer"
     ]
+  },
+  {
+    "name": "MissingWords: flag allows to without an object",
+    "format": "md",
+    "input": "The site allows to specify the price in cents.",
+    "want": "1:10:Apify.MissingWords:A word is missing: 'allows you to' instead of 'allows to'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: flag a missing article before Actor",
+    "format": "md",
+    "input": "The store works by enabling Actor to save the results.",
+    "want": "1:20:Apify.MissingWords:A word is missing: 'enabling the Actor' instead of 'enabling Actor'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: flag a missing article in here are few",
+    "format": "md",
+    "input": "Here are few examples of this pattern.",
+    "want": "1:1:Apify.MissingWords:A word is missing: 'Here are a few' instead of 'Here are few'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: allow complete phrases and the Actor or task compound",
+    "format": "md",
+    "input": "The site allows you to specify the price. Start Actor or task runs from any trigger. Use a running Actor to test it.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "WrongWords: flag then used for than",
+    "format": "md",
+    "input": "This method is more then enough for small sites.",
+    "want": "1:16:Apify.WrongWords:Use 'more than' instead of 'more then'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag less with a countable plural",
+    "format": "md",
+    "input": "The crawler uses less resources on smaller pages.",
+    "want": "1:18:Apify.WrongWords:Use 'fewer' instead of 'less'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag login used as a verb",
+    "format": "md",
+    "input": "You need to login to your Apify account.",
+    "want": "1:10:Apify.WrongWords:Use 'to log in' instead of 'to login'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag a hyphenated web compound",
+    "format": "md",
+    "input": "Open the web-interface to see the runs.",
+    "want": "1:10:Apify.WrongWords:Use 'web interface' instead of 'web-interface'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: allow nouns, possessives, and the Console label",
+    "format": "md",
+    "input": "Check your scraping setup and its best uses. Choose the Pay per event option. The crawler uses less memory.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "IntroComma: flag a sentence adverb without a comma",
+    "format": "md",
+    "input": "Unfortunately the new server rejects the request.",
+    "want": "1:1:Apify.IntroComma:Add a comma after the opener 'Unfortunately'.\n",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow openers with a comma or a phrase",
+    "format": "md",
+    "input": "Unfortunately, the server rejects it. Luckily for us, there is another way.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "CommaThen: flag a comma splice with then",
+    "format": "md",
+    "input": "The function takes the input, then outputs a file.",
+    "want": "1:29:Apify.CommaThen:Use ', and then' to join two actions, or start a new sentence.\n",
+    "rule": "../styles/Apify/CommaThen.yml"
+  },
+  {
+    "name": "CommaThen: allow conditionals and step instructions",
+    "format": "md",
+    "input": "If the run fails, then restarts are automatic. Open the page, then click Save.",
+    "want": "",
+    "rule": "../styles/Apify/CommaThen.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: flag a plural subject with a singular verb",
+    "format": "md",
+    "input": "Typically, datasets comprises results from web scraping.",
+    "want": "1:1:Apify.SubjectVerbAgreement:Check subject-verb agreement in 'Typically, datasets comprises'.\n",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: flag how many with a singular verb",
+    "format": "md",
+    "input": "Find out how many products is on the listing page.",
+    "want": "1:10:Apify.SubjectVerbAgreement:Check subject-verb agreement in 'how many products is'.\n",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: allow gerund subjects and nouns after of",
+    "format": "md",
+    "input": "Crawling websites is a fairly simple process. The list of pages is short.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
   }
 ]

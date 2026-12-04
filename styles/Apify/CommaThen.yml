@@ -1,0 +1,10 @@
+extends: existence
+level: warning
+message: "Use ', and then' to join two actions, or start a new sentence."
+# Applies to docs, UI, and content. ", then" joining two verb phrases is a comma splice:
+# "It takes the input, then outputs a file." Conditionals ("If X, then Y") and step
+# instructions ("Open X, then click Y") are fine, so only third-person and -ing verbs match.
+scope: sentence
+nonword: true
+tokens:
+  - '(?<!\b(?:[Ii]f|[Ww]hen|[Oo]nce|[Aa]fter|[Ww]henever|[Uu]nless|[Ss]ince|[Ff]irst|[Aa]nd|[Ww]hile|[Bb]efore)\b.*), then(?= (?:returns|pushes|pushing|outputs|changes|manipulates|runs|saves|sends|calls|opens|uses|adds|passes|stores|loads|creates|extracts|exports|processes|parses|checks|updates|starts|restarts|returning|outputting|saving|sending)\b)'

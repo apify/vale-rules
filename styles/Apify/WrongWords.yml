@@ -1,0 +1,47 @@
+extends: substitution
+level: warning
+message: "Use '%s' instead of '%s'."
+# Applies to docs, UI, and content. Real words in the wrong place pass a spelling check,
+# so each pattern names the context that makes the word wrong.
+ignorecase: true
+swap:
+  # Typos that are real words.
+  thee: the
+  morn: more
+  withing: within
+
+  # Confused pairs.
+  '(more|less|rather|other|better|worse|faster|slower|greater|fewer|higher|lower|larger|smaller|longer|shorter|easier|harder|cheaper|sooner|later) then': '$1 than'
+  'your (going to|trying to|looking for|able to|welcome|not)\b': "you're $1"
+  'their (is|are|was|were) ': 'there $1 '
+  'there own': 'their own'
+  "it's own": 'its own'
+  'its (a|an|the|not|been)\b': "it's $1"
+  '(is|are|was|were|be|been) to (long|short|big|small|slow|fast|large|many|much|few|high|low|late|early)\b': '$1 too $2'
+  '(will|to|you|can|could|may|might|not|would) loose\b': '$1 lose'
+  '(take|takes|took|taking) affect': '$1 effect'
+  'side affect': 'side effect'
+  '(could|should|would|must|might) of': '$1 have'
+  alot: a lot
+  'can not': cannot
+  'per say': per se
+  '(wise|vise)[- ]versa': vice versa
+  'similar to as': similar to
+  'as opposed from': as opposed to
+  '(seem|seems|seemed) as an?\b': '$1 like a'
+
+  # "less" with a plural you can count.
+  'less(?= (?:(?:runtime|API|HTTP|proxy|platform|compute|network|failed) )?(?:requests|resources|errors|results|pages|items|runs|Actors|proxies|lines|steps|tokens|users|credits|events|calls|retries|records|files|rows|fields|bugs|problems|issues|options|features|clicks|servers|browsers|tabs|sessions|dependencies|URLs|datasets|tasks)\b)': 'fewer'
+
+  # The noun is one word. The verb is two.
+  '(to|can|will|you|should|must|please) setup(?= (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 set up'
+  '(to|can|will|you|should|must|please) login(?= (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 log in'
+  '(to|can|will|you|should|must|please) logout(?= (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 log out'
+  '(to|can|will|you|should|must|please) signup(?= (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 sign up'
+  '(to|can|will|you|should|must|please) backup(?= (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 back up'
+
+  # Compounds. Hyphenate "pay per event" only before the noun it describes: the Console label is "Pay per event".
+  'pay per (event|result|usage)(?= (?:Actor|Actors|pricing|model|mode|monetization|scraper|scrapers|basis)\b)': 'pay-per-$1'
+  '(?<![/\w-])web-(app|apps|interface|page|pages|site|sites)(?![\w-])': 'web $1'
+  'first hand': firsthand
+  'browser-fingerprint': 'browser fingerprint'

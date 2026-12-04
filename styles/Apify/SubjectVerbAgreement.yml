@@ -1,0 +1,12 @@
+extends: existence
+level: warning
+message: "Check subject-verb agreement in '%s'."
+# Applies to docs, UI, and content. Matches only where the plural noun opens the sentence
+# as its subject. A gerund subject ("Scraping pages is fast") takes a singular verb, and so
+# does a noun after "of" ("a list of pages is"), so both are skipped.
+ignorecase: false
+nonword: true
+scope: sentence
+tokens:
+  - '\b[Hh]ow many [a-z]+ (?:is|was|has)\b'
+  - '^(?:(?:The|These|Those|All|Most|Many|Some|Our|Your|Typically,|Usually,) )?(?:(?!\w+ing\b|(?:of|for|in|on|with|to|from|by|per|about|between)\b)[a-z-]+ ){0,2}(?:assertions|endpoints|datasets|Actors|links|pages|results|requests|proxies|browsers|scrapers|crawlers|websites|APIs|tools|items|runs|tasks|users) (?:comes|tells|responds|comprises|means|sinks|is|has|was|does|returns|uses|needs|provides|allows|contains|includes)\b'
