@@ -56,3 +56,24 @@ swap:
   # "lets" for "let's" after a comma and before a bare verb.
   # "lets go" can instead mean releasing something ("lets go of the lock").
   ', lets (diverge|see|look|start|take|begin|move|dive|say|get|try|use|create|build|run|add|check)\b': ", let's $1"
+
+  # Nouns with no plural form. "codes" is flagged only where it means program
+  # code, since "status codes" and "error codes" are valid.
+  '\binformations\b': information
+  '\bfeedbacks\b': feedback
+  '\bsoftwares\b': software
+  '\bhardwares\b': hardware
+  '\badvices\b': advice
+  '\bequipments\b': equipment
+  '\bdocumentations\b': documentation
+  '\b(scraper|scraping|source|programming|program|JavaScript|Python) codes\b': '$1 code'
+
+  # Fixed phrases with the wrong preposition or an extra one.
+  # "depends of course on" is valid, so "of course" is skipped.
+  '\bin the internet\b': on the internet
+  '\b(depend|depends|depended|depending) (?:of(?! course\b)|from)\b': '$1 on'
+  '\b(consist|consists|consisted|consisting) from\b': '$1 of'
+  '\b(discuss|discusses|discussed|discussing) about\b': '$1'
+  '\bdespite of\b': despite
+  '\bregardless to\b': regardless of
+  '\bby using of\b': by using

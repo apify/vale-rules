@@ -4326,5 +4326,61 @@
     "input": "She had not finished.",
     "want": "1:5:Apify.Contractions:Use the contraction: 'hadn't' instead of 'had not'.\n",
     "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "WrongWords: flag a plural of an uncountable noun",
+    "format": "md",
+    "input": "The page shows informations about the run.",
+    "want": "1:16:Apify.WrongWords:Use 'information' instead of 'informations'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag codes for program code",
+    "format": "md",
+    "input": "Web scrapers run on scraper codes that you write.",
+    "want": "1:21:Apify.WrongWords:Use 'scraper code' instead of 'scraper codes'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: allow countable codes",
+    "format": "md",
+    "input": "The API returns status codes and error codes.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag a wrong preposition after depends",
+    "format": "md",
+    "input": "The price depends from the plan.",
+    "want": "1:11:Apify.WrongWords:Use 'depends on' instead of 'depends from'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag an extra preposition after despite",
+    "format": "md",
+    "input": "The run finished despite of the timeout.",
+    "want": "1:18:Apify.WrongWords:Use 'despite' instead of 'despite of'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: allow depends of course and correct prepositions",
+    "format": "md",
+    "input": "The price depends on the plan. It depends of course on the size. We discuss pricing below.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: flag a plural verb after a singular subject with of",
+    "format": "md",
+    "input": "The state of our commits are put into the same record.",
+    "want": "1:1:Apify.SubjectVerbAgreement:Check subject-verb agreement in 'The state of our commits are'.\n",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: allow plural quantifiers with of",
+    "format": "md",
+    "input": "The state of our commits is stored. A number of the runs are slow. The rest of the items are ready.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
   }
 ]
