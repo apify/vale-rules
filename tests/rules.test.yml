@@ -3279,5 +3279,1108 @@
       "Apify.LatinAbbreviations",
       "Apify.RepeatedExampleIntroducer"
     ]
+  },
+  {
+    "name": "MissingWords: flag allows to without an object",
+    "format": "md",
+    "input": "The site allows to specify the price in cents.",
+    "want": "1:10:Apify.MissingWords:A word is missing: 'allows you to specify' instead of 'allows to specify'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: flag a missing article before Actor",
+    "format": "md",
+    "input": "The store works by enabling Actor to save the results.",
+    "want": "1:20:Apify.MissingWords:A word is missing: 'enabling the Actor to' instead of 'enabling Actor to'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve few as a valid quantifier",
+    "format": "md",
+    "input": "There are few options left.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: allow complete phrases and the Actor or task compound",
+    "format": "md",
+    "input": "The site allows you to specify the price. Start Actor or task runs from any trigger. Use a running Actor to test it.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "WrongWords: flag then used for than",
+    "format": "md",
+    "input": "This method is more then enough for small sites.",
+    "want": "1:16:Apify.WrongWords:Use 'more than enough' instead of 'more then enough'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag less with a countable plural",
+    "format": "md",
+    "input": "The crawler uses less resources on smaller pages.",
+    "want": "1:18:Apify.WrongWords:Use 'fewer' instead of 'less'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag login used as a verb",
+    "format": "md",
+    "input": "You need to login to your Apify account.",
+    "want": "1:10:Apify.WrongWords:Use 'to log in to' instead of 'to login to'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: allow nouns, possessives, and the Console label",
+    "format": "md",
+    "input": "Check your scraping setup and its best uses. Choose the Pay per event option. The crawler uses less memory.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "IntroComma: flag a sentence adverb without a comma",
+    "format": "md",
+    "input": "Unfortunately the new server rejects the request.",
+    "want": "1:1:Apify.IntroComma:Add a comma after the opener 'Unfortunately'.\n",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow openers with a comma or a phrase",
+    "format": "md",
+    "input": "Unfortunately, the server rejects it. Luckily for us, there is another way.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "CommaThen: review a valid shared-subject sequence",
+    "format": "md",
+    "input": "The function takes the input, then outputs a file.",
+    "want": "1:29:Apify.CommaThen:Review the sequence around ', then'. Consider 'and then' or separate sentences if that makes the steps clearer.\n",
+    "rule": "../styles/Apify/CommaThen.yml"
+  },
+  {
+    "name": "CommaThen: allow conditionals and step instructions",
+    "format": "md",
+    "input": "If the run fails, then restarts are automatic. Open the page, then click Save.",
+    "want": "",
+    "rule": "../styles/Apify/CommaThen.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: flag a plural subject with a singular verb",
+    "format": "md",
+    "input": "Typically, datasets comprises results from web scraping.",
+    "want": "1:1:Apify.SubjectVerbAgreement:Check subject-verb agreement in 'Typically, datasets comprises'.\n",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: allow a question with a singular subject",
+    "format": "md",
+    "input": "How many pages is the limit?",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: allow gerund subjects and nouns after of",
+    "format": "md",
+    "input": "Crawling websites is a fairly simple process. The list of pages is short.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "MissingWords: preserve little more than",
+    "format": "md",
+    "input": "The Actor is little more than a wrapper.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve a number as the subject",
+    "format": "md",
+    "input": "If a number appears, refresh the page.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve compound runs",
+    "format": "md",
+    "input": "Start Actor builds and task runs.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve larger words",
+    "format": "md",
+    "input": "The runtime needs extractor data.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve code",
+    "format": "md",
+    "input": "`The site allows to specify the price.`",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: negative missing object",
+    "format": "md",
+    "input": "The site doesn't allow to specify the price.",
+    "want": "1:10:Apify.MissingWords:A word is missing: 'doesn't allow you to specify' instead of 'doesn't allow to specify'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: missing infinitive",
+    "format": "md",
+    "input": "You need extract data.",
+    "want": "1:5:Apify.MissingWords:A word is missing: 'need to extract data' instead of 'need extract data'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: Actor run article",
+    "format": "md",
+    "input": "You can abort Actor run.",
+    "want": "1:9:Apify.MissingWords:A word is missing: 'abort the Actor run' instead of 'abort Actor run'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: Actor article before punctuation",
+    "format": "md",
+    "input": "You can start Actor.",
+    "want": "1:9:Apify.MissingWords:A word is missing: 'start the Actor.' instead of 'start Actor.'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: enable missing object",
+    "format": "md",
+    "input": "The tool enables to configure the request.",
+    "want": "1:10:Apify.MissingWords:A word is missing: 'enables you to configure' instead of 'enables to configure'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve of course",
+    "format": "md",
+    "input": "This could of course fail.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve of necessity",
+    "format": "md",
+    "input": "This must of necessity use a proxy.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve temporal then",
+    "format": "md",
+    "input": "The service was faster then.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve later then",
+    "format": "md",
+    "input": "You can try again later then.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve hyphenated modifier",
+    "format": "md",
+    "input": "Your not-so-secret API key is exposed.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve nouns",
+    "format": "md",
+    "input": "The login screen shows your setup options.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve larger words",
+    "format": "md",
+    "input": "The morning report includes a thesaurus link.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve code",
+    "format": "md",
+    "input": "`You need to login to your account.`",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: modal of before participle",
+    "format": "md",
+    "input": "This could of failed.",
+    "want": "1:6:Apify.WrongWords:Use 'could have failed' instead of 'could of failed'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: numeric comparison",
+    "format": "md",
+    "input": "The run costs more then 10 credits.",
+    "want": "1:15:Apify.WrongWords:Use 'more than 10' instead of 'more then 10'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: your not before a verb",
+    "format": "md",
+    "input": "You said your not ready.",
+    "want": "1:10:Apify.WrongWords:Use 'you're not' instead of 'your not'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: setup as a verb",
+    "format": "md",
+    "input": "You can setup the Actor.",
+    "want": "1:5:Apify.WrongWords:Use 'can set up the' instead of 'can setup the'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: logout as a verb",
+    "format": "md",
+    "input": "You can logout again.",
+    "want": "1:5:Apify.WrongWords:Use 'can log out again' instead of 'can logout again'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: signup as a verb",
+    "format": "md",
+    "input": "You can signup for an account.",
+    "want": "1:5:Apify.WrongWords:Use 'can sign up for' instead of 'can signup for'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: backup as a verb",
+    "format": "md",
+    "input": "You can backup your files.",
+    "want": "1:5:Apify.WrongWords:Use 'can back up your' instead of 'can backup your'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: login before punctuation",
+    "format": "md",
+    "input": "You can login.",
+    "want": "1:5:Apify.WrongWords:Use 'can log in.' instead of 'can login.'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: allow interrogative has",
+    "format": "md",
+    "input": "How many users has this Actor helped?",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: allow plural agreement",
+    "format": "md",
+    "input": "The datasets contain records.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: allow quoted code",
+    "format": "md",
+    "input": "`The datasets contains records.`",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: retain a direct plural subject",
+    "format": "md",
+    "input": "The datasets contains records.",
+    "want": "1:1:Apify.SubjectVerbAgreement:Check subject-verb agreement in 'The datasets contains'.\n",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "IntroComma: allow integrated finally",
+    "format": "md",
+    "input": "Finally we can export the results.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow temporal meanwhile",
+    "format": "md",
+    "input": "Meanwhile the Actor keeps running.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow with that",
+    "format": "md",
+    "input": "With that we can export the results.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow code",
+    "format": "md",
+    "input": "`Unfortunately the server rejects it.`",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "CommaThen: allow code",
+    "format": "md",
+    "input": "`The function takes the input, then outputs a file.`",
+    "want": "",
+    "rule": "../styles/Apify/CommaThen.yml"
+  },
+  {
+    "name": "CommaThen: allow an explicit conjunction",
+    "format": "md",
+    "input": "The function takes the input and then outputs a file.",
+    "want": "",
+    "rule": "../styles/Apify/CommaThen.yml"
+  },
+  {
+    "name": "CommaThen: review gerund sequence without calling it an error",
+    "format": "md",
+    "input": "It works by fetching data, then returning the results.",
+    "want": "1:26:Apify.CommaThen:Review the sequence around ', then'. Consider 'and then' or separate sentences if that makes the steps clearer.\n",
+    "rule": "../styles/Apify/CommaThen.yml"
+  },
+  {
+    "name": "MissingWords: leave an unsupported quantifier error to review",
+    "format": "md",
+    "input": "Websites using rate limiting don't allow to more than ten requests.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve a pointer pronoun after hover",
+    "format": "md",
+    "input": "Move the mouse pointer to the button. Hover it over the button.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: allow hover with a preposition",
+    "format": "md",
+    "input": "Hover the cursor over the element. Hover over the link.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingArticles: flag a bare noun after a verb",
+    "format": "md",
+    "input": "After you push Actor to Apify, open Console.",
+    "want": "1:11:Apify.MissingArticles:Add an article before the noun in 'push Actor'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: flag a bare URL after a verb",
+    "format": "md",
+    "input": "That means we could construct URL for each page.",
+    "want": "1:21:Apify.MissingArticles:Add an article before the noun in 'construct URL'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow nouns with a determiner",
+    "format": "md",
+    "input": "Use the integration on an Actor or saved task to receive emails. Open the page in a browser.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: leave verbs that MissingWords covers",
+    "format": "md",
+    "input": "The store works by enabling Actor to save the results.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow code",
+    "format": "md",
+    "input": "`After you push Actor to Apify, open Console.`",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "IntroComma: flag an opening phrase without a comma",
+    "format": "md",
+    "input": "After installing you should see the prompt.",
+    "want": "1:1:Apify.IntroComma:Add a comma after the opener 'After installing'.\n",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow an opening phrase with an object",
+    "format": "md",
+    "input": "After installing the package, you should see the prompt. When scraping, you need a proxy.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "MissingArticles: allow page to page",
+    "format": "md",
+    "input": "The crawler moves page to page.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow repeated noun phrases",
+    "format": "md",
+    "input": "The model generates token by token. The crawler advances page by page.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow modified Actor noun",
+    "format": "md",
+    "input": "A web scraping Actor might have tasks for each use case.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow a landing page",
+    "format": "md",
+    "input": "Each task gets its own standalone landing page on the website.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow a templates page",
+    "format": "md",
+    "input": "Visit the Apify templates page for alternatives.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow a named page",
+    "format": "md",
+    "input": "You see an Access denied page if the request is blocked.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow an adjective before page",
+    "format": "md",
+    "input": "We use an already open page in a browser.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow a determiner before the operation",
+    "format": "md",
+    "input": "Use the existing webhook for this step.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow a plural object",
+    "format": "md",
+    "input": "We open pages in a browser.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: flag sentence-start push",
+    "format": "md",
+    "input": "Push Actor to Apify.",
+    "want": "1:1:Apify.MissingArticles:Add an article before the noun in 'Push Actor'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: flag sentence-start open",
+    "format": "md",
+    "input": "Open page in a browser.",
+    "want": "1:1:Apify.MissingArticles:Add an article before the noun in 'Open page'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: flag another noun after start",
+    "format": "md",
+    "input": "We start dataset with a header.",
+    "want": "1:4:Apify.MissingArticles:Add an article before the noun in 'start dataset'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: flag another noun after create",
+    "format": "md",
+    "input": "You can create webhook for the Actor.",
+    "want": "1:9:Apify.MissingArticles:Add an article before the noun in 'create webhook'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: retain a real docs phrase",
+    "format": "md",
+    "input": "Use this option to view dataset in Apify Console.",
+    "want": "1:20:Apify.MissingArticles:Add an article before the noun in 'view dataset'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingWords: allow a qualified pointer",
+    "format": "md",
+    "input": "Hover the large cursor over the link.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: allow a pronoun with an adjective",
+    "format": "md",
+    "input": "Move the pointer to the menu. Hover it there.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: leave an ambiguous hover target to review",
+    "format": "md",
+    "input": "Hover it to confirm the region it covers.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: retain an Actor article with a finite verb",
+    "format": "md",
+    "input": "Dynamic memory allows Actor to adjust its allocation.",
+    "want": "1:16:Apify.MissingWords:A word is missing: 'allows the Actor to' instead of 'allows Actor to'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "IntroComma: allow a pronoun as object",
+    "format": "md",
+    "input": "After following you, we reached the page.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow an object clause",
+    "format": "md",
+    "input": "After learning you can export, we tested the feature.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow an object followed by a verb",
+    "format": "md",
+    "input": "After seeing you work, we changed the plan.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow an object after updating",
+    "format": "md",
+    "input": "After updating you about the release, we sent the notes.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow a comma after the action",
+    "format": "md",
+    "input": "After installing, you should see the prompt.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow a pointer instruction in code",
+    "format": "md",
+    "input": "`After installing you should see the prompt.`",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: retain a setup action before a subject",
+    "format": "md",
+    "input": "After compiling you can start the Actor.",
+    "want": "1:1:Apify.IntroComma:Add a comma after the opener 'After compiling'.\n",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "Article ownership: Actor stays with MissingWords",
+    "format": "md",
+    "input": "We start Actor with a header.",
+    "want": "1:4:Apify.MissingWords:A word is missing: 'start the Actor with' instead of 'start Actor with'.\n"
+  },
+  {
+    "name": "Article ownership: dataset stays with MissingArticles",
+    "format": "md",
+    "input": "We start dataset with a header.",
+    "want": "1:4:Apify.MissingArticles:Add an article before the noun in 'start dataset'.\n"
+  },
+  {
+    "name": "MissingArticles: preserve emphasized interface names",
+    "format": "md",
+    "input": "Open **Dataset** in the sidebar. Open **Actor** in the menu.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: preserve emphasized HTML labels",
+    "format": "html",
+    "input": "<p>Open <strong>Dataset</strong> in the sidebar.</p>",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: preserve a metadata label",
+    "format": "md",
+    "input": "---\ntitle: Open Dataset in the sidebar\n---\n\nUse the page.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: read plain HTML instructions",
+    "format": "html",
+    "input": "<p>Open page in a browser.</p>",
+    "want": "1:4:Apify.MissingArticles:Add an article before the noun in 'Open page'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingWords: flag a missing of after advantage",
+    "format": "md",
+    "input": "Use the API to take advantage the features it has to offer.",
+    "want": "1:16:Apify.MissingWords:A word is missing: 'take advantage of the' instead of 'take advantage the'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: leave example commands without an article",
+    "format": "md",
+    "input": "Try another command, e.g. run with debug logging.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: allow an article or a plural after e.g.",
+    "format": "md",
+    "input": "Use a storage, e.g., a dataset with a schema. Some resources, e.g., runs with errors, are kept longer. Take advantage of the API.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "WrongWords: flag often times",
+    "format": "md",
+    "input": "Often times, these features are hidden.",
+    "want": "1:1:Apify.WrongWords:Use 'Oftentimes' instead of 'Often times'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag you for your before a noun",
+    "format": "md",
+    "input": "This method ensures that you Actor has all the necessary files.",
+    "want": "1:26:Apify.WrongWords:Use 'your Actor has' instead of 'you Actor has'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag lets for let us after a comma",
+    "format": "md",
+    "input": "Before the practical side of things, lets diverge with an analogy.",
+    "want": "1:36:Apify.WrongWords:Use ', let's diverge' instead of ', lets diverge'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag a stray the before all the",
+    "format": "md",
+    "input": "Wait until the all the requests finish.",
+    "want": "1:12:Apify.WrongWords:Use 'all the' instead of 'the all the'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: allow you as an object and lets as a verb",
+    "format": "md",
+    "input": "The table shows you Actor runs and gives you dataset items. This option lets you run the Actor, and it lets users see the results.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "CommaSpacing: flag a space before a comma",
+    "format": "md",
+    "input": "Learn the world of web scraping , and how you can use it.",
+    "want": "1:31:Apify.CommaSpacing:Fix the spacing around the comma in 'g ,'.\n",
+    "rule": "../styles/Apify/CommaSpacing.yml"
+  },
+  {
+    "name": "CommaSpacing: flag a missing space after a comma",
+    "format": "md",
+    "input": "To get familiar with the Apify SDK,you can refer to the docs.",
+    "want": "1:33:Apify.CommaSpacing:Fix the spacing around the comma in 'DK,'.\n",
+    "rule": "../styles/Apify/CommaSpacing.yml"
+  },
+  {
+    "name": "CommaSpacing: allow numbers and normal commas",
+    "format": "md",
+    "input": "The run fetched 1,000 pages, and it finished early.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSpacing.yml"
+  },
+  {
+    "name": "WrongWords: preserve dataset statistics as an object",
+    "format": "md",
+    "input": "The dashboard shows you dataset statistics.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve Actor performance as an object",
+    "format": "md",
+    "input": "The table shows you Actor performance.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve API token management as an object",
+    "format": "md",
+    "input": "This gives you API token management.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve object modifiers",
+    "format": "md",
+    "input": "The panel shows you Actor status and dataset statistics.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve lets go as a verb",
+    "format": "md",
+    "input": "The scheduler releases the resource, lets go of the lock, and stops.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve lets go without of",
+    "format": "md",
+    "input": "The process locks the file, lets go, and exits.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag a possessive after into",
+    "format": "md",
+    "input": "Copy the files into you Actor source directory.",
+    "want": "1:16:Apify.WrongWords:Use 'into your Actor' instead of 'into you Actor'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag a possessive after inside",
+    "format": "md",
+    "input": "Store the results inside you dataset.",
+    "want": "1:19:Apify.WrongWords:Use 'inside your dataset' instead of 'inside you dataset'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag a possessive before an auxiliary",
+    "format": "md",
+    "input": "Make sure you dataset is ready.",
+    "want": "1:11:Apify.WrongWords:Use 'your dataset is' instead of 'you dataset is'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve a build command after e.g.",
+    "format": "md",
+    "input": "Try another command, e.g. build with a clean cache.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve a run command after i.e.",
+    "format": "md",
+    "input": "Use debug mode, i.e. run with debug logging.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve normal abbreviation punctuation",
+    "format": "md",
+    "input": "Use a dataset, e.g. a dataset with a schema.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "Example ownership: no conflicting comma after adding an article",
+    "format": "md",
+    "input": "Use a dataset, e.g. a dataset with a schema.",
+    "absent": [
+      "Apify.MissingWords",
+      "Apify.NoCommaAfterEg"
+    ]
+  },
+  {
+    "name": "CommaSpacing: preserve inline code",
+    "format": "md",
+    "input": "`foo,bar` and `files , and` are literal examples.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSpacing.yml"
+  },
+  {
+    "name": "CommaSpacing: preserve fenced code",
+    "format": "md",
+    "input": "```js\nconst values = [foo,bar];\n```",
+    "want": "",
+    "rule": "../styles/Apify/CommaSpacing.yml"
+  },
+  {
+    "name": "CommaSpacing: preserve HTML code",
+    "format": "html",
+    "input": "<p><code>foo,bar</code> is a code example.</p>",
+    "want": "",
+    "rule": "../styles/Apify/CommaSpacing.yml"
+  },
+  {
+    "name": "WrongWords: leave can not to Contractions",
+    "format": "md",
+    "input": "You can not run the Actor without a token. You can not only meet other developers but also take on projects.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "Contractions: retain ordinary can not",
+    "format": "md",
+    "input": "You can not run the Actor without a token.",
+    "want": "1:5:Apify.Contractions:Use the contraction: 'can't' instead of 'can not'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve can not only",
+    "format": "md",
+    "input": "You can not only meet other developers but also take on projects.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve a wrapped only phrase",
+    "format": "md",
+    "input": "You can not\nonly meet other developers but also take on projects.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve emphasized only",
+    "format": "md",
+    "input": "You can not **only** meet other developers but also take on projects.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: still flag a nearby negation",
+    "format": "md",
+    "input": "You can not only meet other developers but also collaborate. You can not run without a token.",
+    "want": "1:66:Apify.Contractions:Use the contraction: 'can't' instead of 'can not'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contraction ownership: preserve can not only across the package",
+    "format": "md",
+    "input": "You can not only meet other developers but also take on projects.",
+    "absent": [
+      "Apify.Contractions",
+      "Apify.WrongWords"
+    ]
+  },
+  {
+    "name": "Contractions: flag I have before a participle with an object",
+    "format": "md",
+    "input": "I have asked the team for a trial.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: skip have as a main verb",
+    "format": "md",
+    "input": "I have a scored set of drafts, and I have to run them.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve just one question",
+    "format": "md",
+    "input": "I have just one question.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve possessive not only",
+    "format": "md",
+    "input": "I have not only a draft but also a published version.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve an adjective ending in ed",
+    "format": "md",
+    "input": "I have red hair.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve limited access",
+    "format": "md",
+    "input": "I have limited access to the API.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve already before a noun",
+    "format": "md",
+    "input": "I have already a draft.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: leave an irregular participle to review",
+    "format": "md",
+    "input": "I have seen the results.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: leave an unanchored participle to review",
+    "format": "md",
+    "input": "I have asked support for a trial.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve a code example",
+    "format": "md",
+    "input": "`I have asked the team for a trial.`",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain have been",
+    "format": "md",
+    "input": "I have been working on the Actor.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain just before a clear participle",
+    "format": "md",
+    "input": "I have just finished the run.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain already before a clear participle",
+    "format": "md",
+    "input": "I have already saved the results.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain never before a clear participle",
+    "format": "md",
+    "input": "I have never used this Actor.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain not before a clear participle",
+    "format": "md",
+    "input": "I have not tested it.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain a verb instead of an adjective",
+    "format": "md",
+    "input": "I have limited the API access.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contraction ownership: preserve main-verb have across the package",
+    "format": "md",
+    "input": "I have just one question. I have not only a draft but also a published version. I have limited access to the API.",
+    "absent": [
+      "Apify.Contractions",
+      "Apify.WrongWords"
+    ]
+  },
+  {
+    "name": "Contractions: preserve has not only",
+    "format": "md",
+    "input": "She has not only a draft but also a published version.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve had not only",
+    "format": "md",
+    "input": "She had not only a draft but also a published version.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain ordinary have not",
+    "format": "md",
+    "input": "We have not finished.",
+    "want": "1:4:Apify.Contractions:Use the contraction: 'haven't' instead of 'have not'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain ordinary has not",
+    "format": "md",
+    "input": "She has not finished.",
+    "want": "1:5:Apify.Contractions:Use the contraction: 'hasn't' instead of 'has not'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain ordinary had not",
+    "format": "md",
+    "input": "She had not finished.",
+    "want": "1:5:Apify.Contractions:Use the contraction: 'hadn't' instead of 'had not'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "WrongWords: flag a plural of an uncountable noun",
+    "format": "md",
+    "input": "The page shows informations about the run.",
+    "want": "1:16:Apify.WrongWords:Use 'information' instead of 'informations'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag codes for program code",
+    "format": "md",
+    "input": "Web scrapers run on scraper codes that you write.",
+    "want": "1:21:Apify.WrongWords:Use 'scraper code' instead of 'scraper codes'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: allow countable codes",
+    "format": "md",
+    "input": "The API returns status codes and error codes.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag a wrong preposition after depends",
+    "format": "md",
+    "input": "The price depends from the plan.",
+    "want": "1:11:Apify.WrongWords:Use 'depends on' instead of 'depends from'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag an extra preposition after despite",
+    "format": "md",
+    "input": "The run finished despite of the timeout.",
+    "want": "1:18:Apify.WrongWords:Use 'despite' instead of 'despite of'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: allow depends of course and correct prepositions",
+    "format": "md",
+    "input": "The price depends on the plan. It depends of course on the size. We discuss pricing below.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: flag a plural verb after a singular subject with of",
+    "format": "md",
+    "input": "The state of our commits are put into the same record.",
+    "want": "1:1:Apify.SubjectVerbAgreement:Check subject-verb agreement in 'The state of our commits are'.\n",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: allow plural quantifiers with of",
+    "format": "md",
+    "input": "The state of our commits is stored. A number of the runs are slow. The rest of the items are ready.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
   }
 ]

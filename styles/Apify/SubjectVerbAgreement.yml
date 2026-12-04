@@ -1,0 +1,18 @@
+extends: existence
+level: warning
+message: "Check subject-verb agreement in '%s'."
+# Applies to docs, UI, and content. Matches only where the plural noun opens the sentence
+# as its subject. A gerund subject ("Scraping pages is fast") takes a singular verb, and so
+# does a noun after "of" ("a list of pages is"), so both are skipped.
+ignorecase: false
+nonword: true
+scope: sentence
+tokens:
+  # Questions such as "How many pages is the limit?" have a singular subject.
+  # A bare "how many" phrase does not establish subject-verb agreement.
+  - '^(?:(?:The|These|Those|All|Most|Many|Some|Our|Your|Typically,|Usually,) )?(?:(?!\w+ing\b|(?:of|for|in|on|with|to|from|by|per|about|between)\b)[a-z-]+ ){0,2}(?:assertions|endpoints|datasets|Actors|links|pages|results|requests|proxies|browsers|scrapers|crawlers|websites|APIs|tools|items|runs|tasks|users) (?:comes|tells|responds|comprises|means|sinks|is|has|was|does|returns|uses|needs|provides|allows|contains|includes)\b'
+  # A singular noun, "of", a plural noun, then a plural verb: "The state of our
+  # commits are". "A number of" and "the rest of" take a plural verb, so they
+  # are not listed. Only the start of a sentence is checked, since "the cost of
+  # X and the price of Y are" is a plural subject.
+  - '^(?:The|This) (?:state|status|list|set|result|output|value|name|type|size|format|order|content|purpose|goal|use|structure|quality|cost|price|length|source) of (?:(?:the|our|your|these|those|all|its|their) )?(?:[a-zA-Z]+ )?[a-z]+s (?:are|were|have)\b'

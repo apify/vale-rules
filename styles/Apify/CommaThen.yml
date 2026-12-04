@@ -1,0 +1,11 @@
+extends: existence
+level: suggestion
+message: "Review the sequence around '%s'. Consider 'and then' or separate sentences if that makes the steps clearer."
+# Applies to docs, UI, and content. Editorial review only: shared-subject
+# sequences such as "It takes the input, then outputs a file" are valid.
+# Do not label them comma splices or attach an automatic edit. Conditionals
+# and short step instructions stay outside this suggestion.
+scope: sentence
+nonword: true
+tokens:
+  - '(?<!\b(?:[Ii]f|[Ww]hen|[Oo]nce|[Aa]fter|[Ww]henever|[Uu]nless|[Ss]ince|[Ff]irst|[Aa]nd|[Ww]hile|[Bb]efore)\b.*), then(?= (?:returns|pushes|pushing|outputs|changes|manipulates|runs|saves|sends|calls|opens|uses|adds|passes|stores|loads|creates|extracts|exports|processes|parses|checks|updates|starts|restarts|returning|outputting|saving|sending)\b)'
