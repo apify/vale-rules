@@ -4326,5 +4326,201 @@
     "input": "She had not finished.",
     "want": "1:5:Apify.Contractions:Use the contraction: 'hadn't' instead of 'had not'.\n",
     "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "WrongWords: flag a plural of an uncountable noun",
+    "format": "md",
+    "input": "The page shows informations about the run.",
+    "want": "1:16:Apify.WrongWords:Use 'information' instead of 'informations'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve codes as identifiers",
+    "format": "md",
+    "input": "These program codes identify the courses.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: allow countable codes",
+    "format": "md",
+    "input": "The API returns status codes and error codes.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag a wrong preposition after depends",
+    "format": "md",
+    "input": "The price depends from the plan.",
+    "want": "1:11:Apify.WrongWords:Use 'depends on' instead of 'depends from'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag an extra preposition after despite",
+    "format": "md",
+    "input": "The run finished despite of the timeout.",
+    "want": "1:18:Apify.WrongWords:Use 'despite' instead of 'despite of'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: allow depends of course and correct prepositions",
+    "format": "md",
+    "input": "The price depends on the plan. It depends of course on the size. We discuss pricing below.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: flag a plural verb after a singular subject with of",
+    "format": "md",
+    "input": "The state of our commits are put into the same record.",
+    "want": "1:1:Apify.SubjectVerbAgreement:Check subject-verb agreement in 'The state of our commits are'.\n",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: allow plural quantifiers with of",
+    "format": "md",
+    "input": "The state of our commits is stored. A number of the runs are slow. The rest of the items are ready.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: preserve a relative clause after pages",
+    "format": "md",
+    "input": "The set of pages users have visited is saved.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: preserve a relative clause after tasks",
+    "format": "md",
+    "input": "The list of tasks users have completed is long.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: preserve an explicit relative clause",
+    "format": "md",
+    "input": "The list of users who have access is short.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: preserve coordinated heads",
+    "format": "md",
+    "input": "The cost of requests and the price of proxies are linked.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: preserve correct singular agreement",
+    "format": "md",
+    "input": "The state of our commits is stored.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: leave compound objects to review",
+    "format": "md",
+    "input": "The list of API endpoints are available.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: preserve code for an of phrase",
+    "format": "md",
+    "input": "`The state of our commits are stored.`",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: retain a singular head with were",
+    "format": "md",
+    "input": "The list of tasks were saved.",
+    "want": "1:1:Apify.SubjectVerbAgreement:Check subject-verb agreement in 'The list of tasks were'.\n",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: retain a singular head with have",
+    "format": "md",
+    "input": "The set of pages have changed.",
+    "want": "1:1:Apify.SubjectVerbAgreement:Check subject-verb agreement in 'The set of pages have'.\n",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "WrongWords: preserve Internet Archive",
+    "format": "md",
+    "input": "The file is stored in the Internet Archive.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve internet as a modifier",
+    "format": "md",
+    "input": "The value is stored in the internet field.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve a fronted object of discuss",
+    "format": "md",
+    "input": "There is nothing to discuss about the API.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve a question object of discuss",
+    "format": "md",
+    "input": "What did you discuss about the API?",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve source identifiers",
+    "format": "md",
+    "input": "These source codes identify where the requests came from.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve status identifiers",
+    "format": "md",
+    "input": "The API returns status codes and error codes.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: retain mass noun softwares",
+    "format": "md",
+    "input": "The list contains softwares.",
+    "want": "1:19:Apify.WrongWords:Use 'software' instead of 'softwares'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: retain mass noun hardwares",
+    "format": "md",
+    "input": "The list contains hardwares.",
+    "want": "1:19:Apify.WrongWords:Use 'hardware' instead of 'hardwares'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: retain mass noun equipments",
+    "format": "md",
+    "input": "The list contains equipments.",
+    "want": "1:19:Apify.WrongWords:Use 'equipment' instead of 'equipments'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: retain fixed phrase consists from",
+    "format": "md",
+    "input": "This consists from the input.",
+    "want": "1:6:Apify.WrongWords:Use 'consists of' instead of 'consists from'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: retain fixed phrase regardless to",
+    "format": "md",
+    "input": "It runs regardless to the input.",
+    "want": "1:9:Apify.WrongWords:Use 'regardless of' instead of 'regardless to'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
   }
 ]
