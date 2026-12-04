@@ -399,5 +399,11 @@
     "rule": "Apify.CommaSpacing",
     "count": 1,
     "noReplacement": true
+  },
+  {
+    "name": "Contractions: retain ordinary can not",
+    "rule": "Apify.Contractions",
+    "count": 1,
+    "noReplacement": true
   }
 ]

@@ -28,7 +28,6 @@ swap:
   # "could of course" or "must of necessity".
   '\b(could|should|would|must|might) of (been|done|had|made|seen|known|used|run|saved|sent|taken|given|gone|found|started|finished|failed|worked|helped)\b': '$1 have $2'
   '\balot\b': a lot
-  '\bcan not\b': cannot
   '\bper say\b': per se
   '\b(wise|vise)[- ]versa\b': vice versa
   '\bsimilar to as\b': similar to

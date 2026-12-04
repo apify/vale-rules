@@ -4119,5 +4119,56 @@
     "input": "<p><code>foo,bar</code> is a code example.</p>",
     "want": "",
     "rule": "../styles/Apify/CommaSpacing.yml"
+  },
+  {
+    "name": "WrongWords: leave can not to Contractions",
+    "format": "md",
+    "input": "You can not run the Actor without a token. You can not only meet other developers but also take on projects.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "Contractions: retain ordinary can not",
+    "format": "md",
+    "input": "You can not run the Actor without a token.",
+    "want": "1:5:Apify.Contractions:Use the contraction: 'can't' instead of 'can not'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve can not only",
+    "format": "md",
+    "input": "You can not only meet other developers but also take on projects.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve a wrapped only phrase",
+    "format": "md",
+    "input": "You can not\nonly meet other developers but also take on projects.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve emphasized only",
+    "format": "md",
+    "input": "You can not **only** meet other developers but also take on projects.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: still flag a nearby negation",
+    "format": "md",
+    "input": "You can not only meet other developers but also collaborate. You can not run without a token.",
+    "want": "1:66:Apify.Contractions:Use the contraction: 'can't' instead of 'can not'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contraction ownership: preserve can not only across the package",
+    "format": "md",
+    "input": "You can not only meet other developers but also take on projects.",
+    "absent": [
+      "Apify.Contractions",
+      "Apify.WrongWords"
+    ]
   }
 ]
