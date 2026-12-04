@@ -5,18 +5,19 @@ message: "A word is missing: '%s' instead of '%s'."
 # that editors fixed by hand in the apify-docs history. Patterns need a fixed anchor,
 # so a missing article in free text stays out of scope.
 ignorecase: false
+nonword: true
 swap:
   # "allows to do" needs an object: "allows you to do".
-  '(allows?|enables?|permits?) to(?= (?!be\b)[a-z]+)': '$1 you to'
-  "(doesn't|don't|does not|do not) (allow|enable|permit) to(?= [a-z]+)": '$1 $2 you to'
+  # Match a supported verb, not a quantifier such as "more". Consume it so
+  # older Vale versions can replay captures against the matched text.
+  "\\b((?:(?:doesn't|don't|does not|do not) )?(?:allows?|enables?|permits?)) to (access|add|build|change|configure|create|define|download|edit|export|extract|fetch|filter|find|get|install|load|make|provide|read|remove|run|save|scrape|select|send|set|specify|start|store|update|upload|use|view)\\b": '$1 you to $2'
 
   # Missing article.
-  '([Hh]ere|[Tt]here) are few': '$1 are a few'
-  '(is|are|was|gets?) little more': '$1 a little more'
-  'a (lot|couple|bunch|number|variety)(?= (?!of\b)[a-z]+s\b)': 'a $1 of'
+  # "few", "little more", and "a number" can be complete phrases. Do not
+  # infer a missing article or preposition from their following word.
   # "Actor or task runs" is a compound, so "or" is not in the lookahead.
-  '(enabling|enable|starting|start|creating|create|building|build|publishing|publish|changing|deleting|delete|when|if|whenever) (Actor|actor)(?= (?:in|on|with|to|from|is|will|can|has|fails|finishes|starts|stops)\b|[.,;:)])': '$1 the $2'
-  '(change|select|choose|abort|resurrect|stop|rename) (Actor|actor) (build|run|task|version)(?!s|\w)': '$1 the $2 $3'
+  '\b(enabling|enable|starting|start|creating|create|building|build|publishing|publish|changing|deleting|delete|when|if|whenever) (Actor|actor)( (?:in|on|with|to|from|is|will|can|has|fails|finishes|starts|stops)\b|[.,;:)])': '$1 the $2$3'
+  '\b(change|select|choose|abort|resurrect|stop|rename) (Actor|actor) (build|run|task|version)\b': '$1 the $2 $3'
 
   # Missing "to" before a verb.
-  '(want|wants|wanted|need|needs|needed|have|has|had) (extract|scrape|make|build|create|get|know|learn|install|download|upload|configure|specify|provide)(?= (?:the|a|an|your|our|it|them|this|that|some|all|more|data)\b)': '$1 to $2'
+  '\b(want|wants|wanted|need|needs|needed|have|has|had) (extract|scrape|make|build|create|get|know|learn|install|download|upload|configure|specify|provide) (the|a|an|your|our|it|them|this|that|some|all|more|data)\b': '$1 to $2 $3'

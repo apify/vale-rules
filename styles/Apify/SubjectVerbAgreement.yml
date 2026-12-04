@@ -8,5 +8,6 @@ ignorecase: false
 nonword: true
 scope: sentence
 tokens:
-  - '\b[Hh]ow many [a-z]+ (?:is|was|has)\b'
+  # Questions such as "How many pages is the limit?" have a singular subject.
+  # A bare "how many" phrase does not establish subject-verb agreement.
   - '^(?:(?:The|These|Those|All|Most|Many|Some|Our|Your|Typically,|Usually,) )?(?:(?!\w+ing\b|(?:of|for|in|on|with|to|from|by|per|about|between)\b)[a-z-]+ ){0,2}(?:assertions|endpoints|datasets|Actors|links|pages|results|requests|proxies|browsers|scrapers|crawlers|websites|APIs|tools|items|runs|tasks|users) (?:comes|tells|responds|comprises|means|sinks|is|has|was|does|returns|uses|needs|provides|allows|contains|includes)\b'

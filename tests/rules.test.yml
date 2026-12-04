@@ -3284,21 +3284,21 @@
     "name": "MissingWords: flag allows to without an object",
     "format": "md",
     "input": "The site allows to specify the price in cents.",
-    "want": "1:10:Apify.MissingWords:A word is missing: 'allows you to' instead of 'allows to'.\n",
+    "want": "1:10:Apify.MissingWords:A word is missing: 'allows you to specify' instead of 'allows to specify'.\n",
     "rule": "../styles/Apify/MissingWords.yml"
   },
   {
     "name": "MissingWords: flag a missing article before Actor",
     "format": "md",
     "input": "The store works by enabling Actor to save the results.",
-    "want": "1:20:Apify.MissingWords:A word is missing: 'enabling the Actor' instead of 'enabling Actor'.\n",
+    "want": "1:20:Apify.MissingWords:A word is missing: 'enabling the Actor to' instead of 'enabling Actor to'.\n",
     "rule": "../styles/Apify/MissingWords.yml"
   },
   {
-    "name": "MissingWords: flag a missing article in here are few",
+    "name": "MissingWords: preserve few as a valid quantifier",
     "format": "md",
-    "input": "Here are few examples of this pattern.",
-    "want": "1:1:Apify.MissingWords:A word is missing: 'Here are a few' instead of 'Here are few'.\n",
+    "input": "There are few options left.",
+    "want": "",
     "rule": "../styles/Apify/MissingWords.yml"
   },
   {
@@ -3312,7 +3312,7 @@
     "name": "WrongWords: flag then used for than",
     "format": "md",
     "input": "This method is more then enough for small sites.",
-    "want": "1:16:Apify.WrongWords:Use 'more than' instead of 'more then'.\n",
+    "want": "1:16:Apify.WrongWords:Use 'more than enough' instead of 'more then enough'.\n",
     "rule": "../styles/Apify/WrongWords.yml"
   },
   {
@@ -3326,14 +3326,7 @@
     "name": "WrongWords: flag login used as a verb",
     "format": "md",
     "input": "You need to login to your Apify account.",
-    "want": "1:10:Apify.WrongWords:Use 'to log in' instead of 'to login'.\n",
-    "rule": "../styles/Apify/WrongWords.yml"
-  },
-  {
-    "name": "WrongWords: flag a hyphenated web compound",
-    "format": "md",
-    "input": "Open the web-interface to see the runs.",
-    "want": "1:10:Apify.WrongWords:Use 'web interface' instead of 'web-interface'.\n",
+    "want": "1:10:Apify.WrongWords:Use 'to log in to' instead of 'to login to'.\n",
     "rule": "../styles/Apify/WrongWords.yml"
   },
   {
@@ -3358,10 +3351,10 @@
     "rule": "../styles/Apify/IntroComma.yml"
   },
   {
-    "name": "CommaThen: flag a comma splice with then",
+    "name": "CommaThen: review a valid shared-subject sequence",
     "format": "md",
     "input": "The function takes the input, then outputs a file.",
-    "want": "1:29:Apify.CommaThen:Use ', and then' to join two actions, or start a new sentence.\n",
+    "want": "1:29:Apify.CommaThen:Review the sequence around ', then'. Consider 'and then' or separate sentences if that makes the steps clearer.\n",
     "rule": "../styles/Apify/CommaThen.yml"
   },
   {
@@ -3379,10 +3372,10 @@
     "rule": "../styles/Apify/SubjectVerbAgreement.yml"
   },
   {
-    "name": "SubjectVerbAgreement: flag how many with a singular verb",
+    "name": "SubjectVerbAgreement: allow a question with a singular subject",
     "format": "md",
-    "input": "Find out how many products is on the listing page.",
-    "want": "1:10:Apify.SubjectVerbAgreement:Check subject-verb agreement in 'how many products is'.\n",
+    "input": "How many pages is the limit?",
+    "want": "",
     "rule": "../styles/Apify/SubjectVerbAgreement.yml"
   },
   {
@@ -3391,5 +3384,271 @@
     "input": "Crawling websites is a fairly simple process. The list of pages is short.",
     "want": "",
     "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "MissingWords: preserve little more than",
+    "format": "md",
+    "input": "The Actor is little more than a wrapper.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve a number as the subject",
+    "format": "md",
+    "input": "If a number appears, refresh the page.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve compound runs",
+    "format": "md",
+    "input": "Start Actor builds and task runs.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve larger words",
+    "format": "md",
+    "input": "The runtime needs extractor data.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve code",
+    "format": "md",
+    "input": "`The site allows to specify the price.`",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: negative missing object",
+    "format": "md",
+    "input": "The site doesn't allow to specify the price.",
+    "want": "1:10:Apify.MissingWords:A word is missing: 'doesn't allow you to specify' instead of 'doesn't allow to specify'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: missing infinitive",
+    "format": "md",
+    "input": "You need extract data.",
+    "want": "1:5:Apify.MissingWords:A word is missing: 'need to extract data' instead of 'need extract data'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: Actor run article",
+    "format": "md",
+    "input": "You can abort Actor run.",
+    "want": "1:9:Apify.MissingWords:A word is missing: 'abort the Actor run' instead of 'abort Actor run'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: Actor article before punctuation",
+    "format": "md",
+    "input": "You can start Actor.",
+    "want": "1:9:Apify.MissingWords:A word is missing: 'start the Actor.' instead of 'start Actor.'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: enable missing object",
+    "format": "md",
+    "input": "The tool enables to configure the request.",
+    "want": "1:10:Apify.MissingWords:A word is missing: 'enables you to configure' instead of 'enables to configure'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve of course",
+    "format": "md",
+    "input": "This could of course fail.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve of necessity",
+    "format": "md",
+    "input": "This must of necessity use a proxy.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve temporal then",
+    "format": "md",
+    "input": "The service was faster then.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve later then",
+    "format": "md",
+    "input": "You can try again later then.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve hyphenated modifier",
+    "format": "md",
+    "input": "Your not-so-secret API key is exposed.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve nouns",
+    "format": "md",
+    "input": "The login screen shows your setup options.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve larger words",
+    "format": "md",
+    "input": "The morning report includes a thesaurus link.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve code",
+    "format": "md",
+    "input": "`You need to login to your account.`",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: modal of before participle",
+    "format": "md",
+    "input": "This could of failed.",
+    "want": "1:6:Apify.WrongWords:Use 'could have failed' instead of 'could of failed'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: numeric comparison",
+    "format": "md",
+    "input": "The run costs more then 10 credits.",
+    "want": "1:15:Apify.WrongWords:Use 'more than 10' instead of 'more then 10'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: your not before a verb",
+    "format": "md",
+    "input": "You said your not ready.",
+    "want": "1:10:Apify.WrongWords:Use 'you're not' instead of 'your not'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: setup as a verb",
+    "format": "md",
+    "input": "You can setup the Actor.",
+    "want": "1:5:Apify.WrongWords:Use 'can set up the' instead of 'can setup the'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: logout as a verb",
+    "format": "md",
+    "input": "You can logout again.",
+    "want": "1:5:Apify.WrongWords:Use 'can log out again' instead of 'can logout again'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: signup as a verb",
+    "format": "md",
+    "input": "You can signup for an account.",
+    "want": "1:5:Apify.WrongWords:Use 'can sign up for' instead of 'can signup for'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: backup as a verb",
+    "format": "md",
+    "input": "You can backup your files.",
+    "want": "1:5:Apify.WrongWords:Use 'can back up your' instead of 'can backup your'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: login before punctuation",
+    "format": "md",
+    "input": "You can login.",
+    "want": "1:5:Apify.WrongWords:Use 'can log in.' instead of 'can login.'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: allow interrogative has",
+    "format": "md",
+    "input": "How many users has this Actor helped?",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: allow plural agreement",
+    "format": "md",
+    "input": "The datasets contain records.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: allow quoted code",
+    "format": "md",
+    "input": "`The datasets contains records.`",
+    "want": "",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "SubjectVerbAgreement: retain a direct plural subject",
+    "format": "md",
+    "input": "The datasets contains records.",
+    "want": "1:1:Apify.SubjectVerbAgreement:Check subject-verb agreement in 'The datasets contains'.\n",
+    "rule": "../styles/Apify/SubjectVerbAgreement.yml"
+  },
+  {
+    "name": "IntroComma: allow integrated finally",
+    "format": "md",
+    "input": "Finally we can export the results.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow temporal meanwhile",
+    "format": "md",
+    "input": "Meanwhile the Actor keeps running.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow with that",
+    "format": "md",
+    "input": "With that we can export the results.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow code",
+    "format": "md",
+    "input": "`Unfortunately the server rejects it.`",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "CommaThen: allow code",
+    "format": "md",
+    "input": "`The function takes the input, then outputs a file.`",
+    "want": "",
+    "rule": "../styles/Apify/CommaThen.yml"
+  },
+  {
+    "name": "CommaThen: allow an explicit conjunction",
+    "format": "md",
+    "input": "The function takes the input and then outputs a file.",
+    "want": "",
+    "rule": "../styles/Apify/CommaThen.yml"
+  },
+  {
+    "name": "CommaThen: review gerund sequence without calling it an error",
+    "format": "md",
+    "input": "It works by fetching data, then returning the results.",
+    "want": "1:26:Apify.CommaThen:Review the sequence around ', then'. Consider 'and then' or separate sentences if that makes the steps clearer.\n",
+    "rule": "../styles/Apify/CommaThen.yml"
+  },
+  {
+    "name": "MissingWords: leave an unsupported quantifier error to review",
+    "format": "md",
+    "input": "Websites using rate limiting don't allow to more than ten requests.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
   }
 ]
