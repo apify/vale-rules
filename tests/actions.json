@@ -387,5 +387,11 @@
     "rule": "Apify.WrongWords",
     "count": 1,
     "noReplacement": true
+  },
+  {
+    "name": "MissingArticles: flag sentence-start push",
+    "rule": "Apify.MissingArticles",
+    "count": 1,
+    "noReplacement": true
   }
 ]

@@ -16,8 +16,11 @@ swap:
   # "few", "little more", and "a number" can be complete phrases. Do not
   # infer a missing article or preposition from their following word.
   # "Actor or task runs" is a compound, so "or" is not in the lookahead.
-  '\b(enabling|enable|starting|start|creating|create|building|build|publishing|publish|changing|deleting|delete|when|if|whenever) (Actor|actor)( (?:in|on|with|to|from|is|will|can|has|fails|finishes|starts|stops)\b|[.,;:)])': '$1 the $2$3'
+  '\b(allow|allows|enables|permit|permits|enabling|enable|starting|start|creating|create|building|build|publishing|publish|changing|deleting|delete|when|if|whenever) (Actor|actor)( (?:in|on|with|to|from|is|will|can|has|fails|finishes|starts|stops)\b|[.,;:)])': '$1 the $2$3'
   '\b(change|select|choose|abort|resurrect|stop|rename) (Actor|actor) (build|run|task|version)\b': '$1 the $2 $3'
 
   # Missing "to" before a verb.
   '\b(want|wants|wanted|need|needs|needed|have|has|had) (extract|scrape|make|build|create|get|know|learn|install|download|upload|configure|specify|provide) (the|a|an|your|our|it|them|this|that|some|all|more|data)\b': '$1 to $2 $3'
+
+  # "Hover it" can mean moving a pointer or hovering over an element. Its
+  # preposition depends on the referent, so leave that choice to review.

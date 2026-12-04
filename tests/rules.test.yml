@@ -3650,5 +3650,283 @@
     "input": "Websites using rate limiting don't allow to more than ten requests.",
     "want": "",
     "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve a pointer pronoun after hover",
+    "format": "md",
+    "input": "Move the mouse pointer to the button. Hover it over the button.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: allow hover with a preposition",
+    "format": "md",
+    "input": "Hover the cursor over the element. Hover over the link.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingArticles: flag a bare noun after a verb",
+    "format": "md",
+    "input": "After you push Actor to Apify, open Console.",
+    "want": "1:11:Apify.MissingArticles:Add an article before the noun in 'push Actor'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: flag a bare URL after a verb",
+    "format": "md",
+    "input": "That means we could construct URL for each page.",
+    "want": "1:21:Apify.MissingArticles:Add an article before the noun in 'construct URL'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow nouns with a determiner",
+    "format": "md",
+    "input": "Use the integration on an Actor or saved task to receive emails. Open the page in a browser.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: leave verbs that MissingWords covers",
+    "format": "md",
+    "input": "The store works by enabling Actor to save the results.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow code",
+    "format": "md",
+    "input": "`After you push Actor to Apify, open Console.`",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "IntroComma: flag an opening phrase without a comma",
+    "format": "md",
+    "input": "After installing you should see the prompt.",
+    "want": "1:1:Apify.IntroComma:Add a comma after the opener 'After installing'.\n",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow an opening phrase with an object",
+    "format": "md",
+    "input": "After installing the package, you should see the prompt. When scraping, you need a proxy.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "MissingArticles: allow page to page",
+    "format": "md",
+    "input": "The crawler moves page to page.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow repeated noun phrases",
+    "format": "md",
+    "input": "The model generates token by token. The crawler advances page by page.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow modified Actor noun",
+    "format": "md",
+    "input": "A web scraping Actor might have tasks for each use case.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow a landing page",
+    "format": "md",
+    "input": "Each task gets its own standalone landing page on the website.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow a templates page",
+    "format": "md",
+    "input": "Visit the Apify templates page for alternatives.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow a named page",
+    "format": "md",
+    "input": "You see an Access denied page if the request is blocked.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow an adjective before page",
+    "format": "md",
+    "input": "We use an already open page in a browser.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow a determiner before the operation",
+    "format": "md",
+    "input": "Use the existing webhook for this step.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: allow a plural object",
+    "format": "md",
+    "input": "We open pages in a browser.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: flag sentence-start push",
+    "format": "md",
+    "input": "Push Actor to Apify.",
+    "want": "1:1:Apify.MissingArticles:Add an article before the noun in 'Push Actor'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: flag sentence-start open",
+    "format": "md",
+    "input": "Open page in a browser.",
+    "want": "1:1:Apify.MissingArticles:Add an article before the noun in 'Open page'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: flag another noun after start",
+    "format": "md",
+    "input": "We start dataset with a header.",
+    "want": "1:4:Apify.MissingArticles:Add an article before the noun in 'start dataset'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: flag another noun after create",
+    "format": "md",
+    "input": "You can create webhook for the Actor.",
+    "want": "1:9:Apify.MissingArticles:Add an article before the noun in 'create webhook'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: retain a real docs phrase",
+    "format": "md",
+    "input": "Use this option to view dataset in Apify Console.",
+    "want": "1:20:Apify.MissingArticles:Add an article before the noun in 'view dataset'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingWords: allow a qualified pointer",
+    "format": "md",
+    "input": "Hover the large cursor over the link.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: allow a pronoun with an adjective",
+    "format": "md",
+    "input": "Move the pointer to the menu. Hover it there.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: leave an ambiguous hover target to review",
+    "format": "md",
+    "input": "Hover it to confirm the region it covers.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: retain an Actor article with a finite verb",
+    "format": "md",
+    "input": "Dynamic memory allows Actor to adjust its allocation.",
+    "want": "1:16:Apify.MissingWords:A word is missing: 'allows the Actor to' instead of 'allows Actor to'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "IntroComma: allow a pronoun as object",
+    "format": "md",
+    "input": "After following you, we reached the page.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow an object clause",
+    "format": "md",
+    "input": "After learning you can export, we tested the feature.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow an object followed by a verb",
+    "format": "md",
+    "input": "After seeing you work, we changed the plan.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow an object after updating",
+    "format": "md",
+    "input": "After updating you about the release, we sent the notes.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow a comma after the action",
+    "format": "md",
+    "input": "After installing, you should see the prompt.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow a pointer instruction in code",
+    "format": "md",
+    "input": "`After installing you should see the prompt.`",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: retain a setup action before a subject",
+    "format": "md",
+    "input": "After compiling you can start the Actor.",
+    "want": "1:1:Apify.IntroComma:Add a comma after the opener 'After compiling'.\n",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "Article ownership: Actor stays with MissingWords",
+    "format": "md",
+    "input": "We start Actor with a header.",
+    "want": "1:4:Apify.MissingWords:A word is missing: 'start the Actor with' instead of 'start Actor with'.\n"
+  },
+  {
+    "name": "Article ownership: dataset stays with MissingArticles",
+    "format": "md",
+    "input": "We start dataset with a header.",
+    "want": "1:4:Apify.MissingArticles:Add an article before the noun in 'start dataset'.\n"
+  },
+  {
+    "name": "MissingArticles: preserve emphasized interface names",
+    "format": "md",
+    "input": "Open **Dataset** in the sidebar. Open **Actor** in the menu.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: preserve emphasized HTML labels",
+    "format": "html",
+    "input": "<p>Open <strong>Dataset</strong> in the sidebar.</p>",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: preserve a metadata label",
+    "format": "md",
+    "input": "---\ntitle: Open Dataset in the sidebar\n---\n\nUse the page.",
+    "want": "",
+    "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingArticles: read plain HTML instructions",
+    "format": "html",
+    "input": "<p>Open page in a browser.</p>",
+    "want": "1:4:Apify.MissingArticles:Add an article before the noun in 'Open page'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
   }
 ]
