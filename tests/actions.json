@@ -393,5 +393,11 @@
     "rule": "Apify.MissingArticles",
     "count": 1,
     "noReplacement": true
+  },
+  {
+    "name": "CommaSpacing: flag a missing space after a comma",
+    "rule": "Apify.CommaSpacing",
+    "count": 1,
+    "noReplacement": true
   }
 ]

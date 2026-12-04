@@ -1,0 +1,10 @@
+extends: existence
+level: warning
+message: "Fix the spacing around the comma in '%s'."
+# Applies to docs, UI, and content. Flags a space before a comma, or no space
+# after one between two words. Numbers such as 1,000 are left alone.
+scope: sentence
+nonword: true
+tokens:
+  - '[A-Za-z] ,(?= [A-Za-z])'
+  - '[A-Za-z]{2},(?=[A-Za-z]{2})'

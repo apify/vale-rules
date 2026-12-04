@@ -3928,5 +3928,196 @@
     "input": "<p>Open page in a browser.</p>",
     "want": "1:4:Apify.MissingArticles:Add an article before the noun in 'Open page'.\n",
     "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "MissingWords: flag a missing of after advantage",
+    "format": "md",
+    "input": "Use the API to take advantage the features it has to offer.",
+    "want": "1:16:Apify.MissingWords:A word is missing: 'take advantage of the' instead of 'take advantage the'.\n",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: leave example commands without an article",
+    "format": "md",
+    "input": "Try another command, e.g. run with debug logging.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: allow an article or a plural after e.g.",
+    "format": "md",
+    "input": "Use a storage, e.g., a dataset with a schema. Some resources, e.g., runs with errors, are kept longer. Take advantage of the API.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "WrongWords: flag often times",
+    "format": "md",
+    "input": "Often times, these features are hidden.",
+    "want": "1:1:Apify.WrongWords:Use 'Oftentimes' instead of 'Often times'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag you for your before a noun",
+    "format": "md",
+    "input": "This method ensures that you Actor has all the necessary files.",
+    "want": "1:26:Apify.WrongWords:Use 'your Actor has' instead of 'you Actor has'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag lets for let us after a comma",
+    "format": "md",
+    "input": "Before the practical side of things, lets diverge with an analogy.",
+    "want": "1:36:Apify.WrongWords:Use ', let's diverge' instead of ', lets diverge'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag a stray the before all the",
+    "format": "md",
+    "input": "Wait until the all the requests finish.",
+    "want": "1:12:Apify.WrongWords:Use 'all the' instead of 'the all the'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: allow you as an object and lets as a verb",
+    "format": "md",
+    "input": "The table shows you Actor runs and gives you dataset items. This option lets you run the Actor, and it lets users see the results.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "CommaSpacing: flag a space before a comma",
+    "format": "md",
+    "input": "Learn the world of web scraping , and how you can use it.",
+    "want": "1:31:Apify.CommaSpacing:Fix the spacing around the comma in 'g ,'.\n",
+    "rule": "../styles/Apify/CommaSpacing.yml"
+  },
+  {
+    "name": "CommaSpacing: flag a missing space after a comma",
+    "format": "md",
+    "input": "To get familiar with the Apify SDK,you can refer to the docs.",
+    "want": "1:33:Apify.CommaSpacing:Fix the spacing around the comma in 'DK,'.\n",
+    "rule": "../styles/Apify/CommaSpacing.yml"
+  },
+  {
+    "name": "CommaSpacing: allow numbers and normal commas",
+    "format": "md",
+    "input": "The run fetched 1,000 pages, and it finished early.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSpacing.yml"
+  },
+  {
+    "name": "WrongWords: preserve dataset statistics as an object",
+    "format": "md",
+    "input": "The dashboard shows you dataset statistics.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve Actor performance as an object",
+    "format": "md",
+    "input": "The table shows you Actor performance.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve API token management as an object",
+    "format": "md",
+    "input": "This gives you API token management.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve object modifiers",
+    "format": "md",
+    "input": "The panel shows you Actor status and dataset statistics.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve lets go as a verb",
+    "format": "md",
+    "input": "The scheduler releases the resource, lets go of the lock, and stops.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: preserve lets go without of",
+    "format": "md",
+    "input": "The process locks the file, lets go, and exits.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag a possessive after into",
+    "format": "md",
+    "input": "Copy the files into you Actor source directory.",
+    "want": "1:16:Apify.WrongWords:Use 'into your Actor' instead of 'into you Actor'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag a possessive after inside",
+    "format": "md",
+    "input": "Store the results inside you dataset.",
+    "want": "1:19:Apify.WrongWords:Use 'inside your dataset' instead of 'inside you dataset'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag a possessive before an auxiliary",
+    "format": "md",
+    "input": "Make sure you dataset is ready.",
+    "want": "1:11:Apify.WrongWords:Use 'your dataset is' instead of 'you dataset is'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve a build command after e.g.",
+    "format": "md",
+    "input": "Try another command, e.g. build with a clean cache.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve a run command after i.e.",
+    "format": "md",
+    "input": "Use debug mode, i.e. run with debug logging.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "MissingWords: preserve normal abbreviation punctuation",
+    "format": "md",
+    "input": "Use a dataset, e.g. a dataset with a schema.",
+    "want": "",
+    "rule": "../styles/Apify/MissingWords.yml"
+  },
+  {
+    "name": "Example ownership: no conflicting comma after adding an article",
+    "format": "md",
+    "input": "Use a dataset, e.g. a dataset with a schema.",
+    "absent": [
+      "Apify.MissingWords",
+      "Apify.NoCommaAfterEg"
+    ]
+  },
+  {
+    "name": "CommaSpacing: preserve inline code",
+    "format": "md",
+    "input": "`foo,bar` and `files , and` are literal examples.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSpacing.yml"
+  },
+  {
+    "name": "CommaSpacing: preserve fenced code",
+    "format": "md",
+    "input": "```js\nconst values = [foo,bar];\n```",
+    "want": "",
+    "rule": "../styles/Apify/CommaSpacing.yml"
+  },
+  {
+    "name": "CommaSpacing: preserve HTML code",
+    "format": "html",
+    "input": "<p><code>foo,bar</code> is a code example.</p>",
+    "want": "",
+    "rule": "../styles/Apify/CommaSpacing.yml"
   }
 ]

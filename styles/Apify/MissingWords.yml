@@ -24,3 +24,10 @@ swap:
 
   # "Hover it" can mean moving a pointer or hovering over an element. Its
   # preposition depends on the referent, so leave that choice to review.
+
+  # Missing "of".
+  '\b(take|takes|taking|took) advantage (the|a|an|this|these|that|those|your|our|its)\b': '$1 advantage of $2'
+
+  # An example may be a command ("e.g. run with debug logging"), not a noun
+  # phrase missing an article. Leave that choice to review. NoCommaAfterEg
+  # owns the comma policy; this rule must not introduce a conflicting comma.

@@ -45,3 +45,15 @@ swap:
   '\b(to|can|will|you|should|must|please) logout( (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 log out$2'
   '\b(to|can|will|you|should|must|please) signup( (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 sign up$2'
   '\b(to|can|will|you|should|must|please) backup( (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 back up$2'
+
+  # Slips in fixed phrases.
+  '\b(often) times\b': '$1times'
+  '\bthe (all the)\b': '$1'
+  # An auxiliary after the noun or a location preposition before "you"
+  # establishes a possessive context. Bare indirect objects such as
+  # "shows you dataset statistics" must not be rewritten.
+  '\byou (Actor|dataset|API token) (is|was|has|had|will|can|must|should|would|could)\b': 'your $1 $2'
+  '\b(into|inside|within) you (Actor|dataset|API token)\b': '$1 your $2'
+  # "lets" for "let's" after a comma and before a bare verb.
+  # "lets go" can instead mean releasing something ("lets go of the lock").
+  ', lets (diverge|see|look|start|take|begin|move|dive|say|get|try|use|create|build|run|add|check)\b': ", let's $1"
