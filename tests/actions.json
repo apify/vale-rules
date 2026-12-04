@@ -405,5 +405,11 @@
     "rule": "Apify.Contractions",
     "count": 1,
     "noReplacement": true
+  },
+  {
+    "name": "Contractions: retain just before a clear participle",
+    "rule": "Apify.Contractions",
+    "count": 1,
+    "noReplacement": true
   }
 ]

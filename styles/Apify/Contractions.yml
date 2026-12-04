@@ -105,9 +105,10 @@ swap:
   'cannot': "can't"
   # "can not only X but also Y" means both are possible, not that X is barred.
   'can not(?!\s+(?i:only)\b)': "can't"
-  'have not': "haven't"
-  'has not': "hasn't"
-  'had not': "hadn't"
+  # Keep possessive contrasts such as "I have not only a draft but also...".
+  'have not(?!\s+(?i:only)\b)': "haven't"
+  'has not(?!\s+(?i:only)\b)': "hasn't"
+  'had not(?!\s+(?i:only)\b)': "hadn't"
   'is not': "isn't"
   'are not': "aren't"
   'was not': "wasn't"
@@ -165,4 +166,8 @@ swap:
   'How is': "How's"
   'everything is': "everything's"
   'Everything is': "Everything's"
-  'I have': "I've"
+  # Require an auxiliary context: "been", or a regular participle followed
+  # by an explicit object marker. Adverbs and an -ed ending alone also occur
+  # in possessive phrases ("I have just one question", "I have red hair").
+  # Unanchored and irregular participles stay with editorial review.
+  'I have(?= (?:(?:not|never|already|just|also) )?(?:been\b|[a-z]+ed (?:a|an|the|this|that|these|those|my|your|our|his|her|its|their|it|them|you|us)\b))': "I've"

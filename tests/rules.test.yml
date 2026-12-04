@@ -4170,5 +4170,161 @@
       "Apify.Contractions",
       "Apify.WrongWords"
     ]
+  },
+  {
+    "name": "Contractions: flag I have before a participle with an object",
+    "format": "md",
+    "input": "I have asked the team for a trial.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: skip have as a main verb",
+    "format": "md",
+    "input": "I have a scored set of drafts, and I have to run them.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve just one question",
+    "format": "md",
+    "input": "I have just one question.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve possessive not only",
+    "format": "md",
+    "input": "I have not only a draft but also a published version.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve an adjective ending in ed",
+    "format": "md",
+    "input": "I have red hair.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve limited access",
+    "format": "md",
+    "input": "I have limited access to the API.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve already before a noun",
+    "format": "md",
+    "input": "I have already a draft.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: leave an irregular participle to review",
+    "format": "md",
+    "input": "I have seen the results.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: leave an unanchored participle to review",
+    "format": "md",
+    "input": "I have asked support for a trial.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve a code example",
+    "format": "md",
+    "input": "`I have asked the team for a trial.`",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain have been",
+    "format": "md",
+    "input": "I have been working on the Actor.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain just before a clear participle",
+    "format": "md",
+    "input": "I have just finished the run.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain already before a clear participle",
+    "format": "md",
+    "input": "I have already saved the results.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain never before a clear participle",
+    "format": "md",
+    "input": "I have never used this Actor.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain not before a clear participle",
+    "format": "md",
+    "input": "I have not tested it.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain a verb instead of an adjective",
+    "format": "md",
+    "input": "I have limited the API access.",
+    "want": "1:1:Apify.Contractions:Use the contraction: 'I've' instead of 'I have'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contraction ownership: preserve main-verb have across the package",
+    "format": "md",
+    "input": "I have just one question. I have not only a draft but also a published version. I have limited access to the API.",
+    "absent": [
+      "Apify.Contractions",
+      "Apify.WrongWords"
+    ]
+  },
+  {
+    "name": "Contractions: preserve has not only",
+    "format": "md",
+    "input": "She has not only a draft but also a published version.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: preserve had not only",
+    "format": "md",
+    "input": "She had not only a draft but also a published version.",
+    "want": "",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain ordinary have not",
+    "format": "md",
+    "input": "We have not finished.",
+    "want": "1:4:Apify.Contractions:Use the contraction: 'haven't' instead of 'have not'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain ordinary has not",
+    "format": "md",
+    "input": "She has not finished.",
+    "want": "1:5:Apify.Contractions:Use the contraction: 'hasn't' instead of 'has not'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
+  },
+  {
+    "name": "Contractions: retain ordinary had not",
+    "format": "md",
+    "input": "She had not finished.",
+    "want": "1:5:Apify.Contractions:Use the contraction: 'hadn't' instead of 'had not'.\n",
+    "rule": "../styles/Apify/Contractions.yml"
   }
 ]
