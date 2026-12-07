@@ -4522,5 +4522,243 @@
     "input": "It runs regardless to the input.",
     "want": "1:9:Apify.WrongWords:Use 'regardless of' instead of 'regardless to'.\n",
     "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "CompoundComma: flag but before a new subject",
+    "format": "md",
+    "input": "The Actor ran for an hour but it returned no results.",
+    "want": "1:22:Apify.CompoundComma:Add a comma before the conjunction in 'hour but it': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: flag and before a new subject and verb",
+    "format": "md",
+    "input": "Scrapers are experts in their field and they can do the work for you.",
+    "want": "1:31:Apify.CompoundComma:Add a comma before the conjunction in 'field and they can': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: flag a contraction after and",
+    "format": "md",
+    "input": "Enter the URL to your repository and you're good to build.",
+    "want": "1:23:Apify.CompoundComma:Add a comma before the conjunction in 'repository and you're': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: flag so before a negative command",
+    "format": "md",
+    "input": "The rest of the fields are negligible for our case so don't worry about them.",
+    "want": "1:47:Apify.CompoundComma:Add a comma before the conjunction in 'case so don't': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: allow a comma before the conjunction",
+    "format": "md",
+    "input": "The run failed, but it restarted. The data is ready, and it is clean.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: allow a shared subject",
+    "format": "md",
+    "input": "The Actor loads the page and saves the result. Use nothing but the default proxy.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: allow so that states a purpose",
+    "format": "md",
+    "input": "Add a webhook so you can track every commit.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: allow two conditions in an opening clause",
+    "format": "md",
+    "input": "If the name is long and you're trying to match it with your URL, keep only the first words.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: preserve code",
+    "format": "md",
+    "input": "Run `apify push and it will deploy` to see the output.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "OpeningClause: flag a fragment",
+    "format": "md",
+    "input": "You may already be doing it. If you regularly browse other websites for information and data.",
+    "want": "1:30:Apify.OpeningClause:'If' opens a clause, but the sentence has no comma. Add a comma after the clause, or join this fragment to the sentence before it.\n",
+    "rule": "../styles/Apify/OpeningClause.yml"
+  },
+  {
+    "name": "OpeningClause: flag a missing comma after the clause",
+    "format": "md",
+    "input": "If the run fails with a timeout you can resurrect it from the Console.",
+    "want": "1:1:Apify.OpeningClause:'If' opens a clause, but the sentence has no comma. Add a comma after the clause, or join this fragment to the sentence before it.\n",
+    "rule": "../styles/Apify/OpeningClause.yml"
+  },
+  {
+    "name": "OpeningClause: allow a clause with a comma",
+    "format": "md",
+    "input": "If the run fails, you can resurrect it. Once the build finishes, start a run.",
+    "want": "",
+    "rule": "../styles/Apify/OpeningClause.yml"
+  },
+  {
+    "name": "OpeningClause: allow a question and a short reply",
+    "format": "md",
+    "input": "If not, why bother? If so, continue. Check if the run finished without any errors today.",
+    "want": "",
+    "rule": "../styles/Apify/OpeningClause.yml"
+  },
+  {
+    "name": "OpeningClause: leave a setup action to IntroComma",
+    "format": "md",
+    "input": "Once installing you can run the Actor from the command line.",
+    "want": "",
+    "rule": "../styles/Apify/OpeningClause.yml"
+  },
+  {
+    "name": "NumberRange: flag uneven spacing in a range",
+    "format": "md",
+    "input": "Optional utility functions. (Lines 6 -7)",
+    "want": "1:36:Apify.NumberRange:Fix the spacing in the range '6 -7'.\n",
+    "rule": "../styles/Apify/NumberRange.yml"
+  },
+  {
+    "name": "NumberRange: allow even spacing",
+    "format": "md",
+    "input": "See lines 6-7 and lines 20 - 30.",
+    "want": "",
+    "rule": "../styles/Apify/NumberRange.yml"
+  },
+  {
+    "name": "NumberRange: preserve code",
+    "format": "md",
+    "input": "Run `seq 6 -7` to print the lines.",
+    "want": "",
+    "rule": "../styles/Apify/NumberRange.yml"
+  },
+  {
+    "name": "LyHyphen: flag a hyphen after an adverb",
+    "format": "md",
+    "input": "Run your newly-created Actor.",
+    "want": "1:10:Apify.LyHyphen:Drop the hyphen in 'newly-created': an adverb that ends in '-ly' takes none.\n",
+    "rule": "../styles/Apify/LyHyphen.yml"
+  },
+  {
+    "name": "LyHyphen: allow nouns and adjectives that end in ly",
+    "format": "md",
+    "input": "Use a family-friendly, early-stage, user-friendly tool with a daily-updated list.",
+    "want": "",
+    "rule": "../styles/Apify/LyHyphen.yml"
+  },
+  {
+    "name": "LyHyphen: preserve a URL slug",
+    "format": "md",
+    "input": "Read the [guide](https://example.com/docs/newly-created-actors) first.",
+    "want": "",
+    "rule": "../styles/Apify/LyHyphen.yml"
+  },
+  {
+    "name": "WrongWords: flag to for too before a connecting word",
+    "format": "md",
+    "input": "The timeout is to low for this page.",
+    "want": "1:13:Apify.WrongWords:Use 'is too low' instead of 'is to low'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag to for too before a quantified noun",
+    "format": "md",
+    "input": "There are to many requests in the queue.",
+    "want": "1:7:Apify.WrongWords:Use 'are too many' instead of 'are to many'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: skip an infinitive after a linking verb",
+    "format": "md",
+    "input": "The goal is to slow the crawler. The plan is to short-circuit the loop.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag your welcome before to",
+    "format": "md",
+    "input": "Your welcome to use the free plan.",
+    "want": "1:1:Apify.WrongWords:Use 'you're welcome' instead of 'Your welcome'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: skip welcome as a modifier",
+    "format": "md",
+    "input": "Check your welcome email for the link.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: flag not loose after an auxiliary",
+    "format": "md",
+    "input": "Do not loose the token.",
+    "want": "1:4:Apify.WrongWords:Use 'not lose' instead of 'not loose'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: skip loose as an adjective",
+    "format": "md",
+    "input": "The connection is not loose.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: keep the article after seems as",
+    "format": "md",
+    "input": "It seems as an error in the input.",
+    "want": "1:4:Apify.WrongWords:Use 'seems like an' instead of 'seems as an'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "CompoundComma: preserve coordinated dependent clauses",
+    "format": "md",
+    "input": "Make sure that the Actor is running and it has enough memory. Use this option when the run fails but it's not a timeout.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: retain a main clause after an opening clause",
+    "format": "md",
+    "input": "After you complete the flow, the server shows as connected and you're all set.",
+    "want": "1:50:Apify.CompoundComma:Add a comma before the conjunction in 'connected and you're': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "OpeningClause: allow other uses of the opener",
+    "format": "md",
+    "input": "Once is enough for most small scraping projects today. If statements control which branch of the code runs here. Once a day the scheduler starts the Actor with new input.",
+    "want": "",
+    "rule": "../styles/Apify/OpeningClause.yml"
+  },
+  {
+    "name": "OpeningClause: flag a contraction as the subject",
+    "format": "md",
+    "input": "If you're using Windows visit the official Node.js page.",
+    "want": "1:1:Apify.OpeningClause:'If' opens a clause, but the sentence has no comma. Add a comma after the clause, or join this fragment to the sentence before it.\n",
+    "rule": "../styles/Apify/OpeningClause.yml"
+  },
+  {
+    "name": "LyHyphen: preserve names and adjectives that end in ly",
+    "format": "md",
+    "input": "Use a Grammarly-style checker with a Plotly-generated chart and a quarterly-updated list.",
+    "want": "",
+    "rule": "../styles/Apify/LyHyphen.yml"
+  },
+  {
+    "name": "LyHyphen: flag a capitalized adverb that opens a sentence",
+    "format": "md",
+    "input": "Fully-fledged Actors run here.",
+    "want": "1:1:Apify.LyHyphen:Drop the hyphen in 'Fully-fledged': an adverb that ends in '-ly' takes none.\n",
+    "rule": "../styles/Apify/LyHyphen.yml"
   }
 ]

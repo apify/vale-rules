@@ -15,13 +15,19 @@ swap:
   # A following comparison anchors "than"; "The service was faster then"
   # uses "then" correctly to refer to an earlier time.
   '\b(more|less|rather|other|better|worse|faster|slower|greater|fewer|higher|lower|larger|smaller|longer|shorter|easier|harder|cheaper|sooner|later) then (enough|expected|anticipated|required|needed|usual|before|\d+(?:[.,]\d+)?)\b': '$1 than $2'
-  '\byour (going to|trying to|looking for|able to|welcome|not(?!-))\b': "you're $1"
+  # "your welcome email" is a possessive, so "welcome" may be followed only by "to".
+  '\byour (going to|trying to|looking for|able to|welcome(?! (?!to\b)[A-Za-z])|not(?!-))\b': "you're $1"
   '\btheir (is|are|was|were) ': 'there $1 '
   '\bthere own\b': 'their own'
   "\\bit's own\\b": 'its own'
   '\bits (a|an|the|not|been)\b': "it's $1"
-  '\b(is|are|was|were|be|been) to (long|short|big|small|slow|fast|large|many|much|few|high|low|late|early)\b': '$1 too $2'
-  '\b(will|to|you|can|could|may|might|not|would) loose\b': '$1 lose'
+  # A quantifier takes a noun: "are to many requests". The other words can be
+  # verbs ("is to slow the crawler", "is to short-circuit"), so they may be
+  # followed only by a connecting word or punctuation.
+  '\b(is|are|was|were|be|been) to (many|much|few)\b': '$1 too $2'
+  '\b(is|are|was|were|be|been) to (long|short|big|small|slow|fast|large|high|low|late|early)\b(?!-)(?! (?!(?:for|to|and|or|but|so|when|if|that|because)\b)[A-Za-z])': '$1 too $2'
+  # After a linking verb, "not loose" is an adjective.
+  '\b(will|to|you|can|could|may|might|(?<!\b(?:is|are|was|were|be|been) )not|would) loose\b': '$1 lose'
   '\b(take|takes|took|taking) affect\b': '$1 effect'
   '\bside affect\b': 'side effect'
   # Consume a supported participle rather than changing valid phrases such as
@@ -32,7 +38,7 @@ swap:
   '\b(wise|vise)[- ]versa\b': vice versa
   '\bsimilar to as\b': similar to
   '\bas opposed from\b': as opposed to
-  '\b(seem|seems|seemed) as an?\b': '$1 like a'
+  '\b(seem|seems|seemed) as (an?)\b': '$1 like $2'
 
   # "less" with a plural you can count.
   '\bless(?= (?:(?:runtime|API|HTTP|proxy|platform|compute|network|failed) )?(?:requests|resources|errors|results|pages|items|runs|Actors|proxies|lines|steps|tokens|users|credits|events|calls|retries|records|files|rows|fields|bugs|problems|issues|options|features|clicks|servers|browsers|tabs|sessions|dependencies|URLs|datasets|tasks)\b)': 'fewer'
