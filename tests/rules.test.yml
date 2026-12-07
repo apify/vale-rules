@@ -3379,6 +3379,27 @@
     "rule": "../styles/Apify/OpenCompounds.yml"
   },
   {
+    "name": "OpenCompounds: allow real-time before as well as with a shared noun",
+    "format": "md",
+    "input": "Invest in real-time as well as batch processing.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: allow real-time before a comma and another modifier",
+    "format": "md",
+    "input": "Invest in real-time, automated processing.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: flag in real-time before a comma and a new clause",
+    "format": "md",
+    "input": "Prices update in real-time, enabling you to react. Track quality in real-time, and fix it.",
+    "want": "1:15:Apify.OpenCompounds:Don't hyphenate this phrase when no noun follows: 'in real time' instead of 'in real-time'.\n1:66:Apify.OpenCompounds:Don't hyphenate this phrase when no noun follows: 'in real time' instead of 'in real-time'.\n",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
     "name": "ListItemEndPunctuation: allow a comma before a continuation line",
     "format": "md",
     "input": "Before you start:\n\n- Install Node.js,\n  then run the Actor.\n- Create an account.",
