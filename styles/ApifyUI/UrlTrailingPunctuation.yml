@@ -1,0 +1,15 @@
+# Applies to: UI copy, API error messages, emails, and text that AI agents read.
+# Why: Punctuation right after a URL can be copied or parsed as part of the link:
+#   a period, comma, semicolon, or closing parenthesis. End the string on the URL,
+#   or reorder so a word follows it.
+# Scope: raw, because Vale drops bare URLs from prose scopes. Markdown link
+#   targets, [text](https://...), close with ) by design and are skipped.
+# Export: ApifyUI style, warning level.
+# Advisory only: never rewrite automatically, because the fix is a reorder.
+extends: existence
+message: "'%s' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it."
+level: warning
+nonword: true
+scope: raw
+tokens:
+  - '(?<!\]\()https?://[^\s<>"'']*[^\s<>"''.,;)][.,;)](?=\s|$|[''"`])'
