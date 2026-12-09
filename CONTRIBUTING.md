@@ -178,9 +178,10 @@ metadata files with their sources, and lints with the installed package. It does
 not contact GitHub or publish anything. A sandbox that prohibits local listening
 sockets needs permission to run this test.
 
-Dedicated positive and valid-text cases currently cover 49 of 242 rules. The
-coverage report requires both kinds for every tested rule and reports the
-remaining 193. It is not a complete rule-coverage claim. Consumer Views, JSON or
+Dedicated positive and valid-text cases cover only some rules. Run
+`node tools/report-test-coverage.mjs` for the current totals. The coverage
+report requires both kinds for every tested rule and counts the rules that lack
+them. It is not a complete rule-coverage claim. Consumer Views, JSON or
 TypeScript extraction, and real consumer repository corpora still need their
 own integration tests.
 
@@ -269,6 +270,11 @@ their local `.vale.ini`.
 
 ## Rule changes in this update
 
+`ApifyUI.PronounSubjectDrop` is removed because its quick fix dropped the
+subject of complete sentences. "The cost depends on memory. It also depends on
+retries." became a fragment. No replacement rule ships under a new name. This
+removal requires a minor release under the versioning policy.
+
 `Apify.LatinAbbreviations` is removed because its automatic edits inferred
 meaning from comma-separated lists. No replacement rule ships under a new name.
 Removing the rule only drops its alerts; an existing override can't silently
@@ -277,6 +283,10 @@ enable a renamed check. Rule removal is a minor change under the policy above.
 Acronym expansion is an editorial review task. No first-use rule ships in
 the shared style. These rule additions and removals require a minor release
 under the versioning policy.
+
+`Apify.TechnologyNames` is removed. Its swaps now live in `Apify.Brands`, so a
+brand-casing error gets one warning instead of two. Removing the rule is a
+minor change under the policy above.
 
 Task and schedule casing now share `Apify.GenericTechnicalTerms`. The separate
 `Apify.TaskCapitalization` rule introduced during development isn't shipped.

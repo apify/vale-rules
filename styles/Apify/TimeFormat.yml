@@ -1,0 +1,9 @@
+# Any audience. The style guide writes times as "5 pm", "5 PM" or "11:30 AM":
+# a space before am or pm, and no periods.
+extends: existence
+message: "Time format: '%s'. Put a space before am or pm, and no periods: '5 pm' or '11:30 AM'."
+level: warning
+nonword: true
+tokens:
+  - '(?<![\d.,:-])\b(?:1[0-2]|0?[1-9])(?::[0-5]\d)?(?:am|pm|AM|PM)\b'
+  - '(?<![\d.,:-])\b(?:1[0-2]|0?[1-9])(?::[0-5]\d)?[ \t]?(?:a\.m\.|p\.m\.|A\.M\.|P\.M\.)'

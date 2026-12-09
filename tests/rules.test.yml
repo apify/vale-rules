@@ -3281,6 +3281,160 @@
     ]
   },
   {
+    "name": "Retired pronoun rule: complete prose keeps its subject",
+    "format": "md",
+    "input": "When you pay for platform usage, the cost depends on proxies, data transfers, memory, and run duration. It also depends on the number of retries when a request fails.",
+    "absent": [
+      "ApifyUI.PronounSubjectDrop"
+    ]
+  },
+  {
+    "name": "Retired pronoun rule: API fragment is not rewritten",
+    "format": "md",
+    "input": "Returns dataset items as a JSON array. It also supports XML.",
+    "absent": [
+      "ApifyUI.PronounSubjectDrop"
+    ]
+  },
+  {
+    "name": "ListItemEndPunctuation: flag list items ending in a comma or semicolon",
+    "format": "md",
+    "input": "Before you start:\n\n- Install Node.js,\n- Create an account;\n- Run the Actor",
+    "want": "3:18:Apify.ListItemEndPunctuation:List item ends with ','. End it with a period, or with nothing.\n4:20:Apify.ListItemEndPunctuation:List item ends with ';'. End it with a period, or with nothing.\n",
+    "rule": "../styles/Apify/ListItemEndPunctuation.yml"
+  },
+  {
+    "name": "ListItemEndPunctuation: allow list items ending in a period or nothing",
+    "format": "md",
+    "input": "Before you start:\n\n- Install Node.js\n- Create an account.",
+    "want": "",
+    "rule": "../styles/Apify/ListItemEndPunctuation.yml"
+  },
+  {
+    "name": "CompoundModifiers: flag an open compound before a noun",
+    "format": "md",
+    "input": "The Actor streams real time data to your app.",
+    "want": "1:19:Apify.CompoundModifiers:Hyphenate the compound modifier before a noun: 'real-time' instead of 'real time'.\n",
+    "rule": "../styles/Apify/CompoundModifiers.yml"
+  },
+  {
+    "name": "CompoundModifiers: allow real time used as a noun",
+    "format": "md",
+    "input": "The Actor returns data in real time. He started putting real time into it.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundModifiers.yml"
+  },
+  {
+    "name": "OpenCompounds: flag in real-time with no noun after it",
+    "format": "md",
+    "input": "The Actor processes data in real-time, so you can act on it.",
+    "want": "1:26:Apify.OpenCompounds:Don't hyphenate this phrase when no noun follows: 'in real time' instead of 'in real-time'.\n",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: allow in real-time before a noun or a paired modifier",
+    "format": "md",
+    "input": "Build in real-time data pipelines, or rely on real-time, market-wide visibility.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "GenderedPronoun: flag he for an unnamed user",
+    "format": "md",
+    "input": "When the user logs in, his dashboard opens.",
+    "want": "1:6:Apify.GenderedPronoun:Gendered pronoun for an unnamed person: 'the user logs in, his'. Use 'they' or 'their'.\n",
+    "rule": "../styles/Apify/GenderedPronoun.yml"
+  },
+  {
+    "name": "GenderedPronoun: skip he or she and a named person",
+    "format": "md",
+    "input": "If the developer wants, he or she can export it. A developer, Gary, built his first Actor.",
+    "want": "",
+    "rule": "../styles/Apify/GenderedPronoun.yml"
+  },
+  {
+    "name": "TwentyFourHourTime: flag a 24-hour time",
+    "format": "md",
+    "input": "The run starts at 17:00 every day.",
+    "want": "1:19:Apify.TwentyFourHourTime:Use the 12-hour clock: '17:00' (for example, 8 am or 3:30 pm).\n",
+    "rule": "../styles/Apify/TwentyFourHourTime.yml"
+  },
+  {
+    "name": "TwentyFourHourTime: allow 12-hour times, seconds, and timestamps",
+    "format": "md",
+    "input": "The run starts at 11:30 or 09:00 AM. It finished at 08:36:12, as 2026-11-02T11:00:00+01:00 shows.",
+    "want": "",
+    "rule": "../styles/Apify/TwentyFourHourTime.yml"
+  },
+  {
+    "name": "TimeFormat: flag a missing space and periods in am and pm",
+    "format": "md",
+    "input": "The schedule runs at 5pm and at 9 a.m.",
+    "want": "1:22:Apify.TimeFormat:Time format: '5pm'. Put a space before am or pm, and no periods: '5 pm' or '11:30 AM'.\n1:33:Apify.TimeFormat:Time format: '9 a.m.'. Put a space before am or pm, and no periods: '5 pm' or '11:30 AM'.\n",
+    "rule": "../styles/Apify/TimeFormat.yml"
+  },
+  {
+    "name": "TimeFormat: allow 5 pm, 11:30 AM, and a slug",
+    "format": "md",
+    "input": "The schedule runs at 5 pm and at 11:30 AM. The slug is daily-9am.",
+    "want": "",
+    "rule": "../styles/Apify/TimeFormat.yml"
+  },
+  {
+    "name": "OpenCompounds: allow real-time before and with a shared noun",
+    "format": "md",
+    "input": "Invest in real-time and batch processing.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: allow real-time before or with a shared noun",
+    "format": "md",
+    "input": "Invest in real-time or historical data pipelines.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: allow real-time before as well as with a shared noun",
+    "format": "md",
+    "input": "Invest in real-time as well as batch processing.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: allow real-time before a comma and another modifier",
+    "format": "md",
+    "input": "Invest in real-time, automated processing.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: flag in real-time before a comma and a new clause",
+    "format": "md",
+    "input": "Prices update in real-time, enabling you to react. Track quality in real-time, and fix it.",
+    "want": "1:15:Apify.OpenCompounds:Don't hyphenate this phrase when no noun follows: 'in real time' instead of 'in real-time'.\n1:66:Apify.OpenCompounds:Don't hyphenate this phrase when no noun follows: 'in real time' instead of 'in real-time'.\n",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "ListItemEndPunctuation: allow a comma before a continuation line",
+    "format": "md",
+    "input": "Before you start:\n\n- Install Node.js,\n  then run the Actor.\n- Create an account.",
+    "want": "",
+    "rule": "../styles/Apify/ListItemEndPunctuation.yml"
+  },
+  {
+    "name": "GenderedPronoun: he or she gets one alert, from InclusiveLanguage",
+    "format": "md",
+    "input": "If the developer wants, he or she can export it.",
+    "want": "1:25:Apify.InclusiveLanguage:Use inclusive language: 'they' instead of 'he or she'.\n"
+  },
+  {
+    "name": "GenderedPronoun: she or he gets one alert, from InclusiveLanguage",
+    "format": "md",
+    "input": "If the developer wants, she or he can export it.",
+    "want": "1:25:Apify.InclusiveLanguage:Use inclusive language: 'they' instead of 'she or he'.\n"
+  },
+  {
     "name": "Placeholder marker: [placeholder]",
     "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
     "format": "md",
@@ -3664,6 +3818,217 @@
     "format": "md",
     "input": "Waiting for an admin to approve your request.",
     "want": ""
+  },
+  {
+    "name": "Brands: flag a lowercase brand in prose",
+    "format": "md",
+    "input": "Prices on amazon dropped.",
+    "want": "1:11:Apify.Brands:Use the correct brand name or casing: 'Amazon' instead of 'amazon'.\n",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: allow a bare domain",
+    "format": "md",
+    "input": "Prices on amazon.com dropped.",
+    "want": "",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: allow domains in email addresses, subdomains, and at sentence end",
+    "format": "md",
+    "input": "Email support@mongodb.com or see docs.docker.com/compose. Then visit amazon.com.",
+    "want": "",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: flag a lowercase brand beside its domain",
+    "format": "md",
+    "input": "Search docker on docker.com.",
+    "want": "1:8:Apify.Brands:Use the correct brand name or casing: 'Docker' instead of 'docker'.\n",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: allow The rest at the start of a sentence",
+    "format": "md",
+    "input": "The rest were 86.9% successful.",
+    "want": "",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: flag lowercase rest as the API style",
+    "format": "md",
+    "input": "Our rest api is down.",
+    "want": "1:5:Apify.Brands:Use the correct brand name or casing: 'REST' instead of 'rest'.\n",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: allow package names with an apify part",
+    "format": "md",
+    "input": "Use the apify-sdk-rs crate, langchain-apify, or n8n-nodes-apify.",
+    "want": "",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: flag a capitalized apify package name",
+    "format": "md",
+    "input": "Install the Apify-client package.",
+    "want": "1:13:Apify.Brands:Use the correct brand name or casing: 'apify-client' instead of 'Apify-client'.\n",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "LLMCallingCard: flag In today's with a straight apostrophe",
+    "format": "md",
+    "input": "In today's fast-paced world, data matters.",
+    "want": "1:1:ApifyContent.LLMCallingCard:LLM calling card 'In today's fast-paced world'. This phrase signals AI authorship. Rewrite or cut.\n",
+    "rule": "../styles/ApifyContent/LLMCallingCard.yml"
+  },
+  {
+    "name": "LLMCallingCard: flag In today's with a curly apostrophe and three modifiers",
+    "format": "md",
+    "input": "In today\u2019s rapidly evolving digital landscape, data matters.",
+    "want": "1:1:ApifyContent.LLMCallingCard:LLM calling card 'In today\u2019s rapidly evolving digital landscape'. This phrase signals AI authorship. Rewrite or cut.\n",
+    "rule": "../styles/ApifyContent/LLMCallingCard.yml"
+  },
+  {
+    "name": "LLMCallingCard: flag Let's unpack",
+    "format": "md",
+    "input": "Let's unpack the results.",
+    "want": "1:1:ApifyContent.LLMCallingCard:LLM calling card 'Let's unpack'. This phrase signals AI authorship. Rewrite or cut.\n",
+    "rule": "../styles/ApifyContent/LLMCallingCard.yml"
+  },
+  {
+    "name": "LLMCallingCard: allow In today's with a concrete noun",
+    "format": "md",
+    "input": "In today's update, we fixed the proxy bug. Let's look at the logs.",
+    "want": "",
+    "rule": "../styles/ApifyContent/LLMCallingCard.yml"
+  },
+  {
+    "name": "CurrencyFormat: flag a one-digit amount before the symbol",
+    "format": "md",
+    "input": "It costs 5$ a month.",
+    "want": "1:10:ApifyUI.CurrencyFormat:Currency format: '5$': put the currency symbol before the amount ($49, not 49$).\n",
+    "rule": "../styles/ApifyUI/CurrencyFormat.yml"
+  },
+  {
+    "name": "CurrencyFormat: allow the symbol before a one-digit amount",
+    "format": "md",
+    "input": "It costs $5 a month.",
+    "want": "",
+    "rule": "../styles/ApifyUI/CurrencyFormat.yml"
+  },
+  {
+    "name": "Spelling: flag a capitalized British form at the start of a sentence",
+    "format": "md",
+    "input": "Whilst it runs, check the logs.",
+    "want": "1:1:Apify.Spelling:Use American spelling: 'while' instead of 'Whilst'.\n",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "Spelling: flag summarise",
+    "format": "md",
+    "input": "We summarise the results.",
+    "want": "1:4:Apify.Spelling:Use American spelling: 'summarize' instead of 'summarise'.\n",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "Spelling: allow British spelling inside a name",
+    "format": "md",
+    "input": "See the National Cyber Security Centre guidance on the Open Government Licence and the Travelling Salesman Problem.",
+    "want": "",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "Spelling: allow American spelling",
+    "format": "md",
+    "input": "While it runs, we summarize the results.",
+    "want": "",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "ActorNameArticle: The E-commerce Scraping Tool extracts product data.",
+    "format": "md",
+    "input": "The E-commerce Scraping Tool extracts product data.",
+    "want": "1:1:Apify.ActorNameArticle:Drop 'the' before an Actor name: 'The E-commerce Scraping Tool'. Treat Actor names as proper nouns.\n",
+    "rule": "../styles/Apify/ActorNameArticle.yml"
+  },
+  {
+    "name": "ActorNameArticle: The Snipping Tool is useful.",
+    "format": "md",
+    "input": "The Snipping Tool is useful.",
+    "want": "",
+    "rule": "../styles/Apify/ActorNameArticle.yml"
+  },
+  {
+    "name": "NonLocalizableIdioms: flag hyphenated game-changer",
+    "format": "md",
+    "input": "This is a game-changer for teams.",
+    "want": "1:11:Apify.NonLocalizableIdioms:Non-localizable idiom: 'improvement' instead of 'game-changer'. Use plain language that translates cleanly.\n",
+    "rule": "../styles/Apify/NonLocalizableIdioms.yml"
+  },
+  {
+    "name": "NonLocalizableIdioms: allow plain language",
+    "format": "md",
+    "input": "This is a big improvement for teams.",
+    "want": "",
+    "rule": "../styles/Apify/NonLocalizableIdioms.yml"
+  },
+  {
+    "name": "RoboticPhrases: flag Don't hesitate to",
+    "format": "md",
+    "input": "Don't hesitate to contact us.",
+    "want": "1:1:ApifyUI.RoboticPhrases:Replace robotic phrase: '' instead of 'Don't hesitate to'.\n",
+    "rule": "../styles/ApifyUI/RoboticPhrases.yml"
+  },
+  {
+    "name": "RoboticPhrases: flag don't hesitate to with a curly apostrophe",
+    "format": "md",
+    "input": "Please don\u2019t hesitate to ask.",
+    "want": "1:8:ApifyUI.RoboticPhrases:Replace robotic phrase: '' instead of 'don\u2019t hesitate to'.\n",
+    "rule": "../styles/ApifyUI/RoboticPhrases.yml"
+  },
+  {
+    "name": "RoboticPhrases: allow a direct instruction",
+    "format": "md",
+    "input": "Contact us with any questions.",
+    "want": "",
+    "rule": "../styles/ApifyUI/RoboticPhrases.yml"
+  },
+  {
+    "name": "Brands: flag names moved from TechnologyNames",
+    "format": "md",
+    "input": "We use python, N8n, and Chat GPT. Install node.js first.",
+    "want": "1:8:Apify.Brands:Use the correct brand name or casing: 'Python' instead of 'python'.\n1:16:Apify.Brands:Use the correct brand name or casing: 'n8n' instead of 'N8n'.\n1:25:Apify.Brands:Use the correct brand name or casing: 'ChatGPT' instead of 'Chat GPT'.\n1:43:Apify.Brands:Use the correct brand name or casing: 'Node.js' instead of 'node.js'.\n",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: allow technology names in domains and package names",
+    "format": "md",
+    "input": "See python.org, nodejs.org, n8n.io, and the crawlee-python package.",
+    "want": "",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Retired TechnologyNames rule: one alert for Github",
+    "format": "md",
+    "input": "We host the code on Github.",
+    "absent": [
+      "Apify.TechnologyNames"
+    ]
+  },
+  {
+    "name": "Spelling: allow Opt-in as a modifier",
+    "format": "md",
+    "input": "Opt-in notifications are disabled.",
+    "want": "",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "Spelling: allow Opted-out as a modifier",
+    "format": "md",
+    "input": "Opted-out users receive no emails.",
+    "want": "",
+    "rule": "../styles/Apify/Spelling.yml"
   },
   {
     "name": "MissingWords: flag allows to without an object",
