@@ -4035,5 +4035,26 @@
     "input": "Open https://x.com/a.b now.",
     "want": "",
     "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: allow a link whose text is its URL",
+    "format": "md",
+    "input": "See [https://docs.apify.com](https://docs.apify.com).",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: skip a fence nested under a list item",
+    "format": "md",
+    "input": "- Run it:\n\n    ```bash\n    http GET https://api.apify.com/v2/acts;\n    ```",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: flag an ellipsis after a URL",
+    "format": "md",
+    "input": "Wait for https://docs.apify.com/api/v2...",
+    "want": "1:10:ApifyUI.UrlTrailingPunctuation:'https://docs.apify.com/api/v2.' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it.\n",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
   }
 ]

@@ -10,6 +10,8 @@
 #   https://en.wikipedia.org/wiki/Mercury_(planet) passes.
 # Known limit: punctuation inside inline code, as in `GET https://x.com/a;`, gets
 #   an alert. The script can't tell inline code from a TypeScript template literal.
+#   Indented code blocks and <code> elements get alerts too. An escaped newline in
+#   a JSON string, as in "https://x.com/a.\nThen", hides the period.
 # Export: ApifyUI style, suggestion level.
 # Advisory only: never rewrite automatically, because the fix is a reorder.
 extends: script
@@ -25,11 +27,12 @@ script: |
   if !is_undefined(fm) {
     skip = append(skip, [fm[0][0].begin, fm[0][0].end])
   }
-  // Fenced code blocks, tracked as in CodeFenceLanguage.
+  // Fenced code blocks, tracked as in CodeFenceLanguage. Any indentation counts,
+  // so fences nested under list items are skipped too.
   marker := ""
   width := 0
   start := 0
-  fences := text.re_find("(?m)^ {0,3}(`{3,}|~{3,})([^\\r\\n]*)", scope, -1)
+  fences := text.re_find("(?m)^[ \\t]*(`{3,}|~{3,})([^\\r\\n]*)", scope, -1)
   if !is_undefined(fences) {
     for fence in fences {
       run := fence[1].text
@@ -50,9 +53,9 @@ script: |
       skip = append(skip, [start, len(scope)])
     }
   }
-  // A URL stops at whitespace, quotes, angle brackets, backticks, and asterisks,
-  // so inline code and bold markers end it.
-  urls := text.re_find("https?://[^\\s<>\"'`*]+", scope, -1)
+  // A URL stops at whitespace, quotes, angle brackets, backticks, asterisks, and ],
+  // so inline code, bold markers, and link text end it.
+  urls := text.re_find("https?://[^\\s<>\"'`*\\]]+", scope, -1)
   if !is_undefined(urls) {
     for u in urls {
       b := u[0].begin
