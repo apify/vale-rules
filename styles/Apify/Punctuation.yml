@@ -56,7 +56,6 @@ swap:
 
   'saved inputs and API calls': 'saved inputs, and API calls'
 
-  ' / ': '/'
   '(?<!\.)\.\.(?!\.)': '.'
 
   'Login to': 'Log in to'
