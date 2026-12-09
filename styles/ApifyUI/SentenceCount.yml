@@ -4,5 +4,6 @@ message: "String has %d sentences: aim for 1-2 for UI copy."
 ignorecase: false
 # Known limit: an abbreviation that ends a sentence isn't counted as a sentence end,
 # so "Collect images, etc. Then export it. Done." counts as 2 sentences.
-token: '(?<!\b(?:e\.g|i\.e|etc|vs|cf|al|Inc|Ltd|Co|No|Fig|Vol|Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr))[.!?](?:\s|$)'
+# "No." counts as a sentence unless a number follows, as in "No. 5".
+token: '(?<!\b(?:e\.g|i\.e|etc|vs|cf|al|Inc|Ltd|Co|Fig|Vol|Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr))(?!(?<=\bNo)\.\s*\d)[.!?](?:\s|$)'
 max: 2

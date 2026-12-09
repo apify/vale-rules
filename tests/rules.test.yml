@@ -3505,6 +3505,20 @@
     "want": "1:9:ApifyUI.SentenceCount:String has 3 sentences: aim for 1-2 for UI copy.\n"
   },
   {
+    "name": "SentenceCount: a one-word No. sentence still counts",
+    "rule": "../styles/ApifyUI/SentenceCount.yml",
+    "format": "md",
+    "input": "Is it running? No. Done.",
+    "want": "1:14:ApifyUI.SentenceCount:String has 3 sentences: aim for 1-2 for UI copy.\n"
+  },
+  {
+    "name": "SentenceCount: No. before a number does not count",
+    "rule": "../styles/ApifyUI/SentenceCount.yml",
+    "format": "md",
+    "input": "See issue No. 5 for details. Then retry.",
+    "want": ""
+  },
+  {
     "name": "preserve partial preview 1",
     "format": "md",
     "input": "Showing the first {shown} of {size}",
