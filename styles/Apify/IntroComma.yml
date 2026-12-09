@@ -7,7 +7,7 @@ message: "Add a comma after the opener '%s'."
 scope: sentence
 nonword: true
 tokens:
-  - '^(?:And |But )?(?:Unfortunately|Fortunately|Therefore|Additionally|Furthermore|Moreover|Luckily|Nevertheless|Consequently|Alternatively)(?= (?:we|you|the|it|this|that|there|a|an|our|your|if|when|in|to|some|most|many|each|all)\b)'
+  - '^(?:And |But )?(?!Alternatively to\b)(?:Unfortunately|Fortunately|Therefore|Additionally|Furthermore|Moreover|Luckily|Nevertheless|Consequently|Alternatively)(?= (?:we|you|the|it|this|that|there|a|an|our|your|if|when|in|to|some|most|many|each|all)\b)'
   # Selected setup actions followed by a clear subject context. A pronoun may
   # instead be an object ("After following you, ..."), or start an embedded
   # clause ("After learning you can export, ..."). Do not flag those forms.

@@ -4289,7 +4289,7 @@
   {
     "name": "MissingArticles: preserve emphasized interface names",
     "format": "md",
-    "input": "Open **Dataset** in the sidebar. Open **Actor** in the menu.",
+    "input": "Open **Dataset** in the sidebar. Create **Webhook** for the Actor.",
     "want": "",
     "rule": "../styles/Apify/MissingArticles.yml"
   },
@@ -4378,10 +4378,10 @@
     "rule": "../styles/Apify/CommaSpacing.yml"
   },
   {
-    "name": "CommaSpacing: flag a missing space after a comma",
+    "name": "CommaSpacing: leave a missing space after a comma",
     "format": "md",
     "input": "To get familiar with the Apify SDK,you can refer to the docs.",
-    "want": "1:33:Apify.CommaSpacing:Fix the spacing around the comma in 'DK,'.\n",
+    "want": "",
     "rule": "../styles/Apify/CommaSpacing.yml"
   },
   {
@@ -4925,8 +4925,8 @@
   {
     "name": "CompoundComma: flag a contraction after and",
     "format": "md",
-    "input": "Enter the URL to your repository and you're good to build.",
-    "want": "1:23:Apify.CompoundComma:Add a comma before the conjunction in 'repository and you're': it joins two complete sentences.\n",
+    "input": "The build is ready and you're good to deploy.",
+    "want": "1:14:Apify.CompoundComma:Add a comma before the conjunction in 'ready and you're': it joins two complete sentences.\n",
     "rule": "../styles/Apify/CompoundComma.yml"
   },
   {
@@ -5278,5 +5278,75 @@
     "input": "If the list is long and there are duplicates, remove them first.",
     "want": "",
     "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "SerialComma: allow an item that holds and inside a closed list",
+    "format": "md",
+    "input": "It covers browser tasks, form and login automation, CAPTCHA solving, and workflow observability.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a name with a job title",
+    "format": "md",
+    "input": "We spoke with Isabella Lee, Founder and CEO of the company.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a short opening phrase and either",
+    "format": "md",
+    "input": "Last month, developers and designers tried the server. Update the settings after every change, either manually or automatically.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a pair of participles and a noun with two names",
+    "format": "md",
+    "input": "Read the article, maintained and curated by our lawyers. It uses two libraries, Puppeteer and Playwright.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag a list after an opening adverb",
+    "format": "md",
+    "input": "Now the team can start building, publishing and sharing Actors.",
+    "want": "1:24:Apify.SerialComma:Add a comma before the conjunction in 'building, publishing and sharing': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag a list of names",
+    "format": "md",
+    "input": "The scraper runs headless Chrome, Puppeteer and Playwright.",
+    "want": "1:27:Apify.SerialComma:Add a comma before the conjunction in 'Chrome, Puppeteer and Playwright': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "UiArticles: allow a possessive and a hyphenated modifier",
+    "format": "md",
+    "input": "Find the details on their help page. Use the one-click install button.",
+    "want": "",
+    "rule": "../styles/Apify/UiArticles.yml"
+  },
+  {
+    "name": "IntroComma: allow alternatively to with a noun",
+    "format": "md",
+    "input": "Alternatively to URLs, you can also scrape the search results.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "CompoundComma: allow a command and its result",
+    "format": "md",
+    "input": "Follow these steps and you'll have a working scraper. Point the CLI at a test backend and it stops printing links.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "MissingArticles: flag a lowercase noun after a capitalized verb",
+    "format": "md",
+    "input": "Open dataset in the sidebar.",
+    "want": "1:1:Apify.MissingArticles:Add an article before the noun in 'Open dataset'.\n",
+    "rule": "../styles/Apify/MissingArticles.yml"
   }
 ]

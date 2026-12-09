@@ -7,10 +7,10 @@ message: "Add an article before the noun in '%s'."
 # Actor operations covered by MissingWords are omitted only from the Actor
 # branch. Other nouns still get checked after operations such as "start".
 # Unlisted verbs and idioms such as "move page to page" stay out of scope.
-# Emphasized interface labels and metadata are not bare generic nouns.
-scope: sentence & ~strong & ~emphasis & ~frontmatter
+# A capitalized noun is an interface label ("Open **Dataset**"), not a bare
+# generic noun, so nouns match in lowercase only. Verbs match in any case.
+scope: sentence
 nonword: true
-ignorecase: true
 tokens:
-  - '(?:^|(?<=\b(?:I|we|you|they|to|can|could|should|must|will|would|may|might) ))(?:push|construct|open|view|use|deploy|load|copy|send|launch|connect|initialize|close) Actor\b(?= (?:in|on|with|to|from|for|as|by|is|will|can|has)\b)'
-  - '(?:^|(?<=\b(?:I|we|you|they|to|can|could|should|must|will|would|may|might) ))(?:push|construct|open|view|use|deploy|load|copy|send|launch|connect|initialize|close|enable|start|create|build|publish|change|delete) (?:task|dataset|webhook|schedule|scraper|crawler|proxy|token|URL|page|website|browser|server)\b(?= (?:in|on|with|to|from|for|as|by|is|will|can|has)\b)'
+  - '(?:^|(?<=\b(?i:I|we|you|they|to|can|could|should|must|will|would|may|might) ))(?i:push|construct|open|view|use|deploy|load|copy|send|launch|connect|initialize|close) Actor\b(?= (?:in|on|with|to|from|for|as|by|is|will|can|has)\b)'
+  - '(?:^|(?<=\b(?i:I|we|you|they|to|can|could|should|must|will|would|may|might) ))(?i:push|construct|open|view|use|deploy|load|copy|send|launch|connect|initialize|close|enable|start|create|build|publish|change|delete) (?:task|dataset|webhook|schedule|scraper|crawler|proxy|token|URL|page|website|browser|server)\b(?= (?:in|on|with|to|from|for|as|by|is|will|can|has)\b)'

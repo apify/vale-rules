@@ -1,10 +1,10 @@
 extends: existence
 level: warning
 message: "Fix the spacing around the comma in '%s'."
-# Applies to docs, UI, and content. Flags a space before a comma, or no space
-# after one between two words. Numbers such as 1,000 are left alone.
+# Applies to docs, UI, and content. Flags a space before a comma. A missing
+# space after a comma is not checked: in HTML the space often sits inside a
+# closing tag ("TexAu, </strong>and"), which reads as no space at all.
 scope: sentence
 nonword: true
 tokens:
   - '[A-Za-z] ,(?= [A-Za-z])'
-  - '[A-Za-z]{2},(?=[A-Za-z]{2})'
