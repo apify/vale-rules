@@ -6313,5 +6313,26 @@
     "input": "Prices change and you'll need to update the Actor.",
     "want": "1:8:Apify.CompoundComma:Add a comma before the conjunction in 'change and you'll': it joins two complete sentences.\n",
     "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "IntroComma: flag however without a comma",
+    "format": "md",
+    "input": "However the run failed on the second page.",
+    "want": "1:1:Apify.IntroComma:Add a comma after the opener 'However'.\n",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow however that means in whatever way",
+    "format": "md",
+    "input": "However the run ends, the data stays in the dataset. However you configure it, the Actor starts. However many runs you start, the limit applies.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow however with a comma",
+    "format": "md",
+    "input": "However, the run failed on the second page.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
   }
 ]
