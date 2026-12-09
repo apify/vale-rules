@@ -3281,6 +3281,22 @@
     ]
   },
   {
+    "name": "Retired pronoun rule: complete prose keeps its subject",
+    "format": "md",
+    "input": "When you pay for platform usage, the cost depends on proxies, data transfers, memory, and run duration. It also depends on the number of retries when a request fails.",
+    "absent": [
+      "ApifyUI.PronounSubjectDrop"
+    ]
+  },
+  {
+    "name": "Retired pronoun rule: API fragment is not rewritten",
+    "format": "md",
+    "input": "Returns dataset items as a JSON array. It also supports XML.",
+    "absent": [
+      "ApifyUI.PronounSubjectDrop"
+    ]
+  },
+  {
     "name": "ListItemEndPunctuation: flag list items ending in a comma or semicolon",
     "format": "md",
     "input": "Before you start:\n\n- Install Node.js,\n- Create an account;\n- Run the Actor",
