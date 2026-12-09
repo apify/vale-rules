@@ -6334,5 +6334,26 @@
     "input": "However, the run failed on the second page.",
     "want": "",
     "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "SerialComma: flag three names with a dot",
+    "format": "md",
+    "input": "The e-shops in the study were Alza.cz, Mall.cz and CZC.cz.",
+    "want": "1:31:Apify.SerialComma:Add a comma before the conjunction in 'Alza.cz, Mall.cz and CZC.cz': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow names with a dot and a serial comma",
+    "format": "md",
+    "input": "The e-shops in the study were Alza.cz, Mall.cz, and CZC.cz.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag overall as the last item",
+    "format": "md",
+    "input": "The table shows the average, minimum and overall share of products.",
+    "want": "1:21:Apify.SerialComma:Add a comma before the conjunction in 'average, minimum and overall': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
   }
 ]
