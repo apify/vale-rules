@@ -2,5 +2,7 @@ extends: occurrence
 level: suggestion
 message: "String has %d sentences: aim for 1-2 for UI copy."
 ignorecase: false
+# Known limit: an abbreviation that ends a sentence isn't counted as a sentence end,
+# so "Collect images, etc. Then export it. Done." counts as 2 sentences.
 token: '(?<!\b(?:e\.g|i\.e|etc|vs|cf|al|Inc|Ltd|Co|No|Fig|Vol|Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr))[.!?](?:\s|$)'
 max: 2

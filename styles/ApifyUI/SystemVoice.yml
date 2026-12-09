@@ -48,7 +48,7 @@ swap:
   'Displaying ': ''
   'Showing your ': 'Your '
   # Partial-preview notices need the verb to explain what is visible.
-  'Showing the (?!first\b)': 'The '
+  'Showing the (?!(?:first|last)\b)': 'The '
   'the functionality of ': ''
   'a typical Actor': 'most Actors'
   'limit the functionality': 'limit what'

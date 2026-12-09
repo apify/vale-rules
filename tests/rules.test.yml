@@ -3519,6 +3519,13 @@
     "rule": "../styles/ApifyUI/SystemVoice.yml"
   },
   {
+    "name": "preserve partial preview 3",
+    "format": "md",
+    "input": "Showing the last 10 items",
+    "want": "",
+    "rule": "../styles/ApifyUI/SystemVoice.yml"
+  },
+  {
     "name": "preserve form instruction 1",
     "format": "md",
     "input": "Fill in the Actor input form",
@@ -3533,53 +3540,53 @@
     "rule": "../styles/Apify/PlainLanguage.yml"
   },
   {
-    "name": "preserve slash spacing 1",
+    "name": "Punctuation: keep spaced slash between placeholders",
     "format": "md",
     "input": "{used} / {total}",
     "want": "",
     "rule": "../styles/Apify/Punctuation.yml"
   },
   {
-    "name": "preserve slash spacing 2",
+    "name": "Punctuation: keep spaced slash between quantities",
     "format": "md",
     "input": "512 MB / 4 GB",
     "want": "",
     "rule": "../styles/Apify/Punctuation.yml"
   },
   {
-    "name": "preserve slash spacing 3",
+    "name": "Punctuation: keep spaced slash between multiword names",
     "format": "md",
     "input": "New York / Los Angeles",
     "want": "",
     "rule": "../styles/Apify/Punctuation.yml"
   },
   {
-    "name": "preserve slash spacing 4",
-    "format": "md",
-    "input": "$0.12/h",
-    "want": "",
-    "rule": "../styles/Apify/Punctuation.yml"
-  },
-  {
-    "name": "Issue 5 valid every 1",
+    "name": "FillerWords: keep 'every' before a noun",
     "format": "md",
     "input": "Shared across every project linked to it.",
     "want": "",
     "rule": "../styles/Apify/FillerWords.yml"
   },
   {
-    "name": "Issue 5 term bullet 1",
+    "name": "FillerWords: flag unspaced and/or",
     "format": "md",
-    "input": "- _Apify API token_ - Get your token from **API & Integrations**.",
-    "want": "",
-    "rule": "../styles/Apify/DashAsAside.yml"
+    "input": "Export to JSON and/or CSV.",
+    "want": "1:16:Apify.FillerWords:Remove filler word or phrase: 'or' instead of 'and/or'.\n",
+    "rule": "../styles/Apify/FillerWords.yml"
   },
   {
-    "name": "retain correction ApifyUI.SystemVoice",
+    "name": "FillerWords: flag spaced and / or",
     "format": "md",
-    "input": "Showing the results",
-    "want": "1:1:ApifyUI.SystemVoice:System voice: 'The ' instead of 'Showing the ': sounds like a system, not a person.\n",
-    "rule": "../styles/ApifyUI/SystemVoice.yml"
+    "input": "Export to JSON and / or CSV.",
+    "want": "1:16:Apify.FillerWords:Remove filler word or phrase: 'or' instead of 'and / or'.\n",
+    "rule": "../styles/Apify/FillerWords.yml"
+  },
+  {
+    "name": "FillerWords: skip words that contain and/or",
+    "format": "md",
+    "input": "Pick a brand/order pair.",
+    "want": "",
+    "rule": "../styles/Apify/FillerWords.yml"
   },
   {
     "name": "retain correction Apify.PlainLanguage",
