@@ -195,7 +195,8 @@ swap:
   'with the desired': 'with your'
   ', for some reason, ': ' '
   'for some reason, ': ''
-  'and/or': 'or'
+  # Spaced or unspaced: 'and/or', 'and / or'.
+  '\band ?/ ?or\b': 'or'
   'to work accordingly': ''
   'to act accordingly': ''
   'at your earliest convenience': 'soon'
