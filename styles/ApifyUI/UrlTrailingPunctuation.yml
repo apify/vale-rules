@@ -1,0 +1,88 @@
+# Applies to: UI copy, API error messages, emails, and text that AI agents read.
+# Why: Punctuation right after a URL can be copied or parsed as part of the link:
+#   a period, comma, semicolon, or closing parenthesis. End the string on the URL,
+#   or reorder so a word follows it.
+# Scope: a raw-scope script, because Vale masks bare URLs in prose scopes. The
+#   script skips front matter, fenced code, and Markdown link targets,
+#   [text](https://...), which close with ) by design. Backticks and asterisks end
+#   a URL, so `https://...`. and **https://...**. pass. A closing parenthesis
+#   counts only when the URL has no opening one, so
+#   https://en.wikipedia.org/wiki/Mercury_(planet) passes.
+# Known limit: punctuation inside inline code, as in `GET https://x.com/a;`, gets
+#   an alert. The script can't tell inline code from a TypeScript template literal.
+#   Indented code blocks and <code> elements get alerts too. An escaped newline in
+#   a JSON string, as in "https://x.com/a.\nThen", hides the period.
+# Export: ApifyUI style, suggestion level.
+# Advisory only: never rewrite automatically, because the fix is a reorder.
+extends: script
+level: suggestion
+message: "'%s' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it."
+scope: raw
+script: |
+  text := import("text")
+  matches := []
+  skip := []
+  // Front matter: a --- block at the start of the file.
+  fm := text.re_find("\\A---\\r?\\n(?:[^\\n]*\\n)*?---[ \\t]*(?:\\r?\\n|\\z)", scope, 1)
+  if !is_undefined(fm) {
+    skip = append(skip, [fm[0][0].begin, fm[0][0].end])
+  }
+  // Fenced code blocks, tracked as in CodeFenceLanguage. Any indentation counts,
+  // so fences nested under list items are skipped too.
+  marker := ""
+  width := 0
+  start := 0
+  fences := text.re_find("(?m)^[ \\t]*(`{3,}|~{3,})([^\\r\\n]*)", scope, -1)
+  if !is_undefined(fences) {
+    for fence in fences {
+      run := fence[1].text
+      info := text.trim_space(fence[2].text)
+      if marker != "" {
+        if run[0:1] == marker && len(run) >= width && info == "" {
+          skip = append(skip, [start, fence[0].end])
+          marker = ""
+          width = 0
+        }
+      } else if run[0:1] != "`" || !text.contains(info, "`") {
+        marker = run[0:1]
+        width = len(run)
+        start = fence[0].begin
+      }
+    }
+    if marker != "" {
+      skip = append(skip, [start, len(scope)])
+    }
+  }
+  // A URL stops at whitespace, quotes, angle brackets, backticks, asterisks, and ],
+  // so inline code, bold markers, and link text end it.
+  urls := text.re_find("https?://[^\\s<>\"'`*\\]]+", scope, -1)
+  if !is_undefined(urls) {
+    for u in urls {
+      b := u[0].begin
+      inside := false
+      for r in skip {
+        if b >= r[0] && b < r[1] {
+          inside = true
+        }
+      }
+      // A Markdown link target, [text](https://...), closes with ) by design.
+      if b >= 2 && scope[b-2:b] == "](" {
+        inside = true
+      }
+      if inside {
+        continue
+      }
+      core := text.trim_right(u[0].text, ".,;:!?")
+      tail := u[0].text[len(core):]
+      flag := 0
+      if text.has_suffix(core, ")") && !text.contains(core, "(") {
+        // The ) closes a parenthetical around the URL.
+        flag = len(core)
+      } else if tail != "" && text.contains(".,;", tail[0:1]) {
+        flag = len(core) + 1
+      }
+      if flag > 0 {
+        matches = append(matches, {begin: b, end: b + flag})
+      }
+    }
+  }

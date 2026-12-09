@@ -3748,5 +3748,397 @@
     "format": "md",
     "input": "Waiting for an admin to approve your request.",
     "want": ""
+  },
+  {
+    "name": "ErrorFiller: flag Oops before the fact in a not-found message (adapted real-source fixture)",
+    "format": "md",
+    "input": "Oops, the webhook you're looking for couldn't be found.",
+    "want": "1:1:ApifyUI.ErrorFiller:'Oops' delays the fact or asks instead of telling. State what happened and the next step.\n",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: flag Oops in a deleted-storage message (adapted real-source fixture)",
+    "format": "md",
+    "input": "Oops, you have deleted the key value store you're looking for.",
+    "want": "1:1:ApifyUI.ErrorFiller:'Oops' delays the fact or asks instead of telling. State what happened and the next step.\n",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: flag bad-news opener and asking question in an API error (adapted real-source fixture)",
+    "format": "md",
+    "input": "We have bad news: there is no API endpoint at this URL. Did you specify it correctly?",
+    "want": "1:1:ApifyUI.ErrorFiller:'We have bad news' delays the fact or asks instead of telling. State what happened and the next step.\n1:57:ApifyUI.ErrorFiller:'Did you specify it correctly?' delays the fact or asks instead of telling. State what happened and the next step.\n",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: flag Uh-oh opener",
+    "format": "md",
+    "input": "Uh-oh, the build failed.",
+    "want": "1:1:ApifyUI.ErrorFiller:'Uh-oh' delays the fact or asks instead of telling. State what happened and the next step.\n",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: flag Here is some bad news opener",
+    "format": "md",
+    "input": "Here's some bad news about your build.",
+    "want": "1:1:ApifyUI.ErrorFiller:'Here's some bad news' delays the fact or asks instead of telling. State what happened and the next step.\n",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: flag curly-apostrophe bad news opener",
+    "format": "md",
+    "input": "We\u2019ve got bad news about your build.",
+    "want": "1:1:ApifyUI.ErrorFiller:'We\u2019ve got bad news' delays the fact or asks instead of telling. State what happened and the next step.\n",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: allow a direct not-found message",
+    "format": "md",
+    "input": "The webhook you're looking for couldn't be found.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: allow guidance about sharing bad news",
+    "format": "md",
+    "input": "Share bad news early: tell users what failed and why.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: allow a statement about entering a token correctly",
+    "format": "md",
+    "input": "Check that you entered the token correctly.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: allow loops inside a word",
+    "format": "md",
+    "input": "The scraper loops through each page.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: allow a non-apostrophe separator",
+    "format": "md",
+    "input": "WeXve got bad news about your build.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "PraiseOpener: flag praise before an abort notice (adapted real-source fixture)",
+    "format": "md",
+    "input": "We're glad you're getting so much value from Apify. You've **exceeded your free $5 monthly platform usage**, and all your running Actors have been aborted.",
+    "want": "1:7:ApifyUI.PraiseOpener:Usage praise: 'glad you're getting so much value'. Check whether this delays useful information, especially before a limit or billing notice.\n",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: flag great-to-see praise before a limit warning (adapted real-source fixture)",
+    "format": "md",
+    "input": "Great to see you're getting so much value from Apify! Your platform usage in the current monthly cycle **reached 80% of its limit**.",
+    "want": "1:1:ApifyUI.PraiseOpener:Usage praise: 'Great to see you're getting so much value'. Check whether this delays useful information, especially before a limit or billing notice.\n",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: flag strong-value praise before a billing notice (adapted real-source fixture)",
+    "format": "md",
+    "input": "We're glad you're getting strong value from Apify. Your **platform usage this billing cycle has gone beyond the prepaid amount** included in your subscription plan.",
+    "want": "1:7:ApifyUI.PraiseOpener:Usage praise: 'glad you're getting strong value'. Check whether this delays useful information, especially before a limit or billing notice.\n",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: flag curly-apostrophe usage praise",
+    "format": "md",
+    "input": "We\u2019re glad you\u2019re getting so much value from Apify.",
+    "want": "1:7:ApifyUI.PraiseOpener:Usage praise: 'glad you\u2019re getting so much value'. Check whether this delays useful information, especially before a limit or billing notice.\n",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: allow the usage notice without praise",
+    "format": "md",
+    "input": "You've **exceeded your free $5 monthly platform usage**, and all your running Actors have been aborted.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: allow glad you are here",
+    "format": "md",
+    "input": "We're glad you're here.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: allow results praise about an Actor",
+    "format": "md",
+    "input": "You're getting great results from this Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: allow a non-apostrophe separator in usage praise",
+    "format": "md",
+    "input": "We're glad youXre getting so much value from Apify.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: flag praise before an abort notice for a paying account (adapted real-source fixture)",
+    "format": "md",
+    "input": "We're glad you're getting so much value from Apify. You've **exceeded your limit of $100 monthly platform usage**, and all your running Actors have been aborted. To keep going, you can increase your custom usage limit to unlock higher limits.",
+    "want": "1:7:ApifyUI.PraiseOpener:Usage praise: 'glad you're getting so much value'. Check whether this delays useful information, especially before a limit or billing notice.\n",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: flag great-to-see praise before an upgrade prompt (adapted real-source fixture)",
+    "format": "md",
+    "input": "Great to see you're getting so much value from Apify! You've used **80% of your free platform usage**. To keep going, you can subscribe to a paid plan and increase your limits.",
+    "want": "1:1:ApifyUI.PraiseOpener:Usage praise: 'Great to see you're getting so much value'. Check whether this delays useful information, especially before a limit or billing notice.\n",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "ErrorFiller: skip front matter",
+    "format": "md",
+    "input": "---\ntitle: \"Oops, the build failed.\"\n---\nThe page body.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: flag list item",
+    "format": "md",
+    "input": "- Oops, the build failed.",
+    "want": "1:3:ApifyUI.ErrorFiller:'Oops' delays the fact or asks instead of telling. State what happened and the next step.\n",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: flag blockquote",
+    "format": "md",
+    "input": "> Oops, the build failed.",
+    "want": "1:3:ApifyUI.ErrorFiller:'Oops' delays the fact or asks instead of telling. State what happened and the next step.\n",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: flag HTML prose",
+    "format": "html",
+    "input": "<p>Oops, the build failed.</p>",
+    "want": "1:4:ApifyUI.ErrorFiller:'Oops' delays the fact or asks instead of telling. State what happened and the next step.\n",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: skip HTML code",
+    "format": "html",
+    "input": "<p><code>Oops, the build failed.</code></p>",
+    "want": "",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: skip inline code",
+    "format": "md",
+    "input": "Avoid `Oops, the build failed.` in error messages.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "ErrorFiller: skip fenced code",
+    "format": "md",
+    "input": "```text\nOops, the build failed.\n```",
+    "want": "",
+    "rule": "../styles/ApifyUI/ErrorFiller.yml"
+  },
+  {
+    "name": "PraiseOpener: skip front matter",
+    "format": "md",
+    "input": "---\ntitle: \"We're glad you're getting so much value from Apify.\"\n---\nThe page body.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: flag list item",
+    "format": "md",
+    "input": "- We're glad you're getting so much value from Apify.",
+    "want": "1:9:ApifyUI.PraiseOpener:Usage praise: 'glad you're getting so much value'. Check whether this delays useful information, especially before a limit or billing notice.\n",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: flag blockquote",
+    "format": "md",
+    "input": "> We're glad you're getting so much value from Apify.",
+    "want": "1:9:ApifyUI.PraiseOpener:Usage praise: 'glad you're getting so much value'. Check whether this delays useful information, especially before a limit or billing notice.\n",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: flag HTML prose",
+    "format": "html",
+    "input": "<p>We're glad you're getting so much value from Apify.</p>",
+    "want": "1:10:ApifyUI.PraiseOpener:Usage praise: 'glad you're getting so much value'. Check whether this delays useful information, especially before a limit or billing notice.\n",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: skip HTML code",
+    "format": "html",
+    "input": "<p><code>We're glad you're getting so much value from Apify.</code></p>",
+    "want": "",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: skip inline code",
+    "format": "md",
+    "input": "Avoid `We're glad you're getting so much value from Apify.` in error messages.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PraiseOpener: skip fenced code",
+    "format": "md",
+    "input": "```text\nWe're glad you're getting so much value from Apify.\n```",
+    "want": "",
+    "rule": "../styles/ApifyUI/PraiseOpener.yml"
+  },
+  {
+    "name": "PerformativeEmotion: flag sad to see you go",
+    "format": "md",
+    "input": "We're sad to see you go.",
+    "want": "1:7:ApifyUI.PerformativeEmotion:Performative emotion: 'sad to see you go': state the consequence factually instead of editorializing.\n",
+    "rule": "../styles/ApifyUI/PerformativeEmotion.yml"
+  },
+  {
+    "name": "PerformativeEmotion: flag sorry to see you go",
+    "format": "md",
+    "input": "Sorry to see you go. Your account will be deleted in 30 days.",
+    "want": "1:1:ApifyUI.PerformativeEmotion:Performative emotion: 'Sorry to see you go': state the consequence factually instead of editorializing.\n",
+    "rule": "../styles/ApifyUI/PerformativeEmotion.yml"
+  },
+  {
+    "name": "PerformativeEmotion: allow see you without a farewell",
+    "format": "md",
+    "input": "Sorry, we can't find that Actor. See your runs to go back.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PerformativeEmotion.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: flag a period after a URL (real-source fixture)",
+    "format": "md",
+    "input": "There is no API endpoint at this URL. Check the path in https://docs.apify.com/api/v2.",
+    "want": "1:57:ApifyUI.UrlTrailingPunctuation:'https://docs.apify.com/api/v2.' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it.\n",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: flag a comma after a URL",
+    "format": "md",
+    "input": "Copy a token from https://console.apify.com/settings/integrations, and set it as the APIFY_TOKEN environment variable.",
+    "want": "1:19:ApifyUI.UrlTrailingPunctuation:'https://console.apify.com/settings/integrations,' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it.\n",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: flag a closing parenthesis after a URL",
+    "format": "md",
+    "input": "Search the reference (https://docs.apify.com/api/v2) for valid paths.",
+    "want": "1:23:ApifyUI.UrlTrailingPunctuation:'https://docs.apify.com/api/v2)' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it.\n",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: allow a string that ends on the URL",
+    "format": "md",
+    "input": "For valid paths, see https://docs.apify.com/api/v2",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: allow a word after the URL",
+    "format": "md",
+    "input": "Set a token from https://console.apify.com/settings/integrations as the APIFY_TOKEN environment variable.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: allow a Markdown link target",
+    "format": "md",
+    "input": "Read the [API reference](https://docs.apify.com/api/v2) for valid paths.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: allow a URL that ends in a balanced parenthesis",
+    "format": "md",
+    "input": "See https://en.wikipedia.org/wiki/Mercury_(planet)",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: flag a period after a parenthetical URL",
+    "format": "md",
+    "input": "Read the docs (see https://docs.apify.com/api/v2).",
+    "want": "1:20:ApifyUI.UrlTrailingPunctuation:'https://docs.apify.com/api/v2)' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it.\n",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: flag a comma after a parenthetical URL",
+    "format": "md",
+    "input": "Read the docs (https://docs.apify.com/api/v2), then retry.",
+    "want": "1:16:ApifyUI.UrlTrailingPunctuation:'https://docs.apify.com/api/v2)' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it.\n",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: flag a period after a balanced parenthesis",
+    "format": "md",
+    "input": "See https://en.wikipedia.org/wiki/Mercury_(planet).",
+    "want": "1:5:ApifyUI.UrlTrailingPunctuation:'https://en.wikipedia.org/wiki/Mercury_(planet).' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it.\n",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: allow inline code before a period",
+    "format": "md",
+    "input": "Use `https://docs.apify.com/api/v2`.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: allow bold before a period",
+    "format": "md",
+    "input": "Use **https://docs.apify.com/api/v2**.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: skip fenced code",
+    "format": "md",
+    "input": "```bash\nhttp GET https://api.apify.com/v2/acts;\n```",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: skip front matter",
+    "format": "md",
+    "input": "---\ntitle: See https://example.com/a.\n---\n\nHello there.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: allow a period inside the URL path",
+    "format": "md",
+    "input": "Open https://x.com/a.b now.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: allow a link whose text is its URL",
+    "format": "md",
+    "input": "See [https://docs.apify.com](https://docs.apify.com).",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: skip a fence nested under a list item",
+    "format": "md",
+    "input": "- Run it:\n\n    ```bash\n    http GET https://api.apify.com/v2/acts;\n    ```",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: flag an ellipsis after a URL",
+    "format": "md",
+    "input": "Wait for https://docs.apify.com/api/v2...",
+    "want": "1:10:ApifyUI.UrlTrailingPunctuation:'https://docs.apify.com/api/v2.' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it.\n",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
   }
 ]

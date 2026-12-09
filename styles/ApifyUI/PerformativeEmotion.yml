@@ -14,3 +14,4 @@ tokens:
   - '\bAwesome[.!]\s*$'
   - '\bpoor users\b'
   - '\bpoor customers\b'
+  - '\b(?:sad|sorry) to see you go\b'
