@@ -11,7 +11,7 @@ scope: sentence
 nonword: true
 tokens:
   - "(?<!\\b(?:[Ii]f|[Ww]hen|[Oo]nce|[Ww]hile|[Bb]ecause|[Ss]ince|[Uu]nless|[Aa]lthough|[Aa]fter|[Bb]efore|[Uu]ntil|[Tt]hat|[Ww]hether|[Ww]here|[Ww]hich|[Ww]ho)\\b[^,;:]*)[a-z]{2,} but (?:it|it's|it’s|you|we|they|there|this|that|he|she)(?= (?!also\\b))"
-  - "(?<!\\b(?:[Ii]f|[Ww]hen|[Oo]nce|[Ww]hile|[Bb]ecause|[Ss]ince|[Uu]nless|[Aa]lthough|[Aa]fter|[Bb]efore|[Uu]ntil|[Tt]hat|[Ww]hether|[Ww]here|[Ww]hich|[Ww]ho)\\b[^,;:]*)(?<!\\b(?:both|between|you|we|they|I) )\\b[a-z]{2,} and (?:they|we|it|he|she|I) (?:are|is|was|were|will|can|could|would|should|have|has|had|do|does|did|may|might|must|don't|doesn't|can't|won't|also|then|needs?|gets?|takes?|makes?|runs?|returns?|works?|adds?|uses?|saves?|shows?|starts?|stops?|keeps?|gives?|lets?)\\b"
+  - "(?<!\\b(?:[Ii]f|[Ww]hen|[Oo]nce|[Ww]hile|[Bb]ecause|[Ss]ince|[Uu]nless|[Aa]lthough|[Aa]fter|[Bb]efore|[Uu]ntil|[Tt]hat|[Ww]hether|[Ww]here|[Ww]hich|[Ww]ho)\\b[^,;:]*)(?<!\\b(?:both|between|you|we|they|I) )\\b[a-z]{2,} and (?:they|we|it|he|she|I|there) (?:are|is|was|were|will|can|could|would|should|have|has|had|do|does|did|may|might|must|don't|doesn't|can't|won't|also|then|needs?|gets?|takes?|makes?|runs?|returns?|works?|adds?|uses?|saves?|shows?|starts?|stops?|keeps?|gives?|lets?)\\b"
   # A contraction is a subject and a verb in one word.
   - "(?<!\\b(?:[Ii]f|[Ww]hen|[Oo]nce|[Ww]hile|[Bb]ecause|[Ss]ince|[Uu]nless|[Aa]lthough|[Aa]fter|[Bb]efore|[Uu]ntil|[Tt]hat|[Ww]hether|[Ww]here|[Ww]hich|[Ww]ho)\\b[^,;:]*)[a-z]{2,} (?:and|but) (?:you're|you’re|we're|we’re|they're|they’re|it's|it’s|you'll|you’ll|we'll|we’ll|it'll|it’ll|they'll|they’ll|you've|you’ve|we've|we’ve)\\b"
   - "[a-z]{2,} so (?:don't|don’t|you'll|you’ll|we'll|we’ll|let's|let’s)\\b"

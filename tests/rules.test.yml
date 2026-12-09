@@ -5215,5 +5215,68 @@
     "input": "It is recommended to use a proxy. Use more lower-level APIs. Apify is a software company. On the other hand, it works.",
     "want": "",
     "rule": "../styles/Apify/UnidiomaticPhrases.yml"
+  },
+  {
+    "name": "SerialComma: flag a three-item list of verbs",
+    "format": "md",
+    "input": "Apify makes it easy to develop, run and publish cloud programs.",
+    "want": "1:24:Apify.SerialComma:Add a comma before the conjunction in 'develop, run and publish': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag a longer list",
+    "format": "md",
+    "input": "People can find, build, buy, sell, run and share cloud software.",
+    "want": "1:25:Apify.SerialComma:Add a comma before the conjunction in 'buy, sell, run and share': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag a list joined by or",
+    "format": "md",
+    "input": "Export the results as CSVs, PDFs or images.",
+    "want": "1:23:Apify.SerialComma:Add a comma before the conjunction in 'CSVs, PDFs or images': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a serial comma",
+    "format": "md",
+    "input": "Apify makes it easy to develop, run, and publish cloud programs.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a pair after a closed list",
+    "format": "md",
+    "input": "Companies can improve their products, sales, and marketing and thrive.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow an opening word or clause",
+    "format": "md",
+    "input": "However, developing and maintaining a scraper takes time. If the run fails, retry and check the log.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a participle phrase",
+    "format": "md",
+    "input": "The request fails in several places, causing retries and delays.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "CompoundComma: flag and before there are",
+    "format": "md",
+    "input": "Software is eating the world and there are now APIs for almost anything.",
+    "want": "1:24:Apify.CompoundComma:Add a comma before the conjunction in 'world and there are': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: allow and there are inside an opening clause",
+    "format": "md",
+    "input": "If the list is long and there are duplicates, remove them first.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundComma.yml"
   }
 ]
