@@ -387,5 +387,47 @@
     "rule": "ApifyUI.BackloadedUserConcern",
     "count": 1,
     "noReplacement": true
+  },
+  {
+    "name": "CommaThen: review a valid shared-subject sequence",
+    "rule": "Apify.CommaThen",
+    "count": 1,
+    "noReplacement": true
+  },
+  {
+    "name": "MissingWords: flag allows to without an object",
+    "rule": "Apify.MissingWords",
+    "count": 1,
+    "noReplacement": true
+  },
+  {
+    "name": "WrongWords: flag login used as a verb",
+    "rule": "Apify.WrongWords",
+    "count": 1,
+    "noReplacement": true
+  },
+  {
+    "name": "MissingArticles: flag sentence-start push",
+    "rule": "Apify.MissingArticles",
+    "count": 1,
+    "noReplacement": true
+  },
+  {
+    "name": "CommaSpacing: flag a space before a comma",
+    "rule": "Apify.CommaSpacing",
+    "count": 1,
+    "noReplacement": true
+  },
+  {
+    "name": "Contractions: retain ordinary can not",
+    "rule": "Apify.Contractions",
+    "count": 1,
+    "noReplacement": true
+  },
+  {
+    "name": "Contractions: retain just before a clear participle",
+    "rule": "Apify.Contractions",
+    "count": 1,
+    "noReplacement": true
   }
 ]

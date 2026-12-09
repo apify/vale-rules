@@ -1,0 +1,33 @@
+extends: substitution
+level: warning
+message: "A word is missing: '%s' instead of '%s'."
+# Applies to docs, UI, and content. Each pattern is a missing object, article, or "to"
+# that editors fixed by hand in the apify-docs history. Patterns need a fixed anchor,
+# so a missing article in free text stays out of scope.
+ignorecase: false
+nonword: true
+swap:
+  # "allows to do" needs an object: "allows you to do".
+  # Match a supported verb, not a quantifier such as "more". Consume it so
+  # older Vale versions can replay captures against the matched text.
+  "\\b((?:(?:doesn't|don't|does not|do not) )?(?:allows?|enables?|permits?)) to (access|add|build|change|configure|create|define|download|edit|export|extract|fetch|filter|find|get|install|load|make|provide|read|remove|run|save|scrape|select|send|set|specify|start|store|update|upload|use|view)\\b": '$1 you to $2'
+
+  # Missing article.
+  # "few", "little more", and "a number" can be complete phrases. Do not
+  # infer a missing article or preposition from their following word.
+  # "Actor or task runs" is a compound, so "or" is not in the lookahead.
+  '\b(allow|allows|enables|permit|permits|enabling|enable|starting|start|creating|create|building|build|publishing|publish|changing|deleting|delete|when|if|whenever) (Actor|actor)( (?:in|on|with|to|from|is|will|can|has|fails|finishes|starts|stops)\b|[.,;:)])': '$1 the $2$3'
+  '\b(change|select|choose|abort|resurrect|stop|rename) (Actor|actor) (build|run|task|version)\b': '$1 the $2 $3'
+
+  # Missing "to" before a verb.
+  '\b(want|wants|wanted|need|needs|needed|have|has|had) (extract|scrape|make|build|create|get|know|learn|install|download|upload|configure|specify|provide) (the|a|an|your|our|it|them|this|that|some|all|more|data)\b': '$1 to $2 $3'
+
+  # "Hover it" can mean moving a pointer or hovering over an element. Its
+  # preposition depends on the referent, so leave that choice to review.
+
+  # Missing "of".
+  '\b(take|takes|taking|took) advantage (the|a|an|this|these|that|those|your|our|its)\b': '$1 advantage of $2'
+
+  # An example may be a command ("e.g. run with debug logging"), not a noun
+  # phrase missing an article. Leave that choice to review. NoCommaAfterEg
+  # owns the comma policy; this rule must not introduce a conflicting comma.

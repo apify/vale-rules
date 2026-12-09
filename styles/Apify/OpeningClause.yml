@@ -1,0 +1,14 @@
+extends: existence
+level: warning
+message: "'%s' opens a clause, but the sentence has no comma. Add a comma after the clause, or join this fragment to the sentence before it."
+# Applies to docs, UI, and content. A sentence that starts with "If", "Unless",
+# "Although", or "Once" and has no comma is a fragment or lacks the comma after
+# its opening clause. Questions and short replies such as "If so, continue."
+# are skipped. The opener must be followed by a pronoun or a determiner, which
+# starts the clause's subject. That leaves out other uses of these words, such
+# as "Once is enough", "Once a day", and "If statements". IntroComma owns
+# "Once installing you can ...", so that form is skipped too.
+scope: sentence
+nonword: true
+tokens:
+  - '^(?!Once (?:installing|uninstalling|downloading|uploading|compiling|deploying|restarting|upgrading|updating) (?:you|we|they)\b)(?:If|Unless|Although|Once)(?= (?:you|we|they|it|he|she|there|the|your|our|its|their|this|that|these|those|an?(?! (?:day|week|month|year|hour|minute|second)\b)|no|any|all|some|each|every)\b[^,;:?!]{20,}[.]$)'
