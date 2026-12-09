@@ -3371,6 +3371,20 @@
     "want": "1:5:Apify.Brands:Use the correct brand name or casing: 'LangChain' instead of 'Langchain'.\n1:20:Apify.Brands:Use the correct brand name or casing: 'GitHub' instead of 'Github'.\n1:31:Apify.Brands:Use the correct brand name or casing: 'JavaScript' instead of 'javascript'.\n"
   },
   {
+    "name": "AcronymCase: flag a lowercase acronym in prose",
+    "format": "md",
+    "input": "Send the json payload.",
+    "want": "1:10:Apify.AcronymCase:Acronym should be uppercase: 'json'. Use the all-caps form in prose.\n",
+    "rule": "../styles/Apify/AcronymCase.yml"
+  },
+  {
+    "name": "AcronymCase: leave lowercase github to the spelling check",
+    "format": "md",
+    "input": "Push the code to github today.",
+    "want": "",
+    "rule": "../styles/Apify/AcronymCase.yml"
+  },
+  {
     "name": "Retired pronoun rule: complete prose keeps its subject",
     "format": "md",
     "input": "When you pay for platform usage, the cost depends on proxies, data transfers, memory, and run duration. It also depends on the number of retries when a request fails.",
