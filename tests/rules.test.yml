@@ -6215,5 +6215,103 @@
     "input": "Open dataset in the sidebar.",
     "want": "1:1:Apify.MissingArticles:Add an article before the noun in 'Open dataset'.\n",
     "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "SerialComma: flag adjectives that end in ed",
+    "format": "md",
+    "input": "They are small, well-defined and isolated.",
+    "want": "1:10:Apify.SerialComma:Add a comma before the conjunction in 'small, well-defined and isolated': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag a list of years",
+    "format": "md",
+    "input": "See the reports for 2017, 2018, 2019 and 2020.",
+    "want": "1:9:Apify.SerialComma:Add a comma before the conjunction in 'reports for 2017, 2018, 2019 and 2020': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a pair of participles before a preposition",
+    "format": "md",
+    "input": "Read the campaigns, summed up and written by the team.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a lowercase job title",
+    "format": "md",
+    "input": "We spoke with Tom Schiller, co-founder and CEO of the company.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a pair after as a result",
+    "format": "md",
+    "input": "The process is long. As a result, CTOs and developers can feel overwhelmed.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a date before a pair",
+    "format": "md",
+    "input": "On July 9, 2026, Codex joined Chat and Work.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a dash before the conjunction",
+    "format": "md",
+    "input": "The formats are HTML, RSS, JSONL - and CSV on request.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow after before a pair",
+    "format": "md",
+    "input": "Add it to the file, after creating and configuring the project.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "CompoundComma: allow a command with a bare object or a particle",
+    "format": "md",
+    "input": "Add milk and you'll lose the flavor. Set up the right process and it will crawl the web for you.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: retain a statement before and you'll",
+    "format": "md",
+    "input": "The Actor is ready and you'll see it in Console.",
+    "want": "1:14:Apify.CompoundComma:Add a comma before the conjunction in 'ready and you'll': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "UiArticles: allow open as an adjective and an -ing phrase",
+    "format": "md",
+    "input": "Check our open positions page. The time spent on retrieving page data adds up.",
+    "want": "",
+    "rule": "../styles/Apify/UiArticles.yml"
+  },
+  {
+    "name": "UiArticles: retain a page name that ends in ing",
+    "format": "md",
+    "input": "Go to pricing page to compare plans. Open monitoring tab in Console.",
+    "want": "1:1:Apify.UiArticles:Add 'the' before the name in 'Go to pricing page'.\n1:38:Apify.UiArticles:Add 'the' before the name in 'Open monitoring tab'.\n",
+    "rule": "../styles/Apify/UiArticles.yml"
+  },
+  {
+    "name": "SerialComma: retain a list of lowercase roles",
+    "format": "md",
+    "input": "The roles are admin, manager and owner.",
+    "want": "1:15:Apify.SerialComma:Add a comma before the conjunction in 'admin, manager and owner': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "CompoundComma: retain a plural subject before and you'll",
+    "format": "md",
+    "input": "Prices change and you'll need to update the Actor.",
+    "want": "1:8:Apify.CompoundComma:Add a comma before the conjunction in 'change and you'll': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
   }
 ]

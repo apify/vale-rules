@@ -5,6 +5,8 @@ message: "Add 'the' before the name in '%s'."
 # element takes an article: "Go to the Source tab", not "Go to Source tab".
 # The name is one or two words after a navigation verb or "on" or "under".
 # "open source" and "press release" are compounds, not a verb and a name.
+# "open" after a determiner is an adjective ("our open positions page"), and
+# an "-ing" word right after "on" starts a phrase ("on retrieving page data").
 nonword: true
 tokens:
-  - '(?<!-)\b(?![Oo]pen source\b|[Pp]ress release\b)(?:[Gg]o to|[Oo]pen|[Ss]witch to|[Nn]avigate to|[Cc]lick(?: on)?|[Ss]elect|[Pp]ress|[Oo]n|[Uu]nder) (?:(?!(?:the|a|an|your|this|that|each|any|every|my|our|its|their|his|her|which|whose|another|one|on|to|in|it|and|or|new|next|previous|up|out|into)\b)[A-Za-z]+ ){1,2}(?:tab|button|page|section|menu|dropdown|panel|sidebar|dialog|icon)\b'
+  - '(?<!-)(?<!\b(?:our|the|an|your|their|its) )\b(?![Oo]pen source\b|[Pp]ress release\b|[Oo]n [a-z]+ing\b)(?:[Gg]o to|[Oo]pen|[Ss]witch to|[Nn]avigate to|[Cc]lick(?: on)?|[Ss]elect|[Pp]ress|[Oo]n|[Uu]nder) (?:(?!(?:the|a|an|your|this|that|each|any|every|my|our|its|their|his|her|which|whose|another|one|on|to|in|it|and|or|new|next|previous|up|out|into)\b)[A-Za-z]+ ){1,2}(?:tab|button|page|section|menu|dropdown|panel|sidebar|dialog|icon)\b'
