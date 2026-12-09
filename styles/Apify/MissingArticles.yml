@@ -1,0 +1,16 @@
+extends: existence
+level: warning
+message: "Add an article before the noun in '%s'."
+# Applies to docs, UI, and content. Restrict checks to selected operations at
+# sentence start or after a pronoun, modal, or infinitive marker. This avoids
+# mistaking noun modifiers for verbs, and works without part-of-speech guesses.
+# Actor operations covered by MissingWords are omitted only from the Actor
+# branch. Other nouns still get checked after operations such as "start".
+# Unlisted verbs and idioms such as "move page to page" stay out of scope.
+# A capitalized noun is an interface label ("Open **Dataset**"), not a bare
+# generic noun, so nouns match in lowercase only. Verbs match in any case.
+scope: sentence
+nonword: true
+tokens:
+  - '(?:^|(?<=\b(?i:I|we|you|they|to|can|could|should|must|will|would|may|might) ))(?i:push|construct|open|view|use|deploy|load|copy|send|launch|connect|initialize|close) Actor\b(?= (?:in|on|with|to|from|for|as|by|is|will|can|has)\b)'
+  - '(?:^|(?<=\b(?i:I|we|you|they|to|can|could|should|must|will|would|may|might) ))(?i:push|construct|open|view|use|deploy|load|copy|send|launch|connect|initialize|close|enable|start|create|build|publish|change|delete) (?:task|dataset|webhook|schedule|scraper|crawler|proxy|token|URL|page|website|browser|server)\b(?= (?:in|on|with|to|from|for|as|by|is|will|can|has)\b)'

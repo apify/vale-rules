@@ -1,0 +1,36 @@
+extends: substitution
+level: warning
+message: "Use '%s' instead of '%s'."
+# Applies to docs, UI, and content. Each pattern is a fixed phrase that
+# standard English does not use, such as a double comparative or a verb with
+# the wrong preposition. "it is recommended to use" is correct and is skipped.
+# A comparative before a hyphen is part of a compound ("more lower-level").
+ignorecase: true
+nonword: true
+swap:
+  # A verb that needs a different complement.
+  '\b(recommend|recommends|suggest|suggests) to (use|run|set|add|create|start|keep|check|read|try|avoid|enable|disable|install|update|upgrade|store|save|do|make|choose|select|follow|have)\b': '$1 that you $2'
+  '\bpossibility to\b': 'option to'
+  '\bhow (it|they|this|that|the \w+) (look|looks|looked) like\b': 'what $1 $2 like'
+
+  # Double comparatives and superlatives.
+  '\bmore (better|faster|easier|cheaper|simpler|bigger|larger|smaller|slower|quicker|safer|harder|higher|lower|shorter|longer|cleaner|stronger|newer|older)\b(?!-)': '$1'
+  '\bmost (best|fastest|easiest|cheapest|simplest|biggest|largest|smallest|slowest|quickest|safest|hardest|highest|lowest|shortest|longest|newest|oldest)\b(?!-)': '$1'
+  '\bincreasingly more\b': 'increasingly'
+  '\b(too|so|as) much (requests|results|pages|items|runs|Actors|users|files|errors|options|features|records|rows|URLs)\b': '$1 many $2'
+
+  # Wrong word form.
+  '\bautomatized\b': 'automated'
+  '\bautomatize\b': 'automate'
+  '\boperation (system|systems)\b': 'operating $1'
+  '\bin the other hand\b': 'on the other hand'
+  '\bthe both\b': 'both'
+  # The following word is consumed so older Vale versions can replay the capture.
+  '\ba software( (?:that|which|for|to|is|was|can|will|with|called|named)\b|[.,;:])': 'software$1'
+
+  # Wrong or extra preposition.
+  '\b(leverage|leverages|leveraged|leveraging) from\b': '$1'
+  '\b(fill|fills|filled|filling) up (the|a|an|this|your|all|every) (form|forms|field|fields|input|inputs|details|survey)\b': '$1 in $2 $3'
+  '\b(comply|complies|complied) to\b': '$1 with'
+  '\bcapable to\b': 'able to'
+  '\baccording with\b': 'according to'

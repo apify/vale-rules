@@ -1,0 +1,15 @@
+extends: existence
+level: warning
+message: "Drop the hyphen in '%s': an adverb that ends in '-ly' takes none."
+# Applies to docs, UI, and content. "newly created", not "newly-created". Words
+# that end in "ly" but are not adverbs, such as "family" and "early", are
+# skipped, and so are URL slugs and longer hyphenated chains. The second word
+# must be a participle ("fully-managed"), since a noun compound such as
+# "reply-to" keeps its hyphen. A capitalized first word inside a sentence is
+# usually a name ("Grammarly-style"), so it is not checked there.
+nonword: true
+scope: sentence
+tokens:
+  - '(?<![-#/\w])(?!(?:family|only|early|daily|weekly|monthly|yearly|hourly|nightly|friendly|likely|unlikely|costly|timely|lonely|lovely|lively|elderly|orderly|ugly|silly|holy|curly|bully|belly|jelly|ally|rally|tally|fly|butterfly|apply|reply|supply|multiply|rely|comply|imply|assembly|anomaly|monopoly|poly|july|italy|quarterly|biweekly|bimonthly|fortnightly|deadly|scholarly|cowardly|worldly|stately|homely|ghostly|sickly|prickly|wobbly|bubbly|chilly|hilly|smelly|woolly|oily|wily|jolly|burly|surly|heavenly|leisurely|neighborly|manly|saintly|crumbly|firefly|dragonfly|reapply|resupply|melancholy|homily|lily|folly|gully)-)[a-z]{3,}ly-(?:[a-z]{2,}(?:ed|ing|en)|built|made|known|run|set|held|sent|found|shown|paid|kept)\b(?!-)'
+  # A capitalized adverb is checked only where it opens the sentence.
+  - '^(?!(?i:family|only|early|daily|weekly|monthly|yearly|hourly|nightly|friendly|likely|unlikely|costly|timely|lonely|lovely|lively|elderly|orderly|ugly|silly|holy|curly|bully|belly|jelly|ally|rally|tally|fly|butterfly|apply|reply|supply|multiply|rely|comply|imply|assembly|anomaly|monopoly|poly|july|italy|quarterly|biweekly|bimonthly|fortnightly|deadly|scholarly|cowardly|worldly|stately|homely|ghostly|sickly|prickly|wobbly|bubbly|chilly|hilly|smelly|woolly|oily|wily|jolly|burly|surly|heavenly|leisurely|neighborly|manly|saintly|crumbly|firefly|dragonfly|reapply|resupply|melancholy|homily|lily|folly|gully)-)[A-Z][a-z]{2,}ly-(?:[a-z]{2,}(?:ed|ing|en)|built|made|known|run|set|held|sent|found|shown|paid|kept)\b(?!-)'

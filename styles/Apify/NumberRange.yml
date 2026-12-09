@@ -1,0 +1,10 @@
+extends: existence
+level: warning
+message: "Fix the spacing in the range '%s'."
+# Applies to docs, UI, and content. Flags a number range with a space on one
+# side of the hyphen only, such as "Lines 6 -7". Negative decimals such as
+# "0.5 -0.25" are left alone.
+nonword: true
+tokens:
+  - '(?<=[A-Za-z] )\d+ -\d+\b(?!\.\d)'
+  - '(?<=[A-Za-z] )\d+- \d+\b'

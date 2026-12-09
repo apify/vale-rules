@@ -1,0 +1,86 @@
+extends: substitution
+level: warning
+message: "Use '%s' instead of '%s'."
+# Applies to docs, UI, and content. Real words in the wrong place pass a spelling check,
+# so each pattern names the context that makes the word wrong.
+ignorecase: true
+nonword: true
+swap:
+  # Typos that are real words.
+  '\bthee\b': the
+  '\bmorn\b': more
+  '\bwithing\b': within
+
+  # Confused pairs.
+  # A following comparison anchors "than"; "The service was faster then"
+  # uses "then" correctly to refer to an earlier time.
+  '\b(more|less|rather|other|better|worse|faster|slower|greater|fewer|higher|lower|larger|smaller|longer|shorter|easier|harder|cheaper|sooner|later) then (enough|expected|anticipated|required|needed|usual|before|\d+(?:[.,]\d+)?)\b': '$1 than $2'
+  # "your welcome email" is a possessive, so "welcome" may be followed only by "to".
+  '\byour (going to|trying to|looking for|able to|welcome(?! (?!to\b)[A-Za-z])|not(?!-))\b': "you're $1"
+  '\btheir (is|are|was|were) ': 'there $1 '
+  '\bthere own\b': 'their own'
+  "\\bit's own\\b": 'its own'
+  '\bits (a|an|the|not|been)\b': "it's $1"
+  # A quantifier takes a noun: "are to many requests". The other words can be
+  # verbs ("is to slow the crawler", "is to short-circuit"), so they may be
+  # followed only by a connecting word or punctuation.
+  '\b(is|are|was|were|be|been) to (many|much|few)\b': '$1 too $2'
+  '\b(is|are|was|were|be|been) to (long|short|big|small|slow|fast|large|high|low|late|early)\b(?!-)(?! (?!(?:for|to|and|or|but|so|when|if|that|because)\b)[A-Za-z])': '$1 too $2'
+  # After a linking verb, "not loose" is an adjective.
+  '\b(will|to|you|can|could|may|might|(?<!\b(?:is|are|was|were|be|been) )not|would) loose\b': '$1 lose'
+  '\b(take|takes|took|taking) affect\b': '$1 effect'
+  '\bside affect\b': 'side effect'
+  # Consume a supported participle rather than changing valid phrases such as
+  # "could of course" or "must of necessity".
+  '\b(could|should|would|must|might) of (been|done|had|made|seen|known|used|run|saved|sent|taken|given|gone|found|started|finished|failed|worked|helped)\b': '$1 have $2'
+  '\balot\b': a lot
+  '\bper say\b': per se
+  '\b(wise|vise)[- ]versa\b': vice versa
+  '\bsimilar to as\b': similar to
+  '\bas opposed from\b': as opposed to
+  '\b(seem|seems|seemed) as (an?)\b': '$1 like $2'
+
+  # "less" with a plural you can count.
+  '\bless(?= (?:(?:runtime|API|HTTP|proxy|platform|compute|network|failed) )?(?:requests|resources|errors|results|pages|items|runs|Actors|proxies|lines|steps|tokens|users|credits|events|calls|retries|records|files|rows|fields|bugs|problems|issues|options|features|clicks|servers|browsers|tabs|sessions|dependencies|URLs|datasets|tasks)\b)': 'fewer'
+
+  # The noun is one word. The verb is two.
+  # Include the following context so captured substitutions work on Vale 3.22.
+  '\b(to|can|will|you|should|must|please) setup( (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 set up$2'
+  '\b(to|can|will|you|should|must|please) login( (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 log in$2'
+  '\b(to|can|will|you|should|must|please) logout( (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 log out$2'
+  '\b(to|can|will|you|should|must|please) signup( (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 sign up$2'
+  '\b(to|can|will|you|should|must|please) backup( (?:the|a|an|your|to|with|using|and|in|or|for|by|again|first)\b|[.,;:)])': '$1 back up$2'
+
+  # Slips in fixed phrases.
+  '\b(often) times\b': '$1times'
+  '\bthe (all the)\b': '$1'
+  # An auxiliary after the noun or a location preposition before "you"
+  # establishes a possessive context. Bare indirect objects such as
+  # "shows you dataset statistics" must not be rewritten.
+  '\byou (Actor|dataset|API token) (is|was|has|had|will|can|must|should|would|could)\b': 'your $1 $2'
+  '\b(into|inside|within) you (Actor|dataset|API token)\b': '$1 your $2'
+  # "lets" for "let's" after a comma and before a bare verb.
+  # "lets go" can instead mean releasing something ("lets go of the lock").
+  ', lets (diverge|see|look|start|take|begin|move|dive|say|get|try|use|create|build|run|add|check)\b': ", let's $1"
+
+  # Common mass-noun forms in ordinary product prose. "Codes" is deliberately
+  # excluded: "program codes" and "source codes" can identify records or
+  # categories rather than mean executable code.
+  '\binformations\b': information
+  '\bfeedbacks\b': feedback
+  '\bsoftwares\b': software
+  '\bhardwares\b': hardware
+  '\badvices\b': advice
+  '\bequipments\b': equipment
+  '\bdocumentations\b': documentation
+
+  # Fixed phrases with the wrong preposition or an extra one.
+  # "depends of course on" is valid, so "of course" is skipped.
+  # "in the Internet Archive" and "nothing to discuss about the API" are
+  # valid. Their prepositions depend on the complete phrase, so don't swap
+  # bare "in the internet" or "discuss about".
+  '\b(depend|depends|depended|depending) (?:of(?! course\b)|from)\b': '$1 on'
+  '\b(consist|consists|consisted|consisting) from\b': '$1 of'
+  '\bdespite of\b': despite
+  '\bregardless to\b': regardless of
+  '\bby using of\b': by using
