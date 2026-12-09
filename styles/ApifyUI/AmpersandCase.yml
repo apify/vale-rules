@@ -1,0 +1,17 @@
+extends: existence
+level: suggestion
+message: "Sentence case: use lowercase after '&' in '%s', unless a name follows."
+# A label is sentence case on both sides of "&": "Login & privacy", not
+# "Login & Privacy". Only a label that stands alone is checked: a short string
+# with no closing punctuation. Inside a sentence, a capitalized pair names
+# something else, such as a tab or a document ("you agree to the Terms &
+# Conditions"), and keeps that thing's capitals.
+# Apify product names keep their capital. So does the title of a legal
+# document: a string with "Terms", "Conditions", "Policy", "Agreement",
+# "License", or "Notice" in it.
+# Quoted or linked text is left alone too: it repeats a title from somewhere
+# else, which keeps its own capitals.
+scope: 'sentence & ~link'
+nonword: true
+tokens:
+  - '(?<=^(?!["“‘])(?!.*\b(?:Terms|Conditions|Policy|Policies|Agreement|License|Notice)s?\b)(?:\S+ ){0,2})\b[A-Z][A-Za-z]+ & (?!(?:Actors?|Apify|Console|Store|Proxy|Crawlee)\b)[A-Z][a-z]+\b(?=(?: [^\s.!?]+){0,2}$)'

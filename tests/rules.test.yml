@@ -6516,5 +6516,54 @@
     "input": "We write JavaScript & Python every day.",
     "want": "1:10:Apify.SpellOutAnd:Symbol in a sentence ('JavaScript & Python'). Write 'and', or 'plus' for an amount added on top.\n",
     "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "AmpersandCase: flag a capital after an ampersand",
+    "format": "md",
+    "input": "API & Integrations\n\nLogin & Privacy",
+    "want": "1:1:ApifyUI.AmpersandCase:Sentence case: use lowercase after '&' in 'API & Integrations', unless a name follows.\n3:1:ApifyUI.AmpersandCase:Sentence case: use lowercase after '&' in 'Login & Privacy', unless a name follows.\n",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "AmpersandCase: allow sentence case after an ampersand",
+    "format": "md",
+    "input": "API & integrations\n\nSave & start",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "AmpersandCase: allow an Apify name after an ampersand",
+    "format": "md",
+    "input": "Tasks & Actors",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "AmpersandCase: allow a name inside a sentence",
+    "format": "md",
+    "input": "By signing up, you agree to the Terms & Conditions.\n\nYou can create one in the API & Integrations tab.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "AmpersandCase: allow the title of a legal document",
+    "format": "md",
+    "input": "Terms & Conditions\n\nPrivacy & Cookie Policy",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "AmpersandCase: flag a label with a word before the pair",
+    "format": "md",
+    "input": "Account Login & Privacy",
+    "want": "1:9:ApifyUI.AmpersandCase:Sentence case: use lowercase after '&' in 'Login & Privacy', unless a name follows.\n",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "AmpersandCase: allow a quoted title",
+    "format": "md",
+    "input": "“Jewelry & Accessories”",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
   }
 ]
