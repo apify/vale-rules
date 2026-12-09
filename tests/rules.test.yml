@@ -3417,5 +3417,601 @@
     "format": "md",
     "input": "If the developer wants, she or he can export it.",
     "want": "1:25:Apify.InclusiveLanguage:Use inclusive language: 'they' instead of 'she or he'.\n"
+  },
+  {
+    "name": "Placeholder marker: [placeholder]",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "[placeholder]",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: '[placeholder]': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: [label]",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "[label]",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: '[label]': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: [TBD]",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "[TBD]",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: '[TBD]': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: [tbd]",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "[tbd]",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: '[tbd]': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: [copy needed]",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "[copy needed]",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: '[copy needed]': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: [copy TK]",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "[copy TK]",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: '[copy TK]': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: [insert description here]",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "[insert description here]",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: '[insert': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: TODO",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "TODO",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: 'TODO': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: TODO: add copy",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "TODO: add copy",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: 'TODO': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: FIXME",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "FIXME",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: 'FIXME': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: HACK",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "HACK",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: 'HACK': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: Lorem ipsum dolor sit amet",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "Lorem ipsum dolor sit amet",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: 'Lorem ipsum': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: lorem ipsum dolor sit amet",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "lorem ipsum dolor sit amet",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: 'lorem ipsum': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: Coming soon",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "Coming soon",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: 'Coming soon': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: coming soon",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "coming soon",
+    "want": "1:1:ApifyUI.PlaceholderShipped:Placeholder shipped: 'coming soon': draft copy that was never finalized.\n"
+  },
+  {
+    "name": "Placeholder marker: Run an Actor",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "Run an Actor",
+    "want": ""
+  },
+  {
+    "name": "Placeholder marker: Describe your goal",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "Describe your goal",
+    "want": ""
+  },
+  {
+    "name": "Placeholder marker: Find an Actor for the results you want.",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "Find an Actor for the results you want.",
+    "want": ""
+  },
+  {
+    "name": "Placeholder marker: TODOist integration",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "TODOist integration",
+    "want": ""
+  },
+  {
+    "name": "Placeholder marker: HACKATHON registration",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "HACKATHON registration",
+    "want": ""
+  },
+  {
+    "name": "Placeholder marker: FIXMEsuffix",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "FIXMEsuffix",
+    "want": ""
+  },
+  {
+    "name": "Placeholder marker: Choose a label for your Actor.",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "Choose a label for your Actor.",
+    "want": ""
+  },
+  {
+    "name": "Placeholder marker: `[placeholder]`",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "`[placeholder]`",
+    "want": ""
+  },
+  {
+    "name": "Placeholder marker: ```text\n[placeholder]\n```",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "```text\n[placeholder]\n```",
+    "want": ""
+  },
+  {
+    "name": "Placeholder marker: Your {tokenKey} has expired.",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "Your {tokenKey} has expired.",
+    "want": ""
+  },
+  {
+    "name": "Placeholder marker: preLorem ipsum text",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "preLorem ipsum text",
+    "want": ""
+  },
+  {
+    "name": "Placeholder marker: Coming soonish",
+    "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
+    "format": "md",
+    "input": "Coming soonish",
+    "want": ""
+  },
+  {
+    "name": "SentenceCount: e.g. does not count as extra sentences",
+    "rule": "../styles/ApifyUI/SentenceCount.yml",
+    "format": "md",
+    "input": "Pick a tool, e.g. the scraper, to collect data.",
+    "want": ""
+  },
+  {
+    "name": "SentenceCount: i.e. does not count as extra sentences",
+    "rule": "../styles/ApifyUI/SentenceCount.yml",
+    "format": "md",
+    "input": "Set the option, i.e. the timeout, before you run.",
+    "want": ""
+  },
+  {
+    "name": "SentenceCount: etc. does not count as an extra sentence",
+    "rule": "../styles/ApifyUI/SentenceCount.yml",
+    "format": "md",
+    "input": "Collect data, images, etc. and export them later.",
+    "want": ""
+  },
+  {
+    "name": "SentenceCount: abbreviation plus two sentences stays within the limit",
+    "rule": "../styles/ApifyUI/SentenceCount.yml",
+    "format": "md",
+    "input": "Use e.g. the scraper. Then run it.",
+    "want": ""
+  },
+  {
+    "name": "SentenceCount: three real sentences still flag",
+    "rule": "../styles/ApifyUI/SentenceCount.yml",
+    "format": "md",
+    "input": "One here. Two now. Three total.",
+    "want": "1:9:ApifyUI.SentenceCount:String has 3 sentences: aim for 1-2 for UI copy.\n"
+  },
+  {
+    "name": "SentenceCount: a one-word No. sentence still counts",
+    "rule": "../styles/ApifyUI/SentenceCount.yml",
+    "format": "md",
+    "input": "Is it running? No. Done.",
+    "want": "1:14:ApifyUI.SentenceCount:String has 3 sentences: aim for 1-2 for UI copy.\n"
+  },
+  {
+    "name": "SentenceCount: No. before a number does not count",
+    "rule": "../styles/ApifyUI/SentenceCount.yml",
+    "format": "md",
+    "input": "See issue No. 5 for details. Then retry.",
+    "want": ""
+  },
+  {
+    "name": "preserve partial preview 1",
+    "format": "md",
+    "input": "Showing the first {shown} of {size}",
+    "want": "",
+    "rule": "../styles/ApifyUI/SystemVoice.yml"
+  },
+  {
+    "name": "preserve partial preview 2",
+    "format": "md",
+    "input": "Showing the first {shown} of this file",
+    "want": "",
+    "rule": "../styles/ApifyUI/SystemVoice.yml"
+  },
+  {
+    "name": "preserve partial preview 3",
+    "format": "md",
+    "input": "Showing the last 10 items",
+    "want": "",
+    "rule": "../styles/ApifyUI/SystemVoice.yml"
+  },
+  {
+    "name": "preserve form instruction 1",
+    "format": "md",
+    "input": "Fill in the Actor input form",
+    "want": "",
+    "rule": "../styles/Apify/PlainLanguage.yml"
+  },
+  {
+    "name": "preserve form instruction 2",
+    "format": "md",
+    "input": "Fill out the form below.",
+    "want": "",
+    "rule": "../styles/Apify/PlainLanguage.yml"
+  },
+  {
+    "name": "Punctuation: keep spaced slash between placeholders",
+    "format": "md",
+    "input": "{used} / {total}",
+    "want": "",
+    "rule": "../styles/Apify/Punctuation.yml"
+  },
+  {
+    "name": "Punctuation: keep spaced slash between quantities",
+    "format": "md",
+    "input": "512 MB / 4 GB",
+    "want": "",
+    "rule": "../styles/Apify/Punctuation.yml"
+  },
+  {
+    "name": "Punctuation: keep spaced slash between multiword names",
+    "format": "md",
+    "input": "New York / Los Angeles",
+    "want": "",
+    "rule": "../styles/Apify/Punctuation.yml"
+  },
+  {
+    "name": "FillerWords: keep 'every' before a noun",
+    "format": "md",
+    "input": "Shared across every project linked to it.",
+    "want": "",
+    "rule": "../styles/Apify/FillerWords.yml"
+  },
+  {
+    "name": "FillerWords: flag unspaced and/or",
+    "format": "md",
+    "input": "Export to JSON and/or CSV.",
+    "want": "1:16:Apify.FillerWords:Remove filler word or phrase: 'or' instead of 'and/or'.\n",
+    "rule": "../styles/Apify/FillerWords.yml"
+  },
+  {
+    "name": "FillerWords: flag spaced and / or",
+    "format": "md",
+    "input": "Export to JSON and / or CSV.",
+    "want": "1:16:Apify.FillerWords:Remove filler word or phrase: 'or' instead of 'and / or'.\n",
+    "rule": "../styles/Apify/FillerWords.yml"
+  },
+  {
+    "name": "FillerWords: skip words that contain and/or",
+    "format": "md",
+    "input": "Pick a brand/order pair.",
+    "want": "",
+    "rule": "../styles/Apify/FillerWords.yml"
+  },
+  {
+    "name": "retain correction Apify.PlainLanguage",
+    "format": "md",
+    "input": "approximately 20 items.",
+    "want": "1:1:Apify.PlainLanguage:Use plain language: 'about' instead of 'approximately'.\n",
+    "rule": "../styles/Apify/PlainLanguage.yml"
+  },
+  {
+    "name": "retain correction Apify.Punctuation",
+    "format": "md",
+    "input": "Use 1-on-1 meetings.",
+    "want": "1:5:Apify.Punctuation:Fix punctuation: '1on1' instead of '1-on-1'.\n",
+    "rule": "../styles/Apify/Punctuation.yml"
+  },
+  {
+    "name": "SentenceCount: message reports the actual four sentences",
+    "rule": "../styles/ApifyUI/SentenceCount.yml",
+    "format": "md",
+    "input": "One here. Two now. Three here. Four total.",
+    "want": "1:9:ApifyUI.SentenceCount:String has 4 sentences: aim for 1-2 for UI copy.\n"
+  },
+  {
+    "name": "SystemVoice: message names replacement before original",
+    "rule": "../styles/ApifyUI/SystemVoice.yml",
+    "format": "md",
+    "input": "Showing the results.",
+    "want": "1:1:ApifyUI.SystemVoice:System voice: 'The ' instead of 'Showing the ': sounds like a system, not a person.\n"
+  },
+  {
+    "name": "PossessiveStatus: message names replacement before original",
+    "rule": "../styles/ApifyUI/PossessiveStatus.yml",
+    "format": "md",
+    "input": "The run failed.",
+    "want": "1:1:ApifyUI.PossessiveStatus:Possessive status: 'Your run failed' instead of 'The run failed'. Use 'Your': it's the user's resource.\n"
+  },
+  {
+    "name": "BackloadedUserConcern: explain pending approval without an edit",
+    "rule": "../styles/ApifyUI/BackloadedUserConcern.yml",
+    "format": "md",
+    "input": "An admin needs to approve your request.",
+    "want": "1:1:ApifyUI.BackloadedUserConcern:Backloaded user concern: 'An admin needs to approve your'. State what the user is waiting for, such as 'Waiting for an admin to approve your request.'\n"
+  },
+  {
+    "name": "SystemVoice: preserve a direct result label",
+    "rule": "../styles/ApifyUI/SystemVoice.yml",
+    "format": "md",
+    "input": "Results are ready.",
+    "want": ""
+  },
+  {
+    "name": "PossessiveStatus: preserve a possessive status",
+    "rule": "../styles/ApifyUI/PossessiveStatus.yml",
+    "format": "md",
+    "input": "Your run failed.",
+    "want": ""
+  },
+  {
+    "name": "BackloadedUserConcern: preserve a pending approval status",
+    "rule": "../styles/ApifyUI/BackloadedUserConcern.yml",
+    "format": "md",
+    "input": "Waiting for an admin to approve your request.",
+    "want": ""
+  },
+  {
+    "name": "Brands: flag a lowercase brand in prose",
+    "format": "md",
+    "input": "Prices on amazon dropped.",
+    "want": "1:11:Apify.Brands:Use the correct brand name or casing: 'Amazon' instead of 'amazon'.\n",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: allow a bare domain",
+    "format": "md",
+    "input": "Prices on amazon.com dropped.",
+    "want": "",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: allow domains in email addresses, subdomains, and at sentence end",
+    "format": "md",
+    "input": "Email support@mongodb.com or see docs.docker.com/compose. Then visit amazon.com.",
+    "want": "",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: flag a lowercase brand beside its domain",
+    "format": "md",
+    "input": "Search docker on docker.com.",
+    "want": "1:8:Apify.Brands:Use the correct brand name or casing: 'Docker' instead of 'docker'.\n",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: allow The rest at the start of a sentence",
+    "format": "md",
+    "input": "The rest were 86.9% successful.",
+    "want": "",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: flag lowercase rest as the API style",
+    "format": "md",
+    "input": "Our rest api is down.",
+    "want": "1:5:Apify.Brands:Use the correct brand name or casing: 'REST' instead of 'rest'.\n",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: allow package names with an apify part",
+    "format": "md",
+    "input": "Use the apify-sdk-rs crate, langchain-apify, or n8n-nodes-apify.",
+    "want": "",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: flag a capitalized apify package name",
+    "format": "md",
+    "input": "Install the Apify-client package.",
+    "want": "1:13:Apify.Brands:Use the correct brand name or casing: 'apify-client' instead of 'Apify-client'.\n",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "LLMCallingCard: flag In today's with a straight apostrophe",
+    "format": "md",
+    "input": "In today's fast-paced world, data matters.",
+    "want": "1:1:ApifyContent.LLMCallingCard:LLM calling card 'In today's fast-paced world'. This phrase signals AI authorship. Rewrite or cut.\n",
+    "rule": "../styles/ApifyContent/LLMCallingCard.yml"
+  },
+  {
+    "name": "LLMCallingCard: flag In today's with a curly apostrophe and three modifiers",
+    "format": "md",
+    "input": "In today\u2019s rapidly evolving digital landscape, data matters.",
+    "want": "1:1:ApifyContent.LLMCallingCard:LLM calling card 'In today\u2019s rapidly evolving digital landscape'. This phrase signals AI authorship. Rewrite or cut.\n",
+    "rule": "../styles/ApifyContent/LLMCallingCard.yml"
+  },
+  {
+    "name": "LLMCallingCard: flag Let's unpack",
+    "format": "md",
+    "input": "Let's unpack the results.",
+    "want": "1:1:ApifyContent.LLMCallingCard:LLM calling card 'Let's unpack'. This phrase signals AI authorship. Rewrite or cut.\n",
+    "rule": "../styles/ApifyContent/LLMCallingCard.yml"
+  },
+  {
+    "name": "LLMCallingCard: allow In today's with a concrete noun",
+    "format": "md",
+    "input": "In today's update, we fixed the proxy bug. Let's look at the logs.",
+    "want": "",
+    "rule": "../styles/ApifyContent/LLMCallingCard.yml"
+  },
+  {
+    "name": "CurrencyFormat: flag a one-digit amount before the symbol",
+    "format": "md",
+    "input": "It costs 5$ a month.",
+    "want": "1:10:ApifyUI.CurrencyFormat:Currency format: '5$': put the currency symbol before the amount ($49, not 49$).\n",
+    "rule": "../styles/ApifyUI/CurrencyFormat.yml"
+  },
+  {
+    "name": "CurrencyFormat: allow the symbol before a one-digit amount",
+    "format": "md",
+    "input": "It costs $5 a month.",
+    "want": "",
+    "rule": "../styles/ApifyUI/CurrencyFormat.yml"
+  },
+  {
+    "name": "Spelling: flag a capitalized British form at the start of a sentence",
+    "format": "md",
+    "input": "Whilst it runs, check the logs.",
+    "want": "1:1:Apify.Spelling:Use American spelling: 'while' instead of 'Whilst'.\n",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "Spelling: flag summarise",
+    "format": "md",
+    "input": "We summarise the results.",
+    "want": "1:4:Apify.Spelling:Use American spelling: 'summarize' instead of 'summarise'.\n",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "Spelling: allow British spelling inside a name",
+    "format": "md",
+    "input": "See the National Cyber Security Centre guidance on the Open Government Licence and the Travelling Salesman Problem.",
+    "want": "",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "Spelling: allow American spelling",
+    "format": "md",
+    "input": "While it runs, we summarize the results.",
+    "want": "",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "ActorNameArticle: The E-commerce Scraping Tool extracts product data.",
+    "format": "md",
+    "input": "The E-commerce Scraping Tool extracts product data.",
+    "want": "1:1:Apify.ActorNameArticle:Drop 'the' before an Actor name: 'The E-commerce Scraping Tool'. Treat Actor names as proper nouns.\n",
+    "rule": "../styles/Apify/ActorNameArticle.yml"
+  },
+  {
+    "name": "ActorNameArticle: The Snipping Tool is useful.",
+    "format": "md",
+    "input": "The Snipping Tool is useful.",
+    "want": "",
+    "rule": "../styles/Apify/ActorNameArticle.yml"
+  },
+  {
+    "name": "NonLocalizableIdioms: flag hyphenated game-changer",
+    "format": "md",
+    "input": "This is a game-changer for teams.",
+    "want": "1:11:Apify.NonLocalizableIdioms:Non-localizable idiom: 'improvement' instead of 'game-changer'. Use plain language that translates cleanly.\n",
+    "rule": "../styles/Apify/NonLocalizableIdioms.yml"
+  },
+  {
+    "name": "NonLocalizableIdioms: allow plain language",
+    "format": "md",
+    "input": "This is a big improvement for teams.",
+    "want": "",
+    "rule": "../styles/Apify/NonLocalizableIdioms.yml"
+  },
+  {
+    "name": "RoboticPhrases: flag Don't hesitate to",
+    "format": "md",
+    "input": "Don't hesitate to contact us.",
+    "want": "1:1:ApifyUI.RoboticPhrases:Replace robotic phrase: '' instead of 'Don't hesitate to'.\n",
+    "rule": "../styles/ApifyUI/RoboticPhrases.yml"
+  },
+  {
+    "name": "RoboticPhrases: flag don't hesitate to with a curly apostrophe",
+    "format": "md",
+    "input": "Please don\u2019t hesitate to ask.",
+    "want": "1:8:ApifyUI.RoboticPhrases:Replace robotic phrase: '' instead of 'don\u2019t hesitate to'.\n",
+    "rule": "../styles/ApifyUI/RoboticPhrases.yml"
+  },
+  {
+    "name": "RoboticPhrases: allow a direct instruction",
+    "format": "md",
+    "input": "Contact us with any questions.",
+    "want": "",
+    "rule": "../styles/ApifyUI/RoboticPhrases.yml"
+  },
+  {
+    "name": "Brands: flag names moved from TechnologyNames",
+    "format": "md",
+    "input": "We use python, N8n, and Chat GPT. Install node.js first.",
+    "want": "1:8:Apify.Brands:Use the correct brand name or casing: 'Python' instead of 'python'.\n1:16:Apify.Brands:Use the correct brand name or casing: 'n8n' instead of 'N8n'.\n1:25:Apify.Brands:Use the correct brand name or casing: 'ChatGPT' instead of 'Chat GPT'.\n1:43:Apify.Brands:Use the correct brand name or casing: 'Node.js' instead of 'node.js'.\n",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Brands: allow technology names in domains and package names",
+    "format": "md",
+    "input": "See python.org, nodejs.org, n8n.io, and the crawlee-python package.",
+    "want": "",
+    "rule": "../styles/Apify/Brands.yml"
+  },
+  {
+    "name": "Retired TechnologyNames rule: one alert for Github",
+    "format": "md",
+    "input": "We host the code on Github.",
+    "absent": [
+      "Apify.TechnologyNames"
+    ]
+  },
+  {
+    "name": "Spelling: allow Opt-in as a modifier",
+    "format": "md",
+    "input": "Opt-in notifications are disabled.",
+    "want": "",
+    "rule": "../styles/Apify/Spelling.yml"
+  },
+  {
+    "name": "Spelling: allow Opted-out as a modifier",
+    "format": "md",
+    "input": "Opted-out users receive no emails.",
+    "want": "",
+    "rule": "../styles/Apify/Spelling.yml"
   }
 ]

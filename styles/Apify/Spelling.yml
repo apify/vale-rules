@@ -1,6 +1,13 @@
 extends: substitution
 level: warning
 message: "Use American spelling: '%s' instead of '%s'."
+# Also catch capitalized forms such as "Whilst" at the start of a sentence.
+ignorecase: true
+exceptions:
+  # Names and labels such as "National Cyber Security Centre", "Travelling
+  # Salesman Problem", or a "Customise Scraper" section: skip a capitalized
+  # word next to another capitalized word.
+  - '(?-i:(?<=\b[A-Z][a-z]+ )[A-Z][a-z]+|[A-Z][a-z]+(?= [A-Z][a-z]+\b))'
 scope:
   - summary
   - heading
@@ -28,6 +35,9 @@ swap:
   serialised: 'serialized'
   synchronise: 'synchronize'
   synchronised: 'synchronized'
+  summarise: 'summarize'
+  summarised: 'summarized'
+  summarising: 'summarizing'
   customise: 'customize'
   customised: 'customized'
   personalise: 'personalize'
@@ -59,8 +69,6 @@ swap:
   modelling: 'modeling'
   modelled: 'modeled'
   whilst: 'while'
-  opted-out: 'opted out'
-  opt-in: 'opt in'
   grey: 'gray'
   catalogue: 'catalog'
   finalise: 'finalize'
