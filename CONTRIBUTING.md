@@ -178,9 +178,9 @@ metadata files with their sources, and lints with the installed package. It does
 not contact GitHub or publish anything. A sandbox that prohibits local listening
 sockets needs permission to run this test.
 
-Dedicated positive and valid-text cases currently cover 34 of 228 rules. The
+Dedicated positive and valid-text cases currently cover 40 of 227 rules. The
 coverage report requires both kinds for every tested rule and reports the
-remaining 194. It is not a complete rule-coverage claim. Consumer Views, JSON or
+remaining 187. It is not a complete rule-coverage claim. Consumer Views, JSON or
 TypeScript extraction, and real consumer repository corpora still need their
 own integration tests.
 
@@ -277,6 +277,10 @@ enable a renamed check. Rule removal is a minor change under the policy above.
 Acronym expansion is an editorial review task. No first-use rule ships in
 the shared style. These rule additions and removals require a minor release
 under the versioning policy.
+
+`Apify.TechnologyNames` is removed. Its swaps now live in `Apify.Brands`, so a
+brand-casing error gets one warning instead of two. Removing the rule is a
+minor change under the policy above.
 
 Task and schedule casing now share `Apify.GenericTechnicalTerms`. The separate
 `Apify.TaskCapitalization` rule introduced during development isn't shipped.
