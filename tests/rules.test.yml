@@ -4760,5 +4760,75 @@
     "input": "Fully-fledged Actors run here.",
     "want": "1:1:Apify.LyHyphen:Drop the hyphen in 'Fully-fledged': an adverb that ends in '-ly' takes none.\n",
     "rule": "../styles/Apify/LyHyphen.yml"
+  },
+  {
+    "name": "UiArticles: flag a missing article before a tab name",
+    "format": "md",
+    "input": "Go to Source tab and open the code.",
+    "want": "1:1:Apify.UiArticles:Add 'the' before the name in 'Go to Source tab'.\n",
+    "rule": "../styles/Apify/UiArticles.yml"
+  },
+  {
+    "name": "UiArticles: flag a missing article before a button name",
+    "format": "md",
+    "input": "Click Start button and wait a few seconds.",
+    "want": "1:1:Apify.UiArticles:Add 'the' before the name in 'Click Start button'.\n",
+    "rule": "../styles/Apify/UiArticles.yml"
+  },
+  {
+    "name": "UiArticles: flag a missing article after on",
+    "format": "md",
+    "input": "The badge is shown on Actor detail page.",
+    "want": "1:20:Apify.UiArticles:Add 'the' before the name in 'on Actor detail page'.\n",
+    "rule": "../styles/Apify/UiArticles.yml"
+  },
+  {
+    "name": "UiArticles: allow an article and compounds",
+    "format": "md",
+    "input": "Go to the Source tab. Open a new tab. Click on the button. This is an open source page.",
+    "want": "",
+    "rule": "../styles/Apify/UiArticles.yml"
+  },
+  {
+    "name": "UnidiomaticPhrases: flag a double comparative",
+    "format": "md",
+    "input": "This approach is more easier to maintain.",
+    "want": "1:18:Apify.UnidiomaticPhrases:Use 'easier' instead of 'more easier'.\n",
+    "rule": "../styles/Apify/UnidiomaticPhrases.yml"
+  },
+  {
+    "name": "UnidiomaticPhrases: flag recommend with an infinitive",
+    "format": "md",
+    "input": "We recommend to use a proxy.",
+    "want": "1:4:Apify.UnidiomaticPhrases:Use 'recommend that you use' instead of 'recommend to use'.\n",
+    "rule": "../styles/Apify/UnidiomaticPhrases.yml"
+  },
+  {
+    "name": "UnidiomaticPhrases: flag a wrong preposition",
+    "format": "md",
+    "input": "Fill up the fields and save.",
+    "want": "1:1:Apify.UnidiomaticPhrases:Use 'Fill in the fields' instead of 'Fill up the fields'.\n",
+    "rule": "../styles/Apify/UnidiomaticPhrases.yml"
+  },
+  {
+    "name": "UnidiomaticPhrases: flag automatized",
+    "format": "md",
+    "input": "The process is fully automatized.",
+    "want": "1:22:Apify.UnidiomaticPhrases:Use 'automated' instead of 'automatized'.\n",
+    "rule": "../styles/Apify/UnidiomaticPhrases.yml"
+  },
+  {
+    "name": "UnidiomaticPhrases: flag an article before software",
+    "format": "md",
+    "input": "Apify is a software that runs scrapers.",
+    "want": "1:10:Apify.UnidiomaticPhrases:Use 'software that' instead of 'a software that'.\n",
+    "rule": "../styles/Apify/UnidiomaticPhrases.yml"
+  },
+  {
+    "name": "UnidiomaticPhrases: allow correct phrases",
+    "format": "md",
+    "input": "It is recommended to use a proxy. Use more lower-level APIs. Apify is a software company. On the other hand, it works.",
+    "want": "",
+    "rule": "../styles/Apify/UnidiomaticPhrases.yml"
   }
 ]
