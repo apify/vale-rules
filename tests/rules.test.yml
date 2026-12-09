@@ -3979,5 +3979,61 @@
     "input": "See https://en.wikipedia.org/wiki/Mercury_(planet)",
     "want": "",
     "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: flag a period after a parenthetical URL",
+    "format": "md",
+    "input": "Read the docs (see https://docs.apify.com/api/v2).",
+    "want": "1:20:ApifyUI.UrlTrailingPunctuation:'https://docs.apify.com/api/v2)' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it.\n",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: flag a comma after a parenthetical URL",
+    "format": "md",
+    "input": "Read the docs (https://docs.apify.com/api/v2), then retry.",
+    "want": "1:16:ApifyUI.UrlTrailingPunctuation:'https://docs.apify.com/api/v2)' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it.\n",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: flag a period after a balanced parenthesis",
+    "format": "md",
+    "input": "See https://en.wikipedia.org/wiki/Mercury_(planet).",
+    "want": "1:5:ApifyUI.UrlTrailingPunctuation:'https://en.wikipedia.org/wiki/Mercury_(planet).' puts punctuation right after the URL. End on the URL, or move the URL so a word follows it.\n",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: allow inline code before a period",
+    "format": "md",
+    "input": "Use `https://docs.apify.com/api/v2`.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: allow bold before a period",
+    "format": "md",
+    "input": "Use **https://docs.apify.com/api/v2**.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: skip fenced code",
+    "format": "md",
+    "input": "```bash\nhttp GET https://api.apify.com/v2/acts;\n```",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: skip front matter",
+    "format": "md",
+    "input": "---\ntitle: See https://example.com/a.\n---\n\nHello there.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
+  },
+  {
+    "name": "UrlTrailingPunctuation: allow a period inside the URL path",
+    "format": "md",
+    "input": "Open https://x.com/a.b now.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UrlTrailingPunctuation.yml"
   }
 ]

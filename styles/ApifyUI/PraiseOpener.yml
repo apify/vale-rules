@@ -2,7 +2,7 @@
 # Why: Usage praise before a limit, abort, or billing notice delays the information
 #   the user needs to act on. A match does not prove bad news follows, so review it
 #   in context.
-# Scope: Vale skips front matter, as the other UI error rules do. Consumer
+# Scope: text & ~frontmatter skips front matter, as the other UI error rules do. Consumer
 #   configuration controls which files Vale checks; these comments don't exclude
 #   README or documentation files.
 # Export: ApifyUI style, suggestion level.
