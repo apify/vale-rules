@@ -6376,5 +6376,33 @@
     "input": "The run is not finished yet.",
     "want": "",
     "rule": "../styles/Apify/PositiveForm.yml"
+  },
+  {
+    "name": "SerialComma: allow two adjectives before a noun",
+    "format": "md",
+    "input": "Provide clear, concise titles and descriptions for your Actor. Write comprehensive, helpful answers and mention your product.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a name before two participles",
+    "format": "md",
+    "input": "The text was produced by ChatGPT, untouched and unedited.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: retain three adjectives",
+    "format": "md",
+    "input": "Datacenter proxies are a cheap, fast and stable way to mask your identity.",
+    "want": "1:26:Apify.SerialComma:Add a comma before the conjunction in 'cheap, fast and stable': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: retain a list with a two-word item",
+    "format": "md",
+    "input": "You can share Actor runs, Actor builds and storage resources.",
+    "want": "1:21:Apify.SerialComma:Add a comma before the conjunction in 'runs, Actor builds and storage': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
   }
 ]
