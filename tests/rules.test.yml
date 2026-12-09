@@ -3353,8 +3353,8 @@
   {
     "name": "flag a miscased technology name",
     "format": "md",
-    "input": "Push the code to Langchain.",
-    "want": "1:18:Apify.Misspellings:Check the spelling of 'Langchain'.\n",
+    "input": "Push the code to Gitlab.",
+    "want": "1:18:Apify.Misspellings:Use 'GitLab' instead of 'Gitlab'.\n",
     "rule": "../styles/Apify/Misspellings.yml"
   },
   {
@@ -3363,6 +3363,12 @@
     "input": "Use GitLab, LangChain, and WebKit.",
     "want": "",
     "rule": "../styles/Apify/Misspellings.yml"
+  },
+  {
+    "name": "Misspellings: a miscased brand gets one alert, from Brands",
+    "format": "md",
+    "input": "Use Langchain with Github and javascript.",
+    "want": "1:5:Apify.Brands:Use the correct brand name or casing: 'LangChain' instead of 'Langchain'.\n1:20:Apify.Brands:Use the correct brand name or casing: 'GitHub' instead of 'Github'.\n1:31:Apify.Brands:Use the correct brand name or casing: 'JavaScript' instead of 'javascript'.\n"
   },
   {
     "name": "Retired pronoun rule: complete prose keeps its subject",
