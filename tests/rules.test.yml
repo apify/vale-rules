@@ -6355,5 +6355,26 @@
     "input": "The table shows the average, minimum and overall share of products.",
     "want": "1:21:Apify.SerialComma:Add a comma before the conjunction in 'average, minimum and overall': a list of three or more takes a serial comma.\n",
     "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "PositiveForm: flag a double negative",
+    "format": "md",
+    "input": "A timeout is not uncommon on large sites.",
+    "want": "1:14:Apify.PositiveForm:Positive form: 'common' instead of 'not uncommon': express positively for clarity (Strunk #18).\n",
+    "rule": "../styles/Apify/PositiveForm.yml"
+  },
+  {
+    "name": "PositiveForm: allow does not need to",
+    "format": "md",
+    "input": "The Actor doesn't need to run again. You don't need to change the input.",
+    "want": "",
+    "rule": "../styles/Apify/PositiveForm.yml"
+  },
+  {
+    "name": "PositiveForm: allow a plain negative",
+    "format": "md",
+    "input": "The run is not finished yet.",
+    "want": "",
+    "rule": "../styles/Apify/PositiveForm.yml"
   }
 ]
