@@ -1,0 +1,10 @@
+extends: existence
+level: suggestion
+message: "Split the sentence at the semicolon, or use a comma or a colon."
+# A semicolon that joins two clauses makes one long sentence out of two short
+# ones. A sentence with two or more semicolons is left alone: it is a list
+# whose items contain commas.
+scope: sentence
+nonword: true
+tokens:
+  - '(?<=^[^;]*[\w)"’''])\;(?= [^;]*$)'

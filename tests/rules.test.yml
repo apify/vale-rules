@@ -6404,5 +6404,68 @@
     "input": "You can share Actor runs, Actor builds and storage resources.",
     "want": "1:21:Apify.SerialComma:Add a comma before the conjunction in 'runs, Actor builds and storage': a list of three or more takes a serial comma.\n",
     "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "Semicolons: flag a semicolon that joins two clauses",
+    "format": "md",
+    "input": "The run failed; try again later.",
+    "want": "1:15:Apify.Semicolons:Split the sentence at the semicolon, or use a comma or a colon.\n",
+    "rule": "../styles/Apify/Semicolons.yml"
+  },
+  {
+    "name": "Semicolons: allow a list separated by semicolons",
+    "format": "md",
+    "input": "Pick a plan: Free, for testing; Starter, for small teams; or Scale, for production.",
+    "want": "",
+    "rule": "../styles/Apify/Semicolons.yml"
+  },
+  {
+    "name": "Semicolons: allow a semicolon in code",
+    "format": "md",
+    "input": "Run `cd app; npm start` in the terminal.",
+    "want": "",
+    "rule": "../styles/Apify/Semicolons.yml"
+  },
+  {
+    "name": "SerialComma: allow a list with an even item",
+    "format": "md",
+    "input": "Relate it to news, science, research, even politics and art.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: retain a list before a later even",
+    "format": "md",
+    "input": "We ship cheap, fast and stable proxies and even free ones.",
+    "want": "1:9:Apify.SerialComma:Add a comma before the conjunction in 'cheap, fast and stable': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "Misspellings: flag a misspelling in body text",
+    "format": "md",
+    "input": "This is wierd text.",
+    "want": "1:9:Apify.Misspellings:Check the spelling of 'wierd'.\n",
+    "rule": "../styles/Apify/Misspellings.yml"
+  },
+  {
+    "name": "YearComma: flag a missing comma after the year",
+    "format": "md",
+    "input": "On August 5, 2024 the team shipped it.",
+    "want": "1:4:Apify.YearComma:Add a comma after the year in 'August 5, 2024'.\n",
+    "rule": "../styles/Apify/YearComma.yml"
+  },
+  {
+    "name": "YearComma: allow a comma after the year",
+    "format": "md",
+    "input": "On August 5, 2024, the team shipped it.",
+    "want": "",
+    "rule": "../styles/Apify/YearComma.yml"
+  },
+  {
+    "name": "YearComma: allow a date that ends the sentence",
+    "format": "md",
+    "input": "The team shipped it on August 5, 2024.",
+    "want": "",
+    "rule": "../styles/Apify/YearComma.yml"
   }
 ]

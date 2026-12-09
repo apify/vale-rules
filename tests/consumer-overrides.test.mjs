@@ -38,3 +38,21 @@ test('Academy override preserves intentional bolding without disabling other sec
     rmSync(directory, {recursive: true, force: true});
   }
 });
+
+test('Misspellings checks front matter prose and skips identifier fields', () => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'vale-frontmatter-'));
+  try {
+    writeFileSync(path.join(directory, '.vale.ini'), [
+      `StylesPath = ${path.join(root, 'styles')}`,
+      'MinAlertLevel = suggestion', '[*.md]', 'Apify.Misspellings = YES', '',
+    ].join('\n'));
+    writeFileSync(path.join(directory, 'page.md'), '---\napplies-to: ui\nslug: wierd-slug\ntitle: A wierd title\n---\n\nThe ui is wierd.\n');
+    const result = spawnSync(executable, ['--no-global', '--output=JSON', 'page.md'], {cwd: directory, encoding: 'utf8', timeout: 30000});
+    assert.ifError(result.error);
+    assert.ok([0, 1].includes(result.status), result.stderr || result.stdout);
+    const alerts = Object.values(JSON.parse(result.stdout)).flat().filter(a => a.Check === 'Apify.Misspellings');
+    assert.deepEqual(alerts.map(a => `${a.Line}:${a.Match}`).sort(), ['4:wierd', '7:ui', '7:wierd']);
+  } finally {
+    rmSync(directory, {recursive: true, force: true});
+  }
+});
