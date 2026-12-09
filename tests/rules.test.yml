@@ -3281,6 +3281,144 @@
     ]
   },
   {
+    "name": "ListItemEndPunctuation: flag list items ending in a comma or semicolon",
+    "format": "md",
+    "input": "Before you start:\n\n- Install Node.js,\n- Create an account;\n- Run the Actor",
+    "want": "3:18:Apify.ListItemEndPunctuation:List item ends with ','. End it with a period, or with nothing.\n4:20:Apify.ListItemEndPunctuation:List item ends with ';'. End it with a period, or with nothing.\n",
+    "rule": "../styles/Apify/ListItemEndPunctuation.yml"
+  },
+  {
+    "name": "ListItemEndPunctuation: allow list items ending in a period or nothing",
+    "format": "md",
+    "input": "Before you start:\n\n- Install Node.js\n- Create an account.",
+    "want": "",
+    "rule": "../styles/Apify/ListItemEndPunctuation.yml"
+  },
+  {
+    "name": "CompoundModifiers: flag an open compound before a noun",
+    "format": "md",
+    "input": "The Actor streams real time data to your app.",
+    "want": "1:19:Apify.CompoundModifiers:Hyphenate the compound modifier before a noun: 'real-time' instead of 'real time'.\n",
+    "rule": "../styles/Apify/CompoundModifiers.yml"
+  },
+  {
+    "name": "CompoundModifiers: allow real time used as a noun",
+    "format": "md",
+    "input": "The Actor returns data in real time. He started putting real time into it.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundModifiers.yml"
+  },
+  {
+    "name": "OpenCompounds: flag in real-time with no noun after it",
+    "format": "md",
+    "input": "The Actor processes data in real-time, so you can act on it.",
+    "want": "1:26:Apify.OpenCompounds:Don't hyphenate this phrase when no noun follows: 'in real time' instead of 'in real-time'.\n",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: allow in real-time before a noun or a paired modifier",
+    "format": "md",
+    "input": "Build in real-time data pipelines, or rely on real-time, market-wide visibility.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "GenderedPronoun: flag he for an unnamed user",
+    "format": "md",
+    "input": "When the user logs in, his dashboard opens.",
+    "want": "1:6:Apify.GenderedPronoun:Gendered pronoun for an unnamed person: 'the user logs in, his'. Use 'they' or 'their'.\n",
+    "rule": "../styles/Apify/GenderedPronoun.yml"
+  },
+  {
+    "name": "GenderedPronoun: skip he or she and a named person",
+    "format": "md",
+    "input": "If the developer wants, he or she can export it. A developer, Gary, built his first Actor.",
+    "want": "",
+    "rule": "../styles/Apify/GenderedPronoun.yml"
+  },
+  {
+    "name": "TwentyFourHourTime: flag a 24-hour time",
+    "format": "md",
+    "input": "The run starts at 17:00 every day.",
+    "want": "1:19:Apify.TwentyFourHourTime:Use the 12-hour clock: '17:00' (for example, 8 am or 3:30 pm).\n",
+    "rule": "../styles/Apify/TwentyFourHourTime.yml"
+  },
+  {
+    "name": "TwentyFourHourTime: allow 12-hour times, seconds, and timestamps",
+    "format": "md",
+    "input": "The run starts at 11:30 or 09:00 AM. It finished at 08:36:12, as 2026-11-02T11:00:00+01:00 shows.",
+    "want": "",
+    "rule": "../styles/Apify/TwentyFourHourTime.yml"
+  },
+  {
+    "name": "TimeFormat: flag a missing space and periods in am and pm",
+    "format": "md",
+    "input": "The schedule runs at 5pm and at 9 a.m.",
+    "want": "1:22:Apify.TimeFormat:Time format: '5pm'. Put a space before am or pm, and no periods: '5 pm' or '11:30 AM'.\n1:33:Apify.TimeFormat:Time format: '9 a.m.'. Put a space before am or pm, and no periods: '5 pm' or '11:30 AM'.\n",
+    "rule": "../styles/Apify/TimeFormat.yml"
+  },
+  {
+    "name": "TimeFormat: allow 5 pm, 11:30 AM, and a slug",
+    "format": "md",
+    "input": "The schedule runs at 5 pm and at 11:30 AM. The slug is daily-9am.",
+    "want": "",
+    "rule": "../styles/Apify/TimeFormat.yml"
+  },
+  {
+    "name": "OpenCompounds: allow real-time before and with a shared noun",
+    "format": "md",
+    "input": "Invest in real-time and batch processing.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: allow real-time before or with a shared noun",
+    "format": "md",
+    "input": "Invest in real-time or historical data pipelines.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: allow real-time before as well as with a shared noun",
+    "format": "md",
+    "input": "Invest in real-time as well as batch processing.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: allow real-time before a comma and another modifier",
+    "format": "md",
+    "input": "Invest in real-time, automated processing.",
+    "want": "",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "OpenCompounds: flag in real-time before a comma and a new clause",
+    "format": "md",
+    "input": "Prices update in real-time, enabling you to react. Track quality in real-time, and fix it.",
+    "want": "1:15:Apify.OpenCompounds:Don't hyphenate this phrase when no noun follows: 'in real time' instead of 'in real-time'.\n1:66:Apify.OpenCompounds:Don't hyphenate this phrase when no noun follows: 'in real time' instead of 'in real-time'.\n",
+    "rule": "../styles/Apify/OpenCompounds.yml"
+  },
+  {
+    "name": "ListItemEndPunctuation: allow a comma before a continuation line",
+    "format": "md",
+    "input": "Before you start:\n\n- Install Node.js,\n  then run the Actor.\n- Create an account.",
+    "want": "",
+    "rule": "../styles/Apify/ListItemEndPunctuation.yml"
+  },
+  {
+    "name": "GenderedPronoun: he or she gets one alert, from InclusiveLanguage",
+    "format": "md",
+    "input": "If the developer wants, he or she can export it.",
+    "want": "1:25:Apify.InclusiveLanguage:Use inclusive language: 'they' instead of 'he or she'.\n"
+  },
+  {
+    "name": "GenderedPronoun: she or he gets one alert, from InclusiveLanguage",
+    "format": "md",
+    "input": "If the developer wants, she or he can export it.",
+    "want": "1:25:Apify.InclusiveLanguage:Use inclusive language: 'they' instead of 'she or he'.\n"
+  },
+  {
     "name": "Placeholder marker: [placeholder]",
     "rule": "../styles/ApifyUI/PlaceholderShipped.yml",
     "format": "md",
