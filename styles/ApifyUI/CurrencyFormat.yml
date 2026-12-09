@@ -3,5 +3,5 @@ level: suggestion
 message: "Currency format: '%s': put the currency symbol before the amount ($49, not 49$)."
 nonword: true
 tokens:
-  - '\b\d[\d,.]+\$'
-  - '\b\d[\d,.]+€'
+  - '\b\d[\d,.]*\$'
+  - '\b\d[\d,.]*€'
