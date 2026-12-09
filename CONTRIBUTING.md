@@ -178,9 +178,10 @@ metadata files with their sources, and lints with the installed package. It does
 not contact GitHub or publish anything. A sandbox that prohibits local listening
 sockets needs permission to run this test.
 
-Dedicated positive and valid-text cases currently cover 34 of 227 rules. The
-coverage report requires both kinds for every tested rule and reports the
-remaining 193. It is not a complete rule-coverage claim. Consumer Views, JSON or
+Dedicated positive and valid-text cases cover only some rules. Run
+`node tools/report-test-coverage.mjs` for the current totals. The coverage
+report requires both kinds for every tested rule and counts the rules that lack
+them. It is not a complete rule-coverage claim. Consumer Views, JSON or
 TypeScript extraction, and real consumer repository corpora still need their
 own integration tests.
 
