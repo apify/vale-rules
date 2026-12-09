@@ -6593,5 +6593,26 @@
     "input": "Never put \"etc.\" after a list that opens with \"such as\".",
     "want": "",
     "rule": "../styles/Apify/QuotePunctuation.yml"
+  },
+  {
+    "name": "ParagraphLength: flag a paragraph with seven sentences",
+    "format": "md",
+    "input": "The run starts. It loads the page. It reads the title. It saves the item. It opens the next link. It repeats the steps. It stops at the limit.",
+    "want": "1:15:Apify.ParagraphLength:This paragraph has more than 6 sentences. Split it, or turn it into a list or a table.\n",
+    "rule": "../styles/Apify/ParagraphLength.yml"
+  },
+  {
+    "name": "ParagraphLength: allow a paragraph with six sentences",
+    "format": "md",
+    "input": "The run starts. It loads the page. It reads the title. It saves the item. It opens the next link. It stops at the limit.",
+    "want": "",
+    "rule": "../styles/Apify/ParagraphLength.yml"
+  },
+  {
+    "name": "ParagraphLength: allow abbreviations and a long list item",
+    "format": "md",
+    "input": "Use a proxy, e.g. a residential one, i.e. a home address, etc. as needed. It loads the page. It reads the title. It saves the item. It opens the next link. It stops at the limit.\n\n- The run starts. It loads the page. It reads the title. It saves the item. It opens the next link. It repeats the steps. It stops at the limit.",
+    "want": "",
+    "rule": "../styles/Apify/ParagraphLength.yml"
   }
 ]
