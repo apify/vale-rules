@@ -3353,8 +3353,8 @@
   {
     "name": "flag a miscased technology name",
     "format": "md",
-    "input": "Push the code to Gitlab.",
-    "want": "1:18:Apify.Misspellings:Use 'GitLab' instead of 'Gitlab'.\n",
+    "input": "Push the code to Openai.",
+    "want": "1:18:Apify.Misspellings:Check the spelling of 'Openai'.\n",
     "rule": "../styles/Apify/Misspellings.yml"
   },
   {
