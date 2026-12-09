@@ -6565,5 +6565,33 @@
     "input": "“Jewelry & Accessories”",
     "want": "",
     "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "QuotePunctuation: flag a comma inside a quoted term",
+    "format": "md",
+    "input": "Write \"tools,\" not the product name.",
+    "want": "1:7:Apify.QuotePunctuation:Put the period or comma outside the quotes in '\"tools,\"', unless it is part of the quoted text.\n",
+    "rule": "../styles/Apify/QuotePunctuation.yml"
+  },
+  {
+    "name": "QuotePunctuation: allow punctuation outside a quoted term",
+    "format": "md",
+    "input": "Write \"tools\", not \"Actors\".",
+    "want": "",
+    "rule": "../styles/Apify/QuotePunctuation.yml"
+  },
+  {
+    "name": "QuotePunctuation: allow a quotation",
+    "format": "md",
+    "input": "\"Apify was miles ahead of everything else we reviewed,\" says one customer. He answered \"yes,\" said the host.",
+    "want": "",
+    "rule": "../styles/Apify/QuotePunctuation.yml"
+  },
+  {
+    "name": "QuotePunctuation: allow an abbreviation that ends in a period",
+    "format": "md",
+    "input": "Never put \"etc.\" after a list that opens with \"such as\".",
+    "want": "",
+    "rule": "../styles/Apify/QuotePunctuation.yml"
   }
 ]
