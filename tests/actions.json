@@ -27,24 +27,6 @@
     "replacement": "select the tab"
   },
   {
-    "name": "EmDashAvoidance: review a trailing fragment",
-    "rule": "Apify.EmDashAvoidance",
-    "count": 1,
-    "noReplacement": true
-  },
-  {
-    "name": "EmDashAvoidance: review independent clauses",
-    "rule": "Apify.EmDashAvoidance",
-    "count": 1,
-    "noReplacement": true
-  },
-  {
-    "name": "EmDashAvoidance: review a participial aside",
-    "rule": "Apify.EmDashAvoidance",
-    "count": 1,
-    "noReplacement": true
-  },
-  {
     "name": "PleaseRemoval: flag is detection-only (no autofix or suggestion)",
     "rule": "Apify.PleaseRemoval",
     "count": 1,

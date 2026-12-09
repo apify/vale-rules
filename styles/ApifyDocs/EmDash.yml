@@ -1,0 +1,6 @@
+extends: existence
+level: warning
+message: "Don't use an em dash in documentation. Use a colon, a comma, or a new sentence."
+nonword: true
+tokens:
+  - '—'

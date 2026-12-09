@@ -308,13 +308,6 @@
     "rule": "../styles/Apify/Repetition.yml"
   },
   {
-    "name": "allow paired em dashes",
-    "format": "md",
-    "input": "Use this \u2014 parenthetical aside \u2014 and continue.",
-    "want": "",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
-  },
-  {
     "name": "flag a hyphen in a title",
     "format": "md",
     "input": "## UX Pod kickoff - Aug 31, 2026",
@@ -754,48 +747,6 @@
     "input": "- _Node.js 22+_ - Required to run the plugin.",
     "want": "",
     "rule": "../styles/Apify/DashAsAside.yml"
-  },
-  {
-    "name": "EmDashAvoidance: review a trailing fragment",
-    "format": "md",
-    "input": "This is fine \u2014 mostly.",
-    "want": "1:14:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
-  },
-  {
-    "name": "EmDashAvoidance: review independent clauses",
-    "format": "md",
-    "input": "The run finished \u2014 the dataset is ready.",
-    "want": "1:18:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
-  },
-  {
-    "name": "EmDashAvoidance: review a participial aside",
-    "format": "md",
-    "input": "The tool is useful \u2014 designed for developers.",
-    "want": "1:20:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
-  },
-  {
-    "name": "EmDashAvoidance: preserve paired asides",
-    "format": "md",
-    "input": "Use this \u2014 parenthetical aside \u2014 and continue.",
-    "want": "",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
-  },
-  {
-    "name": "EmDashAvoidance: allow prose without a dash",
-    "format": "md",
-    "input": "This is fine, mostly.",
-    "want": "",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
-  },
-  {
-    "name": "EmDashAvoidance: skip inline code",
-    "format": "md",
-    "input": "Use `word \u2014 fragment` as a syntax example.",
-    "want": "",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
     "name": "consumer regression: GenericTechnicalTerms: Open the **Tasks** tab.",
@@ -2086,12 +2037,6 @@
     "want": ""
   },
   {
-    "name": "Project config: EmDashAvoidance: review a trailing fragment",
-    "format": "md",
-    "input": "This is fine \u2014 mostly.",
-    "want": "1:14:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n"
-  },
-  {
     "name": "Project config: EmDashAvoidance: allow prose without a dash",
     "format": "md",
     "input": "This is fine, mostly.",
@@ -3247,13 +3192,6 @@
     "input": "The Website Content Crawler\u2019s output contains results.",
     "want": "1:1:Apify.ActorNameArticle:Drop 'the' before an Actor name: 'The Website Content Crawler'. Treat Actor names as proper nouns.\n",
     "rule": "../styles/Apify/ActorNameArticle.yml"
-  },
-  {
-    "name": "Feedback audit: one dash in each sentence",
-    "format": "md",
-    "input": "This is fine \u2014 mostly. This is useful \u2014 usually.",
-    "want": "1:14:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n1:39:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
     "name": "Feedback audit: code example with comma",
@@ -6614,5 +6552,81 @@
     "input": "Use a proxy, e.g. a residential one, i.e. a home address, etc. as needed. It loads the page. It reads the title. It saves the item. It opens the next link. It stops at the limit.\n\n- The run starts. It loads the page. It reads the title. It saves the item. It opens the next link. It repeats the steps. It stops at the limit.",
     "want": "",
     "rule": "../styles/Apify/ParagraphLength.yml"
+  },
+  {
+    "name": "EmDashAvoidance: flag a third em dash in a paragraph",
+    "format": "md",
+    "input": "The new feature — available now — saves time — try it today.",
+    "want": "1:17:Apify.EmDashAvoidance:More than two dashes in this paragraph. Would a comma, a colon, or a new sentence work instead?\n",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDashAvoidance: allow a paired aside",
+    "format": "md",
+    "input": "Use this — parenthetical aside — and continue.",
+    "want": "",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDashAvoidance: allow one em dash",
+    "format": "md",
+    "input": "The run finished — the dataset is ready.",
+    "want": "",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDashAvoidance: count a spaced hyphen and a spaced en dash",
+    "format": "md",
+    "input": "The run failed - check the log – then retry — or stop.",
+    "want": "1:15:Apify.EmDashAvoidance:More than two dashes in this paragraph. Would a comma, a colon, or a new sentence work instead?\n",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDashAvoidance: skip compounds and number ranges",
+    "format": "md",
+    "input": "A real-time, battle-tested tool runs 8–10 hours on pages 1–5 for each sign-up flow.",
+    "want": "",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDashAvoidance: skip inline code",
+    "format": "md",
+    "input": "Use `word — fragment — more — text` as a syntax example.",
+    "want": "",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDash (UI): flag an em dash",
+    "format": "md",
+    "input": "Run failed — check the log.",
+    "want": "1:12:ApifyUI.EmDash:Don't use an em dash in UI copy. Use a colon, a comma, or a new sentence.\n",
+    "rule": "../styles/ApifyUI/EmDash.yml"
+  },
+  {
+    "name": "EmDash (UI): allow a colon",
+    "format": "md",
+    "input": "Run failed: check the log.",
+    "want": "",
+    "rule": "../styles/ApifyUI/EmDash.yml"
+  },
+  {
+    "name": "EmDash (docs): flag an em dash",
+    "format": "md",
+    "input": "The Actor stores results — one item per page.",
+    "want": "1:26:ApifyDocs.EmDash:Don't use an em dash in documentation. Use a colon, a comma, or a new sentence.\n",
+    "rule": "../styles/ApifyDocs/EmDash.yml"
+  },
+  {
+    "name": "EmDash (docs): allow a hyphen in a compound",
+    "format": "md",
+    "input": "The Actor stores real-time results.",
+    "want": "",
+    "rule": "../styles/ApifyDocs/EmDash.yml"
+  },
+  {
+    "name": "Project config: EmDash: flag an em dash in docs and UI copy",
+    "format": "md",
+    "input": "This is fine — mostly.",
+    "want": "1:14:ApifyDocs.EmDash:Don't use an em dash in documentation. Use a colon, a comma, or a new sentence.\n1:14:ApifyUI.EmDash:Don't use an em dash in UI copy. Use a colon, a comma, or a new sentence.\n"
   }
 ]
