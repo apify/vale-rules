@@ -1,0 +1,13 @@
+# Any audience. The style guide hyphenates a compound modifier before a noun
+# ("real-time data") and leaves it open elsewhere ("the data is real time").
+# The next word decides, so this is a suggestion: "putting real time into it"
+# uses "real time" as a noun. "Third party" was left out because it misfires
+# on phrases like "no third party sees your account".
+extends: substitution
+message: "Hyphenate the compound modifier before a noun: '%s' instead of '%s'."
+level: suggestion
+ignorecase: true
+nonword: true
+scope: sentence
+swap:
+  '(?<!\bin )\breal time(?= (?!(?:and|or|to|into|for|in|with|is|are|was|were|as|on|at|from|by|so|when|if|than)\b)[a-z])': real-time

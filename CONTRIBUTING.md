@@ -284,6 +284,10 @@ Acronym expansion is an editorial review task. No first-use rule ships in
 the shared style. These rule additions and removals require a minor release
 under the versioning policy.
 
+`Apify.TechnologyNames` is removed. Its swaps now live in `Apify.Brands`, so a
+brand-casing error gets one warning instead of two. Removing the rule is a
+minor change under the policy above.
+
 Task and schedule casing now share `Apify.GenericTechnicalTerms`. The separate
 `Apify.TaskCapitalization` rule introduced during development isn't shipped.
 

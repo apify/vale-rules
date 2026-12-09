@@ -1,0 +1,16 @@
+# Any audience. The style guide leaves a compound open when it isn't modifying
+# a noun: "in real time", not "in real-time". Flagged only before punctuation
+# other than a comma, the end of a sentence, or a word that can't be the noun it
+# modifies, so "in real-time data pipelines" passes. Paired modifiers pass too:
+# "in real-time and batch processing", "in real-time as well as batch
+# processing" and "in real-time, automated processing". After a comma, the
+# phrase is flagged only when a new clause or phrase starts, as in "in
+# real-time, so you can" or "in real-time, enabling you to".
+extends: substitution
+message: "Don't hyphenate this phrase when no noun follows: '%s' instead of '%s'."
+level: warning
+ignorecase: true
+nonword: true
+scope: sentence
+swap:
+  '\bin real-time(?=$|[^\w-]*$|[ \t]*[.;:!?)]|[ \t]*,?[ \t]+(?:to|for|with|without|so|when|while|if|as(?![ \t]+well[ \t]+as\b)|by|from|on|at|using|via|because|instead|rather|across)\b|[ \t]*,[ \t]*(?:and|but|or|which|such|then|including|like|the|a|an|this|you|we|it|they|allowing|enabling|ensuring|giving|having|helping|letting|making|providing)\b(?!-))': in real time
