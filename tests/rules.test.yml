@@ -2102,7 +2102,7 @@
     "rule": "../styles/Apify/SpellOutAnd.yml",
     "format": "md",
     "input": "Combine input & output.",
-    "want": "1:9:Apify.SpellOutAnd:Symbol in prose ('input & output'). Use 'and' or rewrite instead of '+' or '&'.\n"
+    "want": "1:9:Apify.SpellOutAnd:Symbol in a sentence ('input & output'). Write 'and', or 'plus' for an amount added on top.\n"
   },
   {
     "name": "GerundHeading allows imperative headings",
@@ -6467,5 +6467,54 @@
     "input": "The team shipped it on August 5, 2024.",
     "want": "",
     "rule": "../styles/Apify/YearComma.yml"
+  },
+  {
+    "name": "SpellOutAnd: flag a plus sign in a sentence",
+    "format": "md",
+    "input": "You pay $49 per month + platform usage costs.",
+    "want": "1:17:Apify.SpellOutAnd:Symbol in a sentence ('month + platform'). Write 'and', or 'plus' for an amount added on top.\n",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: flag an ampersand in a long string with no period",
+    "format": "md",
+    "input": "Blocked for new & free users of the platform this month",
+    "want": "1:13:Apify.SpellOutAnd:Symbol in a sentence ('new & free'). Write 'and', or 'plus' for an amount added on top.\n",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: allow a short label",
+    "format": "md",
+    "input": "Save & start\n\nLogin & Privacy\n\nPay per event + usage",
+    "want": "",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: allow a sum in parentheses",
+    "format": "md",
+    "input": "Divided by the total number of runs (succeeded + failed).",
+    "want": "",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: allow two names and a key combination",
+    "format": "md",
+    "input": "The Crawlee + Cheerio template is ready. Press Ctrl + C to copy it.",
+    "want": "",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: allow a label named in a sentence",
+    "format": "md",
+    "input": "Go to the API & Integrations page. Then click Save & Start to run it.",
+    "want": "",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: retain two capitalized words in prose",
+    "format": "md",
+    "input": "We write JavaScript & Python every day.",
+    "want": "1:10:Apify.SpellOutAnd:Symbol in a sentence ('JavaScript & Python'). Write 'and', or 'plus' for an amount added on top.\n",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
   }
 ]
