@@ -62,7 +62,6 @@ geolocating
 gif
 gifs
 gists
-Gitlab
 Glassdoor
 goto
 Grammarly
@@ -74,7 +73,6 @@ Hashnode
 headful
 headlessly
 href
-Httpie
 Idealo
 Indiehackers
 influencer
@@ -88,7 +86,6 @@ Kestra
 kickbox
 Kickstarter
 Kimi
-Langchain
 Langflow
 Linktree
 livestreams
@@ -174,7 +171,6 @@ viem
 Vue
 Waker
 Wakers
-Webkit
 webscraping
 Whatsmyserp
 Whitelabel

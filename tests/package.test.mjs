@@ -39,8 +39,9 @@ test('release archive syncs and preserves every style rule', async () => {
     for (const style of ['Apify', 'ApifyDocs', 'ApifyUI', 'ApifyContent']) {
       const source = path.join(root, 'styles', style);
       const installed = path.join(temporary, 'installed', style);
-      const names = (await readdir(source)).filter(n => n.endsWith('.yml') || n === 'meta.json').sort();
-      assert.deepEqual((await readdir(installed)).filter(n => n.endsWith('.yml') || n === 'meta.json').sort(), names);
+      const shipped = n => n.endsWith('.yml') || n.endsWith('.txt') || n === 'meta.json';
+      const names = (await readdir(source)).filter(shipped).sort();
+      assert.deepEqual((await readdir(installed)).filter(shipped).sort(), names);
       for (const name of names) assert.deepEqual(await readFile(path.join(installed, name)), await readFile(path.join(source, name)));
     }
     await writeFile(path.join(temporary, 'probe.md'), 'Use Apify SDK today.');

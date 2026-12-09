@@ -2,6 +2,8 @@ extends: spelling
 level: warning
 message: "Check the spelling of '%s'."
 # Word list, one per line. A lowercase entry also accepts the capitalized form; a capitalized entry does not accept lowercase.
+# Lowercase acronym entries (api, json, url) accept package names and file extensions; casing rules flag the prose forms.
+# Leave out names the PascalCase filter already accepts (GitLab, LangChain), so a miscased form such as Gitlab gets an alert.
 ignore: Apify/Misspellings.accept.txt
 filters:
   # camelCase, PascalCase, and snake_case identifiers
@@ -10,7 +12,9 @@ filters:
   - '\w+_\w+'
   # Acronyms and their plurals or possessives: API, URLs, CAPTCHAs, SDK's
   - "[A-Z]{2,}(?:s|'s)?"
-  # Possessives of proper nouns: Apify's, Crawlee's
+  # Possessives of proper nouns: Apify's, Crawlee's. Entries in the word list don't
+  # cover their possessives, so this filter does.
+  # Known limit: it also skips a misspelled capitalized possessive, such as Wierd's.
   - "[A-Z]\\w+'s"
   # Tokens with digits: v2, h1, base64
   - '\w*\d\w*'
