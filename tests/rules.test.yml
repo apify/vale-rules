@@ -6628,5 +6628,26 @@
     "format": "md",
     "input": "This is fine — mostly.",
     "want": "1:14:ApifyDocs.EmDash:Don't use an em dash in documentation. Use a colon, a comma, or a new sentence.\n1:14:ApifyUI.EmDash:Don't use an em dash in UI copy. Use a colon, a comma, or a new sentence.\n"
+  },
+  {
+    "name": "EmDash (UI): allow a lone dash for an empty value",
+    "format": "md",
+    "input": "—",
+    "want": "",
+    "rule": "../styles/ApifyUI/EmDash.yml"
+  },
+  {
+    "name": "EmDash (UI): flag an unspaced em dash",
+    "format": "md",
+    "input": "Run failed—check the log.",
+    "want": "1:11:ApifyUI.EmDash:Don't use an em dash in UI copy. Use a colon, a comma, or a new sentence.\n",
+    "rule": "../styles/ApifyUI/EmDash.yml"
+  },
+  {
+    "name": "EmDash (docs): allow a lone dash for an empty value",
+    "format": "md",
+    "input": "—",
+    "want": "",
+    "rule": "../styles/ApifyDocs/EmDash.yml"
   }
 ]

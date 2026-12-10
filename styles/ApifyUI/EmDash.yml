@@ -1,6 +1,7 @@
 extends: existence
 level: warning
 message: "Don't use an em dash in UI copy. Use a colon, a comma, or a new sentence."
+# An em dash that stands alone, as the placeholder for an empty value, is left alone.
 nonword: true
 tokens:
-  - '—'
+  - '(?<=[\w.,!?)"”’] ?)—|—(?= ?[\w"“])'
