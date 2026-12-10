@@ -6649,5 +6649,33 @@
     "input": "—",
     "want": "",
     "rule": "../styles/ApifyDocs/EmDash.yml"
+  },
+  {
+    "name": "ActorCapitalization: allow a person or party acting",
+    "format": "md",
+    "input": "Some bad actors abuse the API. Agents become economic actors in commerce. A threat actor stole the token.",
+    "want": "",
+    "rule": "../styles/Apify/ActorCapitalization.yml"
+  },
+  {
+    "name": "ActorCapitalization: allow screen actors",
+    "format": "md",
+    "input": "The site lists films, television programs, actors, and crew. It covers actors and actresses.",
+    "want": "",
+    "rule": "../styles/Apify/ActorCapitalization.yml"
+  },
+  {
+    "name": "ActorCapitalization: flag the product after an ordinary word",
+    "format": "md",
+    "input": "Use this actor to scrape reviews.",
+    "want": "1:10:Apify.ActorCapitalization:Use 'Actor' instead of 'actor' for the Apify product concept.\n",
+    "rule": "../styles/Apify/ActorCapitalization.yml"
+  },
+  {
+    "name": "ActorCapitalization: flag the product in a sentence with a bad actor",
+    "format": "md",
+    "input": "A bad actor can still run the actor.",
+    "want": "1:31:Apify.ActorCapitalization:Use 'Actor' instead of 'actor' for the Apify product concept.\n",
+    "rule": "../styles/Apify/ActorCapitalization.yml"
   }
 ]
