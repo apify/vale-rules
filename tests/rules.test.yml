@@ -6677,5 +6677,11 @@
     "input": "A bad actor can still run the actor.",
     "want": "1:31:Apify.ActorCapitalization:Use 'Actor' instead of 'actor' for the Apify product concept.\n",
     "rule": "../styles/Apify/ActorCapitalization.yml"
+  },
+  {
+    "name": "Misspellings: flag a word inside a link once",
+    "format": "html",
+    "input": "<figure><a href=\"https://example.com/\"><div><div>A guide</div><div><span>Apify Blog</span><span>Theo Zzqspan</span></div></div></a></figure>",
+    "want": "1:97:Apify.Misspellings:Check the spelling of 'Theo'.\n1:102:Apify.Misspellings:Check the spelling of 'Zzqspan'.\n"
   }
 ]

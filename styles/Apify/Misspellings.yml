@@ -3,8 +3,10 @@ level: warning
 message: "Check the spelling of '%s'."
 # Front matter is checked only where it holds prose. Fields such as slug, id, and
 # applies-to hold identifiers, not words.
+# The body scope names "text", so a word inside a link or bold text is checked
+# once, not again as its own inline scope.
 scope:
-  - '~text.frontmatter'
+  - 'text & ~text.frontmatter'
   - 'text.frontmatter.title'
   - 'text.frontmatter.description'
   - 'text.frontmatter.sidebar_label'
