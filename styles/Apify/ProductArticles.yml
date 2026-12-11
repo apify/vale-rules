@@ -4,8 +4,8 @@ ignorecase: false
 message: "Write 'the' before the product name in '%s'. This product takes the definite article."
 nonword: true
 vocab: false
-scope:
-  - summary
+# Body text only, not headings or table cells. The summary scope doesn't run in a view.
+scope: 'sentence & ~table.cell & ~table.header & ~heading'
 # Detect a missing article after selected verbs and prepositions. An article
 # earlier in the sentence may belong to another noun: "Read the guide using
 # Apify API" still needs "the" before the product.

@@ -2,9 +2,8 @@ extends: substitution
 level: error
 message: "Fix typo: '%s' instead of '%s'."
 ignorecase: true
-scope:
-  - summary
-  - heading
+# Body text and headings, not table cells. The summary scope doesn't run in a view.
+scope: 'sentence & ~table.cell & ~table.header'
 exceptions:
   - 'https?://\S+'
   # "previously selected view" - the article belongs to "previously", not "selected".

@@ -2,9 +2,8 @@ extends: substitution
 message: "Use the Apify product name '%s' instead of '%s'."
 ignorecase: true
 level: warning
-scope:
-  - summary
-  - heading
+# Body text and headings, not table cells. The summary scope doesn't run in a view.
+scope: 'sentence & ~table.cell & ~table.header'
 vocab: false
 
 swap:
