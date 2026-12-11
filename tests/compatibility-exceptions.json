@@ -10,5 +10,11 @@
     "version": "3.22.0",
     "want": "",
     "reason": "Vale 3.22.0 does not flush bare inline HTML at EOF. Full paragraph HTML is checked separately; Vale 3.24.0 must detect this fragment."
+  },
+  {
+    "name": "Misspellings: flag a word inside a link once",
+    "version": "3.22.0",
+    "want": "",
+    "reason": "Vale 3.22.0 reports nothing for this HTML fragment. Vale 3.24.0 must flag each word once."
   }
 ]
