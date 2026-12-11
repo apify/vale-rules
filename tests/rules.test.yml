@@ -308,13 +308,6 @@
     "rule": "../styles/Apify/Repetition.yml"
   },
   {
-    "name": "allow paired em dashes",
-    "format": "md",
-    "input": "Use this \u2014 parenthetical aside \u2014 and continue.",
-    "want": "",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
-  },
-  {
     "name": "flag a hyphen in a title",
     "format": "md",
     "input": "## UX Pod kickoff - Aug 31, 2026",
@@ -754,48 +747,6 @@
     "input": "- _Node.js 22+_ - Required to run the plugin.",
     "want": "",
     "rule": "../styles/Apify/DashAsAside.yml"
-  },
-  {
-    "name": "EmDashAvoidance: review a trailing fragment",
-    "format": "md",
-    "input": "This is fine \u2014 mostly.",
-    "want": "1:14:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
-  },
-  {
-    "name": "EmDashAvoidance: review independent clauses",
-    "format": "md",
-    "input": "The run finished \u2014 the dataset is ready.",
-    "want": "1:18:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
-  },
-  {
-    "name": "EmDashAvoidance: review a participial aside",
-    "format": "md",
-    "input": "The tool is useful \u2014 designed for developers.",
-    "want": "1:20:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
-  },
-  {
-    "name": "EmDashAvoidance: preserve paired asides",
-    "format": "md",
-    "input": "Use this \u2014 parenthetical aside \u2014 and continue.",
-    "want": "",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
-  },
-  {
-    "name": "EmDashAvoidance: allow prose without a dash",
-    "format": "md",
-    "input": "This is fine, mostly.",
-    "want": "",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
-  },
-  {
-    "name": "EmDashAvoidance: skip inline code",
-    "format": "md",
-    "input": "Use `word \u2014 fragment` as a syntax example.",
-    "want": "",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
     "name": "consumer regression: GenericTechnicalTerms: Open the **Tasks** tab.",
@@ -2086,12 +2037,6 @@
     "want": ""
   },
   {
-    "name": "Project config: EmDashAvoidance: review a trailing fragment",
-    "format": "md",
-    "input": "This is fine \u2014 mostly.",
-    "want": "1:14:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n"
-  },
-  {
     "name": "Project config: EmDashAvoidance: allow prose without a dash",
     "format": "md",
     "input": "This is fine, mostly.",
@@ -2102,7 +2047,7 @@
     "rule": "../styles/Apify/SpellOutAnd.yml",
     "format": "md",
     "input": "Combine input & output.",
-    "want": "1:9:Apify.SpellOutAnd:Symbol in prose ('input & output'). Use 'and' or rewrite instead of '+' or '&'.\n"
+    "want": "1:9:Apify.SpellOutAnd:Symbol in a sentence ('input & output'). Write 'and', or 'plus' for an amount added on top.\n"
   },
   {
     "name": "GerundHeading allows imperative headings",
@@ -3247,13 +3192,6 @@
     "input": "The Website Content Crawler\u2019s output contains results.",
     "want": "1:1:Apify.ActorNameArticle:Drop 'the' before an Actor name: 'The Website Content Crawler'. Treat Actor names as proper nouns.\n",
     "rule": "../styles/Apify/ActorNameArticle.yml"
-  },
-  {
-    "name": "Feedback audit: one dash in each sentence",
-    "format": "md",
-    "input": "This is fine \u2014 mostly. This is useful \u2014 usually.",
-    "want": "1:14:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n1:39:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
-    "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
     "name": "Feedback audit: code example with comma",
@@ -6215,5 +6153,535 @@
     "input": "Open dataset in the sidebar.",
     "want": "1:1:Apify.MissingArticles:Add an article before the noun in 'Open dataset'.\n",
     "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "SerialComma: flag adjectives that end in ed",
+    "format": "md",
+    "input": "They are small, well-defined and isolated.",
+    "want": "1:10:Apify.SerialComma:Add a comma before the conjunction in 'small, well-defined and isolated': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag a list of years",
+    "format": "md",
+    "input": "See the reports for 2017, 2018, 2019 and 2020.",
+    "want": "1:9:Apify.SerialComma:Add a comma before the conjunction in 'reports for 2017, 2018, 2019 and 2020': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a pair of participles before a preposition",
+    "format": "md",
+    "input": "Read the campaigns, summed up and written by the team.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a lowercase job title",
+    "format": "md",
+    "input": "We spoke with Tom Schiller, co-founder and CEO of the company.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a pair after as a result",
+    "format": "md",
+    "input": "The process is long. As a result, CTOs and developers can feel overwhelmed.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a date before a pair",
+    "format": "md",
+    "input": "On July 9, 2026, Codex joined Chat and Work.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a dash before the conjunction",
+    "format": "md",
+    "input": "The formats are HTML, RSS, JSONL - and CSV on request.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow after before a pair",
+    "format": "md",
+    "input": "Add it to the file, after creating and configuring the project.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "CompoundComma: allow a command with a bare object or a particle",
+    "format": "md",
+    "input": "Add milk and you'll lose the flavor. Set up the right process and it will crawl the web for you.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: retain a statement before and you'll",
+    "format": "md",
+    "input": "The Actor is ready and you'll see it in Console.",
+    "want": "1:14:Apify.CompoundComma:Add a comma before the conjunction in 'ready and you'll': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "UiArticles: allow open as an adjective and an -ing phrase",
+    "format": "md",
+    "input": "Check our open positions page. The time spent on retrieving page data adds up.",
+    "want": "",
+    "rule": "../styles/Apify/UiArticles.yml"
+  },
+  {
+    "name": "UiArticles: retain a page name that ends in ing",
+    "format": "md",
+    "input": "Go to pricing page to compare plans. Open monitoring tab in Console.",
+    "want": "1:1:Apify.UiArticles:Add 'the' before the name in 'Go to pricing page'.\n1:38:Apify.UiArticles:Add 'the' before the name in 'Open monitoring tab'.\n",
+    "rule": "../styles/Apify/UiArticles.yml"
+  },
+  {
+    "name": "SerialComma: retain a list of lowercase roles",
+    "format": "md",
+    "input": "The roles are admin, manager and owner.",
+    "want": "1:15:Apify.SerialComma:Add a comma before the conjunction in 'admin, manager and owner': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "CompoundComma: retain a plural subject before and you'll",
+    "format": "md",
+    "input": "Prices change and you'll need to update the Actor.",
+    "want": "1:8:Apify.CompoundComma:Add a comma before the conjunction in 'change and you'll': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "IntroComma: flag however without a comma",
+    "format": "md",
+    "input": "However the run failed on the second page.",
+    "want": "1:1:Apify.IntroComma:Add a comma after the opener 'However'.\n",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow however that means in whatever way",
+    "format": "md",
+    "input": "However the run ends, the data stays in the dataset. However you configure it, the Actor starts. However many runs you start, the limit applies.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "IntroComma: allow however with a comma",
+    "format": "md",
+    "input": "However, the run failed on the second page.",
+    "want": "",
+    "rule": "../styles/Apify/IntroComma.yml"
+  },
+  {
+    "name": "SerialComma: flag three names with a dot",
+    "format": "md",
+    "input": "The e-shops in the study were Alza.cz, Mall.cz and CZC.cz.",
+    "want": "1:31:Apify.SerialComma:Add a comma before the conjunction in 'Alza.cz, Mall.cz and CZC.cz': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow names with a dot and a serial comma",
+    "format": "md",
+    "input": "The e-shops in the study were Alza.cz, Mall.cz, and CZC.cz.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag overall as the last item",
+    "format": "md",
+    "input": "The table shows the average, minimum and overall share of products.",
+    "want": "1:21:Apify.SerialComma:Add a comma before the conjunction in 'average, minimum and overall': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "PositiveForm: flag a double negative",
+    "format": "md",
+    "input": "A timeout is not uncommon on large sites.",
+    "want": "1:14:Apify.PositiveForm:Positive form: 'common' instead of 'not uncommon': express positively for clarity (Strunk #18).\n",
+    "rule": "../styles/Apify/PositiveForm.yml"
+  },
+  {
+    "name": "PositiveForm: allow does not need to",
+    "format": "md",
+    "input": "The Actor doesn't need to run again. You don't need to change the input.",
+    "want": "",
+    "rule": "../styles/Apify/PositiveForm.yml"
+  },
+  {
+    "name": "PositiveForm: allow a plain negative",
+    "format": "md",
+    "input": "The run is not finished yet.",
+    "want": "",
+    "rule": "../styles/Apify/PositiveForm.yml"
+  },
+  {
+    "name": "SerialComma: allow two adjectives before a noun",
+    "format": "md",
+    "input": "Provide clear, concise titles and descriptions for your Actor. Write comprehensive, helpful answers and mention your product.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a name before two participles",
+    "format": "md",
+    "input": "The text was produced by ChatGPT, untouched and unedited.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: retain three adjectives",
+    "format": "md",
+    "input": "Datacenter proxies are a cheap, fast and stable way to mask your identity.",
+    "want": "1:26:Apify.SerialComma:Add a comma before the conjunction in 'cheap, fast and stable': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: retain a list with a two-word item",
+    "format": "md",
+    "input": "You can share Actor runs, Actor builds and storage resources.",
+    "want": "1:21:Apify.SerialComma:Add a comma before the conjunction in 'runs, Actor builds and storage': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "Semicolons: flag a semicolon that joins two clauses",
+    "format": "md",
+    "input": "The run failed; try again later.",
+    "want": "1:15:Apify.Semicolons:Split the sentence at the semicolon, or use a comma or a colon.\n",
+    "rule": "../styles/Apify/Semicolons.yml"
+  },
+  {
+    "name": "Semicolons: allow a list separated by semicolons",
+    "format": "md",
+    "input": "Pick a plan: Free, for testing; Starter, for small teams; or Scale, for production.",
+    "want": "",
+    "rule": "../styles/Apify/Semicolons.yml"
+  },
+  {
+    "name": "Semicolons: allow a semicolon in code",
+    "format": "md",
+    "input": "Run `cd app; npm start` in the terminal.",
+    "want": "",
+    "rule": "../styles/Apify/Semicolons.yml"
+  },
+  {
+    "name": "SerialComma: allow a list with an even item",
+    "format": "md",
+    "input": "Relate it to news, science, research, even politics and art.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: retain a list before a later even",
+    "format": "md",
+    "input": "We ship cheap, fast and stable proxies and even free ones.",
+    "want": "1:9:Apify.SerialComma:Add a comma before the conjunction in 'cheap, fast and stable': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "Misspellings: flag a misspelling in body text",
+    "format": "md",
+    "input": "This is wierd text.",
+    "want": "1:9:Apify.Misspellings:Check the spelling of 'wierd'.\n",
+    "rule": "../styles/Apify/Misspellings.yml"
+  },
+  {
+    "name": "YearComma: flag a missing comma after the year",
+    "format": "md",
+    "input": "On August 5, 2024 the team shipped it.",
+    "want": "1:4:Apify.YearComma:Add a comma after the year in 'August 5, 2024'.\n",
+    "rule": "../styles/Apify/YearComma.yml"
+  },
+  {
+    "name": "YearComma: allow a comma after the year",
+    "format": "md",
+    "input": "On August 5, 2024, the team shipped it.",
+    "want": "",
+    "rule": "../styles/Apify/YearComma.yml"
+  },
+  {
+    "name": "YearComma: allow a date that ends the sentence",
+    "format": "md",
+    "input": "The team shipped it on August 5, 2024.",
+    "want": "",
+    "rule": "../styles/Apify/YearComma.yml"
+  },
+  {
+    "name": "SpellOutAnd: flag a plus sign in a sentence",
+    "format": "md",
+    "input": "You pay $49 per month + platform usage costs.",
+    "want": "1:17:Apify.SpellOutAnd:Symbol in a sentence ('month + platform'). Write 'and', or 'plus' for an amount added on top.\n",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: flag an ampersand in a long string with no period",
+    "format": "md",
+    "input": "Blocked for new & free users of the platform this month",
+    "want": "1:13:Apify.SpellOutAnd:Symbol in a sentence ('new & free'). Write 'and', or 'plus' for an amount added on top.\n",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: allow a short label",
+    "format": "md",
+    "input": "Save & start\n\nLogin & Privacy\n\nPay per event + usage",
+    "want": "",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: allow a sum in parentheses",
+    "format": "md",
+    "input": "Divided by the total number of runs (succeeded + failed).",
+    "want": "",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: allow two names and a key combination",
+    "format": "md",
+    "input": "The Crawlee + Cheerio template is ready. Press Ctrl + C to copy it.",
+    "want": "",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: allow a label named in a sentence",
+    "format": "md",
+    "input": "Go to the API & Integrations page. Then click Save & Start to run it.",
+    "want": "",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: retain two capitalized words in prose",
+    "format": "md",
+    "input": "We write JavaScript & Python every day.",
+    "want": "1:10:Apify.SpellOutAnd:Symbol in a sentence ('JavaScript & Python'). Write 'and', or 'plus' for an amount added on top.\n",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "AmpersandCase: flag a capital after an ampersand",
+    "format": "md",
+    "input": "API & Integrations\n\nLogin & Privacy",
+    "want": "1:1:ApifyUI.AmpersandCase:Sentence case: use lowercase after '&' in 'API & Integrations', unless a name follows.\n3:1:ApifyUI.AmpersandCase:Sentence case: use lowercase after '&' in 'Login & Privacy', unless a name follows.\n",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "AmpersandCase: allow sentence case after an ampersand",
+    "format": "md",
+    "input": "API & integrations\n\nSave & start",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "AmpersandCase: allow an Apify name after an ampersand",
+    "format": "md",
+    "input": "Tasks & Actors",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "AmpersandCase: allow a name inside a sentence",
+    "format": "md",
+    "input": "By signing up, you agree to the Terms & Conditions.\n\nYou can create one in the API & Integrations tab.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "AmpersandCase: allow the title of a legal document",
+    "format": "md",
+    "input": "Terms & Conditions\n\nPrivacy & Cookie Policy",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "AmpersandCase: flag a label with a word before the pair",
+    "format": "md",
+    "input": "Account Login & Privacy",
+    "want": "1:9:ApifyUI.AmpersandCase:Sentence case: use lowercase after '&' in 'Login & Privacy', unless a name follows.\n",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "AmpersandCase: allow a quoted title",
+    "format": "md",
+    "input": "“Jewelry & Accessories”",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmpersandCase.yml"
+  },
+  {
+    "name": "QuotePunctuation: flag a comma inside a quoted term",
+    "format": "md",
+    "input": "Write \"tools,\" not the product name.",
+    "want": "1:7:Apify.QuotePunctuation:Put the period or comma outside the quotes in '\"tools,\"', unless it is part of the quoted text.\n",
+    "rule": "../styles/Apify/QuotePunctuation.yml"
+  },
+  {
+    "name": "QuotePunctuation: allow punctuation outside a quoted term",
+    "format": "md",
+    "input": "Write \"tools\", not \"Actors\".",
+    "want": "",
+    "rule": "../styles/Apify/QuotePunctuation.yml"
+  },
+  {
+    "name": "QuotePunctuation: allow a quotation",
+    "format": "md",
+    "input": "\"Apify was miles ahead of everything else we reviewed,\" says one customer. He answered \"yes,\" said the host.",
+    "want": "",
+    "rule": "../styles/Apify/QuotePunctuation.yml"
+  },
+  {
+    "name": "QuotePunctuation: allow an abbreviation that ends in a period",
+    "format": "md",
+    "input": "Never put \"etc.\" after a list that opens with \"such as\".",
+    "want": "",
+    "rule": "../styles/Apify/QuotePunctuation.yml"
+  },
+  {
+    "name": "ParagraphLength: flag a paragraph with seven sentences",
+    "format": "md",
+    "input": "The run starts. It loads the page. It reads the title. It saves the item. It opens the next link. It repeats the steps. It stops at the limit.",
+    "want": "1:15:Apify.ParagraphLength:This paragraph has more than 6 sentences. Split it, or turn it into a list or a table.\n",
+    "rule": "../styles/Apify/ParagraphLength.yml"
+  },
+  {
+    "name": "ParagraphLength: allow a paragraph with six sentences",
+    "format": "md",
+    "input": "The run starts. It loads the page. It reads the title. It saves the item. It opens the next link. It stops at the limit.",
+    "want": "",
+    "rule": "../styles/Apify/ParagraphLength.yml"
+  },
+  {
+    "name": "ParagraphLength: allow abbreviations and a long list item",
+    "format": "md",
+    "input": "Use a proxy, e.g. a residential one, i.e. a home address, etc. as needed. It loads the page. It reads the title. It saves the item. It opens the next link. It stops at the limit.\n\n- The run starts. It loads the page. It reads the title. It saves the item. It opens the next link. It repeats the steps. It stops at the limit.",
+    "want": "",
+    "rule": "../styles/Apify/ParagraphLength.yml"
+  },
+  {
+    "name": "EmDashAvoidance: flag a third em dash in a paragraph",
+    "format": "md",
+    "input": "The new feature — available now — saves time — try it today.",
+    "want": "1:17:Apify.EmDashAvoidance:More than two dashes in this paragraph. Would a comma, a colon, or a new sentence work instead?\n",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDashAvoidance: allow a paired aside",
+    "format": "md",
+    "input": "Use this — parenthetical aside — and continue.",
+    "want": "",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDashAvoidance: allow one em dash",
+    "format": "md",
+    "input": "The run finished — the dataset is ready.",
+    "want": "",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDashAvoidance: count a spaced hyphen and a spaced en dash",
+    "format": "md",
+    "input": "The run failed - check the log – then retry — or stop.",
+    "want": "1:15:Apify.EmDashAvoidance:More than two dashes in this paragraph. Would a comma, a colon, or a new sentence work instead?\n",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDashAvoidance: skip compounds and number ranges",
+    "format": "md",
+    "input": "A real-time, battle-tested tool runs 8–10 hours on pages 1–5 for each sign-up flow.",
+    "want": "",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDashAvoidance: skip inline code",
+    "format": "md",
+    "input": "Use `word — fragment — more — text` as a syntax example.",
+    "want": "",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDash (UI): flag an em dash",
+    "format": "md",
+    "input": "Run failed — check the log.",
+    "want": "1:12:ApifyUI.EmDash:Don't use an em dash in UI copy. Use a colon, a comma, or a new sentence.\n",
+    "rule": "../styles/ApifyUI/EmDash.yml"
+  },
+  {
+    "name": "EmDash (UI): allow a colon",
+    "format": "md",
+    "input": "Run failed: check the log.",
+    "want": "",
+    "rule": "../styles/ApifyUI/EmDash.yml"
+  },
+  {
+    "name": "EmDash (docs): flag an em dash",
+    "format": "md",
+    "input": "The Actor stores results — one item per page.",
+    "want": "1:26:ApifyDocs.EmDash:Don't use an em dash in documentation. Use a colon, a comma, or a new sentence.\n",
+    "rule": "../styles/ApifyDocs/EmDash.yml"
+  },
+  {
+    "name": "EmDash (docs): allow a hyphen in a compound",
+    "format": "md",
+    "input": "The Actor stores real-time results.",
+    "want": "",
+    "rule": "../styles/ApifyDocs/EmDash.yml"
+  },
+  {
+    "name": "Project config: EmDash: flag an em dash in docs and UI copy",
+    "format": "md",
+    "input": "This is fine — mostly.",
+    "want": "1:14:ApifyDocs.EmDash:Don't use an em dash in documentation. Use a colon, a comma, or a new sentence.\n1:14:ApifyUI.EmDash:Don't use an em dash in UI copy. Use a colon, a comma, or a new sentence.\n"
+  },
+  {
+    "name": "EmDash (UI): allow a lone dash for an empty value",
+    "format": "md",
+    "input": "—",
+    "want": "",
+    "rule": "../styles/ApifyUI/EmDash.yml"
+  },
+  {
+    "name": "EmDash (UI): flag an unspaced em dash",
+    "format": "md",
+    "input": "Run failed—check the log.",
+    "want": "1:11:ApifyUI.EmDash:Don't use an em dash in UI copy. Use a colon, a comma, or a new sentence.\n",
+    "rule": "../styles/ApifyUI/EmDash.yml"
+  },
+  {
+    "name": "EmDash (docs): allow a lone dash for an empty value",
+    "format": "md",
+    "input": "—",
+    "want": "",
+    "rule": "../styles/ApifyDocs/EmDash.yml"
+  },
+  {
+    "name": "ActorCapitalization: allow a person or party acting",
+    "format": "md",
+    "input": "Some bad actors abuse the API. Agents become economic actors in commerce. A threat actor stole the token.",
+    "want": "",
+    "rule": "../styles/Apify/ActorCapitalization.yml"
+  },
+  {
+    "name": "ActorCapitalization: allow screen actors",
+    "format": "md",
+    "input": "The site lists films, television programs, actors, and crew. It covers actors and actresses.",
+    "want": "",
+    "rule": "../styles/Apify/ActorCapitalization.yml"
+  },
+  {
+    "name": "ActorCapitalization: flag the product after an ordinary word",
+    "format": "md",
+    "input": "Use this actor to scrape reviews.",
+    "want": "1:10:Apify.ActorCapitalization:Use 'Actor' instead of 'actor' for the Apify product concept.\n",
+    "rule": "../styles/Apify/ActorCapitalization.yml"
+  },
+  {
+    "name": "ActorCapitalization: flag the product in a sentence with a bad actor",
+    "format": "md",
+    "input": "A bad actor can still run the actor.",
+    "want": "1:31:Apify.ActorCapitalization:Use 'Actor' instead of 'actor' for the Apify product concept.\n",
+    "rule": "../styles/Apify/ActorCapitalization.yml"
+  },
+  {
+    "name": "Misspellings: flag a word inside a link once",
+    "format": "html",
+    "input": "<figure><a href=\"https://example.com/\"><div><div>A guide</div><div><span>Apify Blog</span><span>Theo Zzqspan</span></div></div></a></figure>",
+    "want": "1:97:Apify.Misspellings:Check the spelling of 'Theo'.\n1:102:Apify.Misspellings:Check the spelling of 'Zzqspan'.\n"
   }
 ]

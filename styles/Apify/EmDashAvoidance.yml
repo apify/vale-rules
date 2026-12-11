@@ -1,13 +1,11 @@
-extends: existence
+extends: occurrence
 level: warning
-message: "Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence."
-nonword: true
-scope:
-  - sentence
-  - heading
-
-# A punctuation choice depends on whether the following text is a clause or
-# a fragment. Do not propose a generic period split or comma replacement.
-# Exactly one em dash preserves the existing paired-aside exemption.
-tokens:
-  - '(?<=^[^—]* )—(?= [^—]*$)'
+message: "More than two dashes in this paragraph. Would a comma, a colon, or a new sentence work instead?"
+# One dash, or a pair that sets off an aside, is fine in a paragraph. A third
+# reads as a cluster. A spaced hyphen or a spaced en dash counts as a dash, so
+# swapping the mark doesn't hide a cluster. A hyphen in a compound ("real-time")
+# an en dash in a number range ("8–10 pm"), and a minus sign before a number
+# ("n - 1") are not counted.
+scope: paragraph
+max: 2
+token: '—|(?<=[A-Za-z,.)"”’]) [-–] (?=[A-Za-z"“‘])'

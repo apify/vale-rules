@@ -1,0 +1,9 @@
+extends: existence
+level: suggestion
+message: "Add a comma after the year in '%s'."
+# A full date inside a sentence takes a comma after the year: "On August 5,
+# 2024, the team shipped it."
+scope: sentence
+nonword: true
+tokens:
+  - '\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}(?= [A-Za-z])'
