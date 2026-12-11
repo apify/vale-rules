@@ -6683,5 +6683,33 @@
     "format": "html",
     "input": "<figure><a href=\"https://example.com/\"><div><div>A guide</div><div><span>Apify Blog</span><span>Theo Zzqspan</span></div></div></a></figure>",
     "want": "1:97:Apify.Misspellings:Check the spelling of 'Theo'.\n1:102:Apify.Misspellings:Check the spelling of 'Zzqspan'.\n"
+  },
+  {
+    "name": "ActorCapitalization: flag a heading",
+    "format": "md",
+    "input": "## Run the actor",
+    "want": "1:12:Apify.ActorCapitalization:Use 'Actor' instead of 'actor' for the Apify product concept.\n",
+    "rule": "../styles/Apify/ActorCapitalization.yml"
+  },
+  {
+    "name": "ActorCapitalization: skip a table cell",
+    "format": "md",
+    "input": "| Term |\n|---|\n| the actor |",
+    "want": "",
+    "rule": "../styles/Apify/ActorCapitalization.yml"
+  },
+  {
+    "name": "AllCaps: flag a shouted word",
+    "format": "md",
+    "input": "This is ABSOLUTELY required.",
+    "want": "1:9:Apify.AllCaps:ALL CAPS 'ABSOLUTELY' in prose. Use sentence case or bold. Only short acronyms and file names (README, CHANGELOG) are acceptable.\n",
+    "rule": "../styles/Apify/AllCaps.yml"
+  },
+  {
+    "name": "AllCaps: skip an ICU branch name",
+    "format": "md",
+    "input": "Wait {unit, select, MINUTE {a minute} SECOND {a second}}.",
+    "want": "",
+    "rule": "../styles/Apify/AllCaps.yml"
   }
 ]
