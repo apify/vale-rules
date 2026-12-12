@@ -357,6 +357,13 @@
     "rule": "../styles/Apify/SpellOutAnd.yml"
   },
   {
+    "name": "SpellOutAnd: allow labels named in sentence case guidance",
+    "format": "md",
+    "input": "Sentence case labels include Login & privacy and Tasks & Actors.",
+    "want": "",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
     "name": "flag your gerund heading",
     "format": "md",
     "input": "## Configuring your proxy",
@@ -3519,6 +3526,13 @@
     "rule": "../styles/Apify/TwentyFourHourTime.yml"
   },
   {
+    "name": "TwentyFourHourTime: allow the Europe exception",
+    "format": "md",
+    "input": "Recommended (European recipients): 17:00.",
+    "want": "",
+    "rule": "../styles/Apify/TwentyFourHourTime.yml"
+  },
+  {
     "name": "TimeFormat: flag a missing space and periods in am and pm",
     "format": "md",
     "input": "The schedule runs at 5pm and at 9 a.m.",
@@ -6621,5 +6635,26 @@
     "input": "Prices start at $49, then $0.25 per result, EUR 1,000, and CZK 500.",
     "want": "",
     "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "PRTitleVagueVerb: flag tighten after a conventional prefix",
+    "format": "md",
+    "input": "fix: tighten currency notation number matching",
+    "want": "1:6:Apify.PRTitleVagueVerb:Vague PR title verb. Name the concrete change instead.\n",
+    "rule": "../styles/Apify/PRTitleVagueVerb.yml"
+  },
+  {
+    "name": "PRTitleVagueVerb: allow a concrete title",
+    "format": "md",
+    "input": "fix: prevent false currency matches",
+    "want": "",
+    "rule": "../styles/Apify/PRTitleVagueVerb.yml"
+  },
+  {
+    "name": "PRTitleVagueVerb: flag tighten later in a title",
+    "format": "md",
+    "input": "fix: prevent false matches by tightening currency parsing",
+    "want": "1:31:Apify.PRTitleVagueVerb:Vague PR title verb. Name the concrete change instead.\n",
+    "rule": "../styles/Apify/PRTitleVagueVerb.yml"
   }
 ]
