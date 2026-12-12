@@ -16,7 +16,4 @@ exceptions:
   # Version numbers
   - 'v\d+\.\d+\.\d+'
 swap:
-  'GBs': 'GB'
-  'MBs': 'MB'
-  'KBs': 'KB'
-  'TBs': 'TB'
+  '\b([kKMGTPEZYRQ]i?B)s\b': '$1'

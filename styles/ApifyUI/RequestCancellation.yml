@@ -5,4 +5,4 @@ message: "Nominalization: '%s'. Consider a verb, such as 'ask to cancel'."
 scope: text & ~frontmatter & ~heading & ~code & ~link & ~alt
 ignorecase: true
 tokens:
-  - '\brequests?\s+cancellation\s+of\b'
+  - '\brequests?\s+(?:the\s+)?cancellations?\s+of\b'

@@ -6329,6 +6329,13 @@
     "rule": "../styles/Apify/AgentSkills.yml"
   },
   {
+    "name": "AgentSkills: recognize the standard mentioned later in a sentence",
+    "format": "md",
+    "input": "The open standard is called Agent Skills.",
+    "want": "",
+    "rule": "../styles/Apify/AgentSkills.yml"
+  },
+  {
     "name": "AmbiguousDates: flag a regional numeric date",
     "format": "md",
     "input": "The event is on 5/8/2026.",
@@ -6343,10 +6350,24 @@
     "rule": "../styles/Apify/AmbiguousDates.yml"
   },
   {
+    "name": "AmbiguousDates: allow a numeric date explained in prose",
+    "format": "md",
+    "input": "In Prague, 12.4. is December 4, but date order differs by region.",
+    "want": "",
+    "rule": "../styles/Apify/AmbiguousDates.yml"
+  },
+  {
+    "name": "AmbiguousDates: allow a date inside a URL",
+    "format": "md",
+    "input": "https://example.com/5/8/2026",
+    "want": "",
+    "rule": "../styles/Apify/AmbiguousDates.yml"
+  },
+  {
     "name": "CurrencyNotation: flag a non-USD symbol",
     "format": "md",
     "input": "Tickets cost €20.",
-    "want": "1:14:Apify.CurrencyNotation:Currency notation: '€20'. Use a currency code without a symbol for non-USD amounts, and don't combine a code with a symbol.\n",
+    "want": "1:14:Apify.CurrencyNotation:Currency format: '€20'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
     "rule": "../styles/Apify/CurrencyNotation.yml"
   },
   {
@@ -6360,7 +6381,56 @@
     "name": "CurrencyNotation: flag a currency code combined with a symbol",
     "format": "md",
     "input": "Tickets cost USD $20.",
-    "want": "1:14:Apify.CurrencyNotation:Currency notation: 'USD $20'. Use a currency code without a symbol for non-USD amounts, and don't combine a code with a symbol.\n",
+    "want": "1:14:Apify.CurrencyNotation:Currency format: 'USD $20'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: catch a currency symbol outside the original examples",
+    "format": "md",
+    "input": "The amount is ¥20.",
+    "want": "1:15:Apify.CurrencyNotation:Currency format: '¥20'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: flag a symbol after an amount",
+    "format": "md",
+    "input": "The amount is 20€.",
+    "want": "1:15:Apify.CurrencyNotation:Currency format: '20€'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: flag a code after an amount",
+    "format": "md",
+    "input": "The amount is 49 USD.",
+    "want": "1:15:Apify.CurrencyNotation:Currency format: '49 USD'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: allow a correctly placed USD symbol",
+    "format": "md",
+    "input": "Tickets cost $20.",
+    "want": "",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: require no space after a dollar symbol",
+    "format": "md",
+    "input": "Tickets cost $ 20.",
+    "want": "1:14:Apify.CurrencyNotation:Currency format: '$ 20'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: allow a correctly placed currency code",
+    "format": "md",
+    "input": "Tickets cost EUR 1,000.",
+    "want": "",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: allow examples in a rule explanation",
+    "format": "md",
+    "input": "Not recommended: 49 USD, 1,000 EUR, $39USD.",
+    "want": "",
     "rule": "../styles/Apify/CurrencyNotation.yml"
   },
   {
@@ -6375,6 +6445,13 @@
     "format": "md",
     "input": "Collect from 10 to 100 results.",
     "want": "",
+    "rule": "../styles/Apify/NumberRangePreposition.yml"
+  },
+  {
+    "name": "NumberRangePreposition: catch an unlisted measurement unit",
+    "format": "md",
+    "input": "Collect between 2.5 GB–3 TB.",
+    "want": "1:9:Apify.NumberRangePreposition:Don't pair 'between 2.5 GB–3 TB' with a dash. Use 'from 10 to 100' or 'between 10 and 100'.\n",
     "rule": "../styles/Apify/NumberRangePreposition.yml"
   },
   {
@@ -6420,6 +6497,20 @@
     "rule": "../styles/Apify/Numbers.yml"
   },
   {
+    "name": "Numbers: remove a plural from an unlisted byte-unit prefix",
+    "format": "md",
+    "input": "The archive holds 5 PiBs.",
+    "want": "1:21:Apify.Numbers:Number format: 'PiB' instead of 'PiBs'.\n",
+    "rule": "../styles/Apify/Numbers.yml"
+  },
+  {
+    "name": "Numbers: remove a plural from a binary byte unit",
+    "format": "md",
+    "input": "The archive holds 5 GiBs.",
+    "want": "1:21:Apify.Numbers:Number format: 'GiB' instead of 'GiBs'.\n",
+    "rule": "../styles/Apify/Numbers.yml"
+  },
+  {
     "name": "PercentSpacing: allow a correctly formatted percentage",
     "format": "md",
     "input": "The rate is 5%.",
@@ -6459,6 +6550,13 @@
     "format": "md",
     "input": "You can request cancellation of skipped tests.",
     "want": "1:9:ApifyUI.RequestCancellation:Nominalization: 'request cancellation of'. Consider a verb, such as 'ask to cancel'.\n",
+    "rule": "../styles/ApifyUI/RequestCancellation.yml"
+  },
+  {
+    "name": "RequestCancellation: catch an article before the nominalization",
+    "format": "md",
+    "input": "You can request the cancellation of skipped tests.",
+    "want": "1:9:ApifyUI.RequestCancellation:Nominalization: 'request the cancellation of'. Consider a verb, such as 'ask to cancel'.\n",
     "rule": "../styles/ApifyUI/RequestCancellation.yml"
   },
   {

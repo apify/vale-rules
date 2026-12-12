@@ -1,19 +1,23 @@
 extends: existence
 level: warning
-message: "Currency notation: '%s'. Use a currency code without a symbol for non-USD amounts, and don't combine a code with a symbol."
-# Shared rule: catch non-USD symbols and any adjacent code-plus-symbol combination.
+message: "Currency format: '%s'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol."
+# Currency symbols use Unicode's currency-symbol class; codes listed in the guide
+# stay explicit to avoid treating unrelated three-letter acronyms as currencies.
 scope: text & ~frontmatter & ~code & ~link & ~alt
 nonword: true
 ignorecase: false
 exceptions:
-  # The guide explains the prohibited form in this sentence.
-  - 'Never combine a symbol and a code \("\$39USD"\)'
+  # Skip examples while the guide explains the rule itself.
+  - '\b(?:Not recommended|Never combine a symbol and a code)\b[^.!?\n]*'
 tokens:
-  - '\b(?:USD|EUR|GBP|CZK)\s*[$€£Kč]\s*\d[\d,]*(?:[.,]\d+)?'
-  - '[$€£Kč]\s*\d[\d,]*(?:[.,]\d+)?\s*(?:USD|EUR|GBP|CZK)\b'
-  - '€\s*\d[\d,]*(?:[.,]\d+)?'
-  - '\d[\d,]*(?:[.,]\d+)?\s*€'
-  - '£\s*\d[\d,]*(?:[.,]\d+)?'
-  - '\d[\d,]*(?:[.,]\d+)?\s*£'
-  - 'Kč\s*\d[\d,]*(?:[.,]\d+)?'
-  - '\d[\d,]*(?:[.,]\d+)?\s*Kč'
+  # Any guide-listed currency code combined with any currency symbol.
+  - '\b(?:USD|EUR|GBP|CZK)\s*\p{Sc}\s*\d[\d,]*(?:[.,]\d+)?'
+  - '\p{Sc}\s*\d[\d,]*(?:[.,]\d+)?\s*(?:USD|EUR|GBP|CZK)\b'
+  # Non-USD symbols are discouraged in either position. A dollar symbol is
+  # allowed only before the amount, with no intervening space.
+  - '(?!\$)\p{Sc}\s*\d[\d,]*(?:[.,]\d+)?'
+  - '\d[\d,]*(?:[.,]\d+)?\s*\p{Sc}'
+  - '\$\s+\d[\d,]*(?:[.,]\d+)?'
+  # Currency codes come before the amount and take exactly one space.
+  - '\d[\d,]*(?:[.,]\d+)?\s+(?:USD|EUR|GBP|CZK)\b'
+  - '\b(?:USD|EUR|GBP|CZK)(?:\d|\s{2,})\d[\d,]*(?:[.,]\d+)?'

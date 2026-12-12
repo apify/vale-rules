@@ -5,4 +5,6 @@ message: "Don't pair '%s' with a dash. Use 'from 10 to 100' or 'between 10 and 1
 scope: text & ~frontmatter & ~code & ~link & ~alt
 nonword: true
 tokens:
-  - '\b(?:from|between)\s+(?:[$€£]\s*)?\d[\d,]*(?:\.\d+)?(?:\s*(?:bytes?|KB|MB|GB|TB|ms|s|min|h|days?|weeks?|months?|years?|results?|items?|pages?))?\s*(?:-|–|—)\s*(?:[$€£]\s*)?\d[\d,]*(?:\.\d+)?(?:\s*(?:bytes?|KB|MB|GB|TB|ms|s|min|h|days?|weeks?|months?|years?|results?|items?|pages?))?\b'
+  # Optional units are words, so new units and product-specific quantities work
+  # without maintaining a list. The matched grammar stays limited to numeric ranges.
+  - '\b(?:from|between)\s+(?:\p{Sc}\s*)?\d[\d,]*(?:\.\d+)?(?:\s+\p{L}[\p{L}\d/-]*)?\s*(?:-|–|—)\s*(?:\p{Sc}\s*)?\d[\d,]*(?:\.\d+)?(?:\s+\p{L}[\p{L}\d/-]*)?\b'

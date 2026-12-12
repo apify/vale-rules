@@ -7,6 +7,7 @@ ignorecase: false
 tokens:
   - '\bAgent Skills\b'
 exceptions:
-  - '\bAgent Skills, the open standard\b'
-  - '\bAgent Skills is an open standard\b'
-  - '\bAgent Skills standard\b'
+  # Keep the official name when "Agent Skills" and "standard" occur in the
+  # same sentence. This supports varied wording without allowing every use.
+  - '\bAgent Skills\b(?=[^.!?]{0,80}\b(?:open\s+)?standard\b)'
+  - '\b(?:open\s+)?standard\b[^.!?]{0,80}\bAgent Skills\b'

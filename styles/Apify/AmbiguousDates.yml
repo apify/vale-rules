@@ -5,9 +5,9 @@ message: "Ambiguous numeric date: '%s'. Write the month in prose, or use YYYY-MM
 scope: text & ~frontmatter & ~code & ~link & ~alt
 nonword: true
 exceptions:
-  - 'https?://\\S+'
-  # This is the guide's example of regional date ambiguity.
-  - '\\b5\\.8\\.\\s+is August 5\\b'
+  - 'https?://\S+'
+  # A date followed by its written equivalent is an explanation, not a date to edit.
+  - '\b\d{1,2}\.\d{1,2}\.\s+is\s+[A-Z][a-z]+\s+\d{1,2}\b'
 tokens:
   - '\b\d{1,2}/\d{1,2}/\d{2,4}\b'
   - '\b\d{1,2}-\d{1,2}-\d{2,4}\b'
