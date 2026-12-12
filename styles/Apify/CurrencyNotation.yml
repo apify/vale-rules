@@ -1,0 +1,19 @@
+extends: existence
+level: warning
+message: "Currency notation: '%s'. Use a currency code without a symbol for non-USD amounts, and don't combine a code with a symbol."
+# Shared rule: catch non-USD symbols and any adjacent code-plus-symbol combination.
+scope: text & ~frontmatter & ~code & ~link & ~alt
+nonword: true
+ignorecase: false
+exceptions:
+  # The guide explains the prohibited form in this sentence.
+  - 'Never combine a symbol and a code \("\$39USD"\)'
+tokens:
+  - '\b(?:USD|EUR|GBP|CZK)\s*[$€£Kč]\s*\d[\d,]*(?:[.,]\d+)?'
+  - '[$€£Kč]\s*\d[\d,]*(?:[.,]\d+)?\s*(?:USD|EUR|GBP|CZK)\b'
+  - '€\s*\d[\d,]*(?:[.,]\d+)?'
+  - '\d[\d,]*(?:[.,]\d+)?\s*€'
+  - '£\s*\d[\d,]*(?:[.,]\d+)?'
+  - '\d[\d,]*(?:[.,]\d+)?\s*£'
+  - 'Kč\s*\d[\d,]*(?:[.,]\d+)?'
+  - '\d[\d,]*(?:[.,]\d+)?\s*Kč'

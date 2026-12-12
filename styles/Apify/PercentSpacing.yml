@@ -1,0 +1,8 @@
+extends: existence
+level: warning
+message: "Don't put a space before the percent sign: '%s'."
+# Keep the number format objective and check prose, headings, and summaries only.
+scope: text & ~frontmatter & ~code & ~link & ~alt
+nonword: true
+tokens:
+  - '\b\d+(?:[.,]\d+)?[ \t]+%'

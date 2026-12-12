@@ -2217,6 +2217,48 @@
     "want": "1:9:ApifyUI.SentenceCaseLabels:Sentence case: 'Save changes' instead of 'Save Changes'. Only capitalize proper nouns.\n"
   },
   {
+    "name": "SentenceCaseAfterAmpersand: flag a title-case label word",
+    "rule": "../styles/ApifyUI/SentenceCaseAfterAmpersand.yml",
+    "format": "md",
+    "input": "Marketing & Growth",
+    "want": "1:11:ApifyUI.SentenceCaseAfterAmpersand:Possible title case after an ampersand: '& Growth'. Use sentence case unless the capitalized word is a proper noun or an official title.\n"
+  },
+  {
+    "name": "SentenceCaseAfterAmpersand: catch unseen label wording",
+    "rule": "../styles/ApifyUI/SentenceCaseAfterAmpersand.yml",
+    "format": "md",
+    "input": "Support & Recruiting",
+    "want": "1:9:ApifyUI.SentenceCaseAfterAmpersand:Possible title case after an ampersand: '& Recruiting'. Use sentence case unless the capitalized word is a proper noun or an official title.\n"
+  },
+  {
+    "name": "SentenceCaseAfterAmpersand: allow sentence case",
+    "rule": "../styles/ApifyUI/SentenceCaseAfterAmpersand.yml",
+    "format": "md",
+    "input": "Login & privacy",
+    "want": ""
+  },
+  {
+    "name": "SentenceCaseAfterAmpersand: allow proper product names",
+    "rule": "../styles/ApifyUI/SentenceCaseAfterAmpersand.yml",
+    "format": "md",
+    "input": "Tasks & Actors; Python & Node.js",
+    "want": ""
+  },
+  {
+    "name": "SentenceCaseAfterAmpersand: allow the official legal title",
+    "rule": "../styles/ApifyUI/SentenceCaseAfterAmpersand.yml",
+    "format": "md",
+    "input": "Terms & Conditions",
+    "want": ""
+  },
+  {
+    "name": "SentenceCaseAfterAmpersand: allow compact brand names",
+    "rule": "../styles/ApifyUI/SentenceCaseAfterAmpersand.yml",
+    "format": "md",
+    "input": "AT&T and R&D",
+    "want": ""
+  },
+  {
     "name": "UI revised empty state is allowed",
     "rule": "../styles/ApifyUI/EmptyStates.yml",
     "format": "md",
@@ -6271,6 +6313,159 @@
     "input": "Not recommended: Standby Actors, Actor Standby, Server mode, Actor server",
     "want": "",
     "rule": "../styles/Apify/ServerActorTerminology.yml"
+  },
+  {
+    "name": "AgentSkills: flag title case for Apify's generic capability",
+    "format": "md",
+    "input": "Add Apify Agent Skills to your coding agent.",
+    "want": "1:11:Apify.AgentSkills:Use 'Agent Skills' only for the standard. Use 'agent skills' for Apify's capability, or 'Agent skills' at the start of a sentence or in a sentence-case label.\n",
+    "rule": "../styles/Apify/AgentSkills.yml"
+  },
+  {
+    "name": "AgentSkills: allow the standard's official name",
+    "format": "md",
+    "input": "Apify supports Agent Skills, the open standard.",
+    "want": "",
+    "rule": "../styles/Apify/AgentSkills.yml"
+  },
+  {
+    "name": "AmbiguousDates: flag a regional numeric date",
+    "format": "md",
+    "input": "The event is on 5/8/2026.",
+    "want": "1:17:Apify.AmbiguousDates:Ambiguous numeric date: '5/8/2026'. Write the month in prose, or use YYYY-MM-DD in Console.\n",
+    "rule": "../styles/Apify/AmbiguousDates.yml"
+  },
+  {
+    "name": "AmbiguousDates: allow an ISO date",
+    "format": "md",
+    "input": "The event is on 2026-08-05.",
+    "want": "",
+    "rule": "../styles/Apify/AmbiguousDates.yml"
+  },
+  {
+    "name": "CurrencyNotation: flag a non-USD symbol",
+    "format": "md",
+    "input": "Tickets cost €20.",
+    "want": "1:14:Apify.CurrencyNotation:Currency notation: '€20'. Use a currency code without a symbol for non-USD amounts, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: allow a currency code without a symbol",
+    "format": "md",
+    "input": "Tickets cost EUR 20.",
+    "want": "",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: flag a currency code combined with a symbol",
+    "format": "md",
+    "input": "Tickets cost USD $20.",
+    "want": "1:14:Apify.CurrencyNotation:Currency notation: 'USD $20'. Use a currency code without a symbol for non-USD amounts, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "NumberRangePreposition: flag from with a dash range",
+    "format": "md",
+    "input": "Collect from 10-100 results.",
+    "want": "1:9:Apify.NumberRangePreposition:Don't pair 'from 10-100 results' with a dash. Use 'from 10 to 100' or 'between 10 and 100'.\n",
+    "rule": "../styles/Apify/NumberRangePreposition.yml"
+  },
+  {
+    "name": "NumberRangePreposition: allow from-to range wording",
+    "format": "md",
+    "input": "Collect from 10 to 100 results.",
+    "want": "",
+    "rule": "../styles/Apify/NumberRangePreposition.yml"
+  },
+  {
+    "name": "NumberSeparators: flag a four-digit quantity without grouping",
+    "format": "md",
+    "input": "The limit is 10000 records.",
+    "want": "1:14:Apify.NumberSeparators:Use a thousands separator in '10000' if this is a quantity. Check years, IDs, ports, versions, and code values.\n",
+    "rule": "../styles/Apify/NumberSeparators.yml"
+  },
+  {
+    "name": "NumberSeparators: allow a grouped quantity",
+    "format": "md",
+    "input": "The limit is 10,000 records.",
+    "want": "",
+    "rule": "../styles/Apify/NumberSeparators.yml"
+  },
+  {
+    "name": "NumberSeparators: allow a year without a thousands separator",
+    "format": "md",
+    "input": "The Actor launched in 2024.",
+    "want": "",
+    "rule": "../styles/Apify/NumberSeparators.yml"
+  },
+  {
+    "name": "PercentSpacing: flag a space before a percent sign",
+    "format": "md",
+    "input": "The rate is 5 %.",
+    "want": "1:13:Apify.PercentSpacing:Don't put a space before the percent sign: '5 %'.\n",
+    "rule": "../styles/Apify/PercentSpacing.yml"
+  },
+  {
+    "name": "Numbers: remove a plural from a storage unit in prose",
+    "format": "md",
+    "input": "The archive holds 5 GBs.",
+    "want": "1:21:Apify.Numbers:Number format: 'GB' instead of 'GBs'.\n",
+    "rule": "../styles/Apify/Numbers.yml"
+  },
+  {
+    "name": "Numbers: allow a singular storage unit in prose",
+    "format": "md",
+    "input": "The archive holds 5 GB.",
+    "want": "",
+    "rule": "../styles/Apify/Numbers.yml"
+  },
+  {
+    "name": "PercentSpacing: allow a correctly formatted percentage",
+    "format": "md",
+    "input": "The rate is 5%.",
+    "want": "",
+    "rule": "../styles/Apify/PercentSpacing.yml"
+  },
+  {
+    "name": "SentenceCaseHeadings: flag title case in a heading",
+    "format": "md",
+    "input": "## Getting Started",
+    "want": "1:12:Apify.SentenceCaseHeadings:Possible title case in heading: 'Started'. Use sentence case unless this is a proper or published title.\n",
+    "rule": "../styles/Apify/SentenceCaseHeadings.yml"
+  },
+  {
+    "name": "SentenceCaseHeadings: allow sentence case",
+    "format": "md",
+    "input": "## Getting started",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseHeadings.yml"
+  },
+  {
+    "name": "TrailingQuestionEllipsis: flag a suspenseful question",
+    "format": "md",
+    "input": "Want more data...?",
+    "want": "1:15:ApifyUI.TrailingQuestionEllipsis:Don't trail a question with an ellipsis: '...?'. Ask it directly.\n",
+    "rule": "../styles/ApifyUI/TrailingQuestionEllipsis.yml"
+  },
+  {
+    "name": "TrailingQuestionEllipsis: allow an in-progress status",
+    "format": "md",
+    "input": "Loading…",
+    "want": "",
+    "rule": "../styles/ApifyUI/TrailingQuestionEllipsis.yml"
+  },
+  {
+    "name": "RequestCancellation: flag a nominalized cancellation request",
+    "format": "md",
+    "input": "You can request cancellation of skipped tests.",
+    "want": "1:9:ApifyUI.RequestCancellation:Nominalization: 'request cancellation of'. Consider a verb, such as 'ask to cancel'.\n",
+    "rule": "../styles/ApifyUI/RequestCancellation.yml"
+  },
+  {
+    "name": "RequestCancellation: allow the verb form",
+    "format": "md",
+    "input": "You can ask to cancel skipped tests.",
+    "want": "",
+    "rule": "../styles/ApifyUI/RequestCancellation.yml"
   }
-
 ]

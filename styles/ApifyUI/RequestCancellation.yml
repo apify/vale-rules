@@ -1,0 +1,8 @@
+extends: existence
+level: suggestion
+message: "Nominalization: '%s'. Consider a verb, such as 'ask to cancel'."
+# UI-only heuristic for the specific nominalization surfaced in copy review.
+scope: text & ~frontmatter & ~heading & ~code & ~link & ~alt
+ignorecase: true
+tokens:
+  - '\brequests?\s+cancellation\s+of\b'

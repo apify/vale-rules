@@ -1,0 +1,12 @@
+extends: existence
+level: warning
+message: "Use 'Agent Skills' only for the standard. Use 'agent skills' for Apify's capability, or 'Agent skills' at the start of a sentence or in a sentence-case label."
+# Reserve title capitalization for the standard; use sentence case for Apify's capability and labels.
+scope: text & ~frontmatter & ~heading & ~code & ~link & ~alt
+ignorecase: false
+tokens:
+  - '\bAgent Skills\b'
+exceptions:
+  - '\bAgent Skills, the open standard\b'
+  - '\bAgent Skills is an open standard\b'
+  - '\bAgent Skills standard\b'

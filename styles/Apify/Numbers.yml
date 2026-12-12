@@ -1,24 +1,21 @@
 extends: substitution
 level: warning
-message: "Use correct number formatting: '%s' instead of '%s'."
+message: "Number format: '%s' instead of '%s'."
 ignorecase: false
+# Shared prose, headings, and summaries; code, links, and frontmatter stay out.
 scope:
-  - summary
+  - text & ~frontmatter & ~code & ~link & ~alt
   - heading
+  - summary
 exceptions:
-  # ISO dates YYYY-MM-DD
+  # ISO dates
   - '\b\d{4}-\d{2}-\d{2}\b'
-  # ISO dates YYYY.MM.DD
   - '\b\d{4}\.\d{2}\.\d{2}\b'
-  # Timestamps T12:34:56
+  # Timestamps
   - 'T\d{2}:\d{2}:\d{2}'
   # Version numbers
   - 'v\d+\.\d+\.\d+'
 swap:
-
-  
-  
-
   'GBs': 'GB'
   'MBs': 'MB'
   'KBs': 'KB'
