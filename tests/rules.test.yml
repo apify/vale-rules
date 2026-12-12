@@ -6607,5 +6607,12 @@
     "input": "Apify is a platform for AI tools.",
     "want": "",
     "rule": "../styles/ApifyContent/ActorAsAITool.yml"
+  },
+  {
+    "name": "AgentSkills: a standard in the next sentence does not qualify",
+    "format": "md",
+    "input": "Agent Skills are available. The open standard applies.",
+    "want": "1:1:Apify.AgentSkills:Use 'Agent Skills' only for the standard. Use 'agent skills' for Apify's capability, or 'Agent skills' at the start of a sentence or in a sentence-case label.\n",
+    "rule": "../styles/Apify/AgentSkills.yml"
   }
 ]

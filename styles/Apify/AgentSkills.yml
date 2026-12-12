@@ -1,13 +1,8 @@
-extends: existence
+extends: conditional
 level: warning
 message: "Use 'Agent Skills' only for the standard. Use 'agent skills' for Apify's capability, or 'Agent skills' at the start of a sentence or in a sentence-case label."
-# Reserve title capitalization for the standard; use sentence case for Apify's capability and labels.
-scope: text & ~frontmatter & ~heading & ~code & ~link & ~alt
+# A title-cased name is correct only when it refers to the open standard in the same sentence.
+scope: sentence & ~frontmatter & ~heading & ~code & ~link & ~alt
 ignorecase: false
-tokens:
-  - '\bAgent Skills\b'
-exceptions:
-  # Keep the official name when "Agent Skills" and "standard" occur in the
-  # same sentence. This supports varied wording without allowing every use.
-  - '\bAgent Skills\b(?=[^.!?]{0,80}\b(?:open\s+)?standard\b)'
-  - '\b(?:open\s+)?standard\b[^.!?]{0,80}\bAgent Skills\b'
+first: '\b(Agent Skills)\b'
+second: '\b(?:open\s+)?standard\b'
