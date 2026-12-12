@@ -6614,5 +6614,12 @@
     "input": "Agent Skills are available. The open standard applies.",
     "want": "1:1:Apify.AgentSkills:Use 'Agent Skills' only for the standard. Use 'agent skills' for Apify's capability, or 'Agent skills' at the start of a sentence or in a sentence-case label.\n",
     "rule": "../styles/Apify/AgentSkills.yml"
+  },
+  {
+    "name": "CurrencyNotation: allow adjacent correctly formatted amounts",
+    "format": "md",
+    "input": "Prices start at $49, then $0.25 per result, EUR 1,000, and CZK 500.",
+    "want": "",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
   }
 ]

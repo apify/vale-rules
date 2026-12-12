@@ -11,13 +11,13 @@ exceptions:
   - '\b(?:Not recommended|Never combine a symbol and a code)\b[^.!?\n]*'
 tokens:
   # Any guide-listed currency code combined with any currency symbol.
-  - '\b(?:USD|EUR|GBP|CZK)\s*\p{Sc}\s*\d[\d,]*(?:[.,]\d+)?'
-  - '\p{Sc}\s*\d[\d,]*(?:[.,]\d+)?\s*(?:USD|EUR|GBP|CZK)\b'
+  - '\b(?:USD|EUR|GBP|CZK)\s*\p{Sc}\s*(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?'
+  - '\p{Sc}\s*(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s*(?:USD|EUR|GBP|CZK)\b'
   # Non-USD symbols are discouraged in either position. A dollar symbol is
   # allowed only before the amount, with no intervening space.
-  - '(?!\$)\p{Sc}\s*\d[\d,]*(?:[.,]\d+)?'
-  - '\d[\d,]*(?:[.,]\d+)?\s*\p{Sc}'
-  - '\$\s+\d[\d,]*(?:[.,]\d+)?'
+  - '(?!\$)\p{Sc}\s*(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?'
+  - '(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s*\p{Sc}'
+  - '\$\s+(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?'
   # Currency codes come before the amount and take exactly one space.
-  - '\d[\d,]*(?:[.,]\d+)?\s+(?:USD|EUR|GBP|CZK)\b'
-  - '\b(?:USD|EUR|GBP|CZK)(?:\d|\s{2,})\d[\d,]*(?:[.,]\d+)?'
+  - '(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s+(?:USD|EUR|GBP|CZK)\b'
+  - '\b(?:USD|EUR|GBP|CZK)(?:\d|\s{2,})(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?'
