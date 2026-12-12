@@ -6215,5 +6215,62 @@
     "input": "Open dataset in the sidebar.",
     "want": "1:1:Apify.MissingArticles:Add an article before the noun in 'Open dataset'.\n",
     "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: flag renting an Actor",
+    "format": "md",
+    "input": "Rent the Actor for $20 per month.",
+    "want": "1:1:Apify.ActorRentalLanguage:Retired Actor pricing language: 'Rent the Actor'. Describe using or subscribing to an Actor, not renting it.\n",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: flag Actor available for rent",
+    "format": "md",
+    "input": "This Actor is available for rent.",
+    "want": "1:6:Apify.ActorRentalLanguage:Retired Actor pricing language: 'Actor is available for rent'. Describe using or subscribing to an Actor, not renting it.\n",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: allow pricing explanation",
+    "format": "md",
+    "input": "Actors no longer use rental pricing.",
+    "want": "",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: allow documented example",
+    "format": "md",
+    "input": "Not recommended: Rent the Actor for $20 per month.",
+    "want": "",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ServerActorTerminology: flag retired name",
+    "format": "md",
+    "input": "Use Actor Standby for HTTP requests.",
+    "want": "1:5:Apify.ServerActorTerminology:Use 'Server Actor' for the current term. Keep historical or API names when the context requires them.\n",
+    "rule": "../styles/Apify/ServerActorTerminology.yml"
+  },
+  {
+    "name": "ServerActorTerminology: allow current term",
+    "format": "md",
+    "input": "Server Actors respond to HTTP requests.",
+    "want": "",
+    "rule": "../styles/Apify/ServerActorTerminology.yml"
+  },
+  {
+    "name": "ServerActorTerminology: allow retired-term explanation",
+    "format": "md",
+    "input": "Write Server Actor for what used to be called Actor Standby.",
+    "want": "",
+    "rule": "../styles/Apify/ServerActorTerminology.yml"
+  },
+  {
+    "name": "ServerActorTerminology: allow documented example list",
+    "format": "md",
+    "input": "Not recommended: Standby Actors, Actor Standby, Server mode, Actor server",
+    "want": "",
+    "rule": "../styles/Apify/ServerActorTerminology.yml"
   }
+
 ]

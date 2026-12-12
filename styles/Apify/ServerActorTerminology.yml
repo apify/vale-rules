@@ -1,0 +1,16 @@
+extends: existence
+level: suggestion
+message: "Use 'Server Actor' for the current term. Keep historical or API names when the context requires them."
+ignorecase: true
+scope: text & ~frontmatter & ~heading & ~link & ~alt & ~strong & ~emphasis
+
+tokens:
+  - '\bActor Standby\b'
+  - '\bStandby Actors?\b'
+  - '\bActor servers?\b'
+
+exceptions:
+  # The style guide needs to name the retired term when defining its replacement.
+  - 'what used to be called Actor Standby'
+  # The style guide lists these phrases as examples to avoid.
+  - 'Not recommended: Standby Actors, Actor Standby, Server mode, Actor server'

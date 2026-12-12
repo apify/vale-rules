@@ -1,0 +1,17 @@
+extends: existence
+level: warning
+message: "Retired Actor pricing language: '%s'. Describe using or subscribing to an Actor, not renting it."
+ignorecase: true
+scope: text & ~frontmatter & ~heading & ~link & ~alt & ~strong & ~emphasis
+
+tokens:
+  - '\b(?:rent|rents|rented|renting)\s+(?:an?\s+|the\s+|your\s+|our\s+|their\s+)?Actors?\b'
+  - '\bActors?\s+(?:rental|rentals)\b'
+  - '\brentals?\s+(?:of\s+)?Actors?\b'
+  - '\bActors?\s+(?:are|were|can be|may be)\s+rented\b'
+  - '\bActors?\b.{0,30}\b(?:for rent|to rent)\b'
+  - '\b(?:for rent|to rent)\b.{0,30}\bActors?\b'
+
+exceptions:
+  # The style guide quotes this phrase as an example to avoid.
+  - 'Not recommended: Rent the Actor for \$20 per month'
