@@ -1,0 +1,10 @@
+extends: existence
+level: suggestion
+message: "Product terminology: '%s'. If this describes Apify Actors, call them tools for AI; 'AI tools' implies that the Actors use AI."
+scope: text & ~frontmatter & ~code & ~link & ~alt
+ignorecase: true
+
+# Catch a direct product definition and the marketplace construction in the guide.
+tokens:
+  - '\b(?:Apify(?:[’'']s)?\s+)?Actors?\s+(?:is|are)\s+(?:(?:a|an|the)\s+)?(?:[\w-]+\s+)?AI tools?\b'
+  - '\bApify\s+is\s+(?:a|the)\s+marketplace of AI tools?\b'

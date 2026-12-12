@@ -6565,5 +6565,47 @@
     "input": "You can ask to cancel skipped tests.",
     "want": "",
     "rule": "../styles/ApifyUI/RequestCancellation.yml"
+  },
+  {
+    "name": "ActorAsAITool: flag the marketplace positioning from the guide",
+    "format": "md",
+    "input": "Apify is a marketplace of AI tools.",
+    "want": "1:1:ApifyContent.ActorAsAITool:Product terminology: 'Apify is a marketplace of AI tools'. If this describes Apify Actors, call them tools for AI; 'AI tools' implies that the Actors use AI.\n",
+    "rule": "../styles/ApifyContent/ActorAsAITool.yml"
+  },
+  {
+    "name": "ActorAsAITool: flag a direct definition",
+    "format": "md",
+    "input": "Actors are AI tools.",
+    "want": "1:1:ApifyContent.ActorAsAITool:Product terminology: 'Actors are AI tools'. If this describes Apify Actors, call them tools for AI; 'AI tools' implies that the Actors use AI.\n",
+    "rule": "../styles/ApifyContent/ActorAsAITool.yml"
+  },
+  {
+    "name": "ActorAsAITool: flag a qualified definition",
+    "format": "md",
+    "input": "Apify's Actors are useful AI tools.",
+    "want": "1:1:ApifyContent.ActorAsAITool:Product terminology: 'Apify's Actors are useful AI tools'. If this describes Apify Actors, call them tools for AI; 'AI tools' implies that the Actors use AI.\n",
+    "rule": "../styles/ApifyContent/ActorAsAITool.yml"
+  },
+  {
+    "name": "ActorAsAITool: allow AI tools that use Actors",
+    "format": "md",
+    "input": "AI tools can use Apify Actors.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ActorAsAITool.yml"
+  },
+  {
+    "name": "ActorAsAITool: allow Actors that help AI tools",
+    "format": "md",
+    "input": "Actors help AI tools collect web data.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ActorAsAITool.yml"
+  },
+  {
+    "name": "ActorAsAITool: allow a platform for AI tools",
+    "format": "md",
+    "input": "Apify is a platform for AI tools.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ActorAsAITool.yml"
   }
 ]
