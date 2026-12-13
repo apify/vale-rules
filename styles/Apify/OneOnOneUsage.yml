@@ -1,0 +1,7 @@
+extends: existence
+level: suggestion
+message: "Review '%s'. If you mean the meeting, use '1on1'."
+scope: text & ~frontmatter & ~code & ~link & ~alt
+nonword: true
+tokens:
+  - '\bone-on-one\b'

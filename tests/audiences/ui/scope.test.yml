@@ -100,5 +100,17 @@
     "format": "txt",
     "input": "The run processed 1,500,000 records.",
     "contains": "Apify.LargeNumberAbbreviation"
+  },
+  {
+    "name": "UI flags a list with a dotted product name",
+    "format": "txt",
+    "input": "Use Node.js, Python and JavaScript.",
+    "contains": "Apify.DottedSerialComma"
+  },
+  {
+    "name": "UI reviews one-on-one meeting terminology",
+    "format": "txt",
+    "input": "Book a one-on-one with your manager.",
+    "contains": "Apify.OneOnOneUsage"
   }
 ]

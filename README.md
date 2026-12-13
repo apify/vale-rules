@@ -8,7 +8,7 @@ guide. All rules ship in one package. Each team selects the styles it needs in
 
 | Style | Rules | Intended scope |
 |---|---:|---|
-| `Apify` | 117 | Shared brand, terminology, US English, accessibility, grammar, punctuation, readability, sentence length, and voice |
+| `Apify` | 119 | Shared brand, terminology, US English, accessibility, grammar, punctuation, readability, sentence length, and voice |
 | `ApifyDocs` | 12 | Documentation conventions: generated H1s, titled admonitions, heading form, and factual language |
 | `ApifyUI` | 88 | Console and product microcopy: controls, errors, dialogs, sentence length, empty states, notifications, and recovery paths |
 | `ApifyContent` | 57 | Blog, marketing, Store, and Actor editorial copy: positioning, claims, feature language, and content structure |

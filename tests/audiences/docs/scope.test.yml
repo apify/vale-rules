@@ -100,5 +100,17 @@
     "format": "md",
     "input": "The dataset contains 1,500,000 records.",
     "contains": "Apify.LargeNumberAbbreviation"
+  },
+  {
+    "name": "Docs flag a list with a dotted product name",
+    "format": "md",
+    "input": "Apify supports Node.js, Python and JavaScript.",
+    "contains": "Apify.DottedSerialComma"
+  },
+  {
+    "name": "Docs review one-on-one meeting terminology",
+    "format": "md",
+    "input": "Book a one-on-one with your manager.",
+    "contains": "Apify.OneOnOneUsage"
   }
 ]

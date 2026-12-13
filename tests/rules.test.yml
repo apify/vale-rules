@@ -6161,6 +6161,27 @@
     "rule": "../styles/Apify/SerialComma.yml"
   },
   {
+    "name": "DottedSerialComma: flag a list with a dotted product name",
+    "format": "md",
+    "input": "Apify supports Node.js, Python and JavaScript.",
+    "want": "1:16:Apify.DottedSerialComma:Add a comma before the conjunction in 'Node.js, Python and JavaScript': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/DottedSerialComma.yml"
+  },
+  {
+    "name": "DottedSerialComma: allow a comma with a dotted product name",
+    "format": "md",
+    "input": "Apify supports Node.js, Python, and JavaScript.",
+    "want": "",
+    "rule": "../styles/Apify/DottedSerialComma.yml"
+  },
+  {
+    "name": "SerialComma: do not join a list across sentence boundaries",
+    "format": "md",
+    "input": "Use Node.js. Python and JavaScript are also available.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
     "name": "SerialComma: allow a serial comma",
     "format": "md",
     "input": "Apify makes it easy to develop, run, and publish cloud programs.",
@@ -6957,6 +6978,27 @@
     "input": "[Contact support](https://example.com/contact)",
     "want": "",
     "rule": "../styles/Apify/HiddenEmailAddress.yml"
+  },
+  {
+    "name": "SuchAsEtc: flag etc. after a list containing Node.js",
+    "format": "md",
+    "input": "Tools such as JavaScript, Python, Node.js, etc. are available.",
+    "want": "1:7:Apify.SuchAsEtc:Redundant: 'such as JavaScript, Python, Node.js, etc': 'such as' already implies the list is non-exhaustive. Remove 'etc.'\n",
+    "rule": "../styles/Apify/SuchAsEtc.yml"
+  },
+  {
+    "name": "OneOnOneUsage: review a one-on-one meeting",
+    "format": "md",
+    "input": "Book a one-on-one with your manager.",
+    "want": "1:8:Apify.OneOnOneUsage:Review 'one-on-one'. If you mean the meeting, use '1on1'.\n",
+    "rule": "../styles/Apify/OneOnOneUsage.yml"
+  },
+  {
+    "name": "OneOnOneUsage: allow the approved meeting term",
+    "format": "md",
+    "input": "Book a 1on1 with your manager.",
+    "want": "",
+    "rule": "../styles/Apify/OneOnOneUsage.yml"
   },
   {
     "name": "LargeNumberAbbreviation: review a grouped seven-digit quantity",

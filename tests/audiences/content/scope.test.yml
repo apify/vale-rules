@@ -79,5 +79,17 @@
     "format": "md",
     "input": "The Actor processed 1,500,000 pages.",
     "contains": "Apify.LargeNumberAbbreviation"
+  },
+  {
+    "name": "Content flags a list with a dotted product name",
+    "format": "md",
+    "input": "Apify supports Node.js, Python and JavaScript.",
+    "contains": "Apify.DottedSerialComma"
+  },
+  {
+    "name": "Content reviews one-on-one meeting terminology",
+    "format": "md",
+    "input": "Book a one-on-one with your manager.",
+    "contains": "Apify.OneOnOneUsage"
   }
 ]
