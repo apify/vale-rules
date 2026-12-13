@@ -94,5 +94,11 @@
     "format": "md",
     "input": "[Contact support](mailto:help@example.com)",
     "contains": "Apify.HiddenEmailAddress"
+  },
+  {
+    "name": "Docs review large numbers in prose",
+    "format": "md",
+    "input": "The dataset contains 1,500,000 records.",
+    "contains": "Apify.LargeNumberAbbreviation"
   }
 ]

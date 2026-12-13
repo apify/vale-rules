@@ -6957,5 +6957,33 @@
     "input": "[Contact support](https://example.com/contact)",
     "want": "",
     "rule": "../styles/Apify/HiddenEmailAddress.yml"
+  },
+  {
+    "name": "LargeNumberAbbreviation: review a grouped seven-digit quantity",
+    "format": "md",
+    "input": "The project had 1,500,000 downloads.",
+    "want": "1:17:Apify.LargeNumberAbbreviation:Review large number '1,500,000'. In prose, a k, M, or B abbreviation may be easier to scan. Keep the full value when precision, pricing, or emphasis calls for it.\n",
+    "rule": "../styles/Apify/LargeNumberAbbreviation.yml"
+  },
+  {
+    "name": "LargeNumberAbbreviation: allow an abbreviated quantity",
+    "format": "md",
+    "input": "The project had 1.5M downloads.",
+    "want": "",
+    "rule": "../styles/Apify/LargeNumberAbbreviation.yml"
+  },
+  {
+    "name": "LargeNumberAbbreviation: allow a full thousand in a price",
+    "format": "md",
+    "input": "The price is $0.30 per 1,000 results.",
+    "want": "",
+    "rule": "../styles/Apify/LargeNumberAbbreviation.yml"
+  },
+  {
+    "name": "LargeNumberAbbreviation: allow an exact number in code",
+    "format": "md",
+    "input": "Use `1,500,000` as the exact identifier.",
+    "want": "",
+    "rule": "../styles/Apify/LargeNumberAbbreviation.yml"
   }
 ]

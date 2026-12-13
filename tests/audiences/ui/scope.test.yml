@@ -94,5 +94,11 @@
     "format": "html",
     "input": "<a href=\"mailto:help@example.com\">Contact support</a>",
     "contains": "Apify.HiddenEmailAddress"
+  },
+  {
+    "name": "UI reviews large numbers in prose",
+    "format": "txt",
+    "input": "The run processed 1,500,000 records.",
+    "contains": "Apify.LargeNumberAbbreviation"
   }
 ]

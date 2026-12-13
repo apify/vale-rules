@@ -1,0 +1,11 @@
+extends: existence
+level: suggestion
+message: "Review large number '%s'. In prose, a k, M, or B abbreviation may be easier to scan. Keep the full value when precision, pricing, or emphasis calls for it."
+# Code values and links may need their full precision or exact form.
+scope:
+  - text & ~frontmatter & ~code & ~link & ~alt
+  - heading & ~code & ~link
+  - summary
+nonword: true
+tokens:
+  - '(?<![\w,])\d{1,3}(?:,\d{3}){2,}(?![\w,])'

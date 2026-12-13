@@ -73,5 +73,11 @@
     "format": "md",
     "input": "[Contact support](mailto:help@example.com)",
     "contains": "Apify.HiddenEmailAddress"
+  },
+  {
+    "name": "Content reviews large numbers in prose",
+    "format": "md",
+    "input": "The Actor processed 1,500,000 pages.",
+    "contains": "Apify.LargeNumberAbbreviation"
   }
 ]
