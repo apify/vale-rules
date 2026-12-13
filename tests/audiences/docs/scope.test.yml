@@ -52,5 +52,17 @@
     "format": "md",
     "input": "**This entire passage is bold and contains considerably more than eighty characters to demonstrate excessive emphasis.**",
     "contains": "Apify.OverBolding"
+  },
+  {
+    "name": "Docs use the shared sentence-length rule",
+    "format": "md",
+    "input": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a.",
+    "contains": "Apify.SentenceLength"
+  },
+  {
+    "name": "Docs use the shared comma-splice rule",
+    "format": "md",
+    "input": "The task failed, it stopped processing.",
+    "contains": "Apify.CommaSplice"
   }
 ]

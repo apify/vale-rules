@@ -1,0 +1,6 @@
+# UI copy has a shorter review threshold than general prose. Inherit the shared
+# word counter so counting and scope behavior stay consistent across styles.
+extends: Apify.SentenceLength
+level: suggestion
+message: "Long UI sentence (%d words). Focus on one purpose; keep necessary conditions, consequences, and next steps."
+max: 20

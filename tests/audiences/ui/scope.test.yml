@@ -52,5 +52,17 @@
     "format": "txt",
     "input": "Request failed. Upgrade your plan.",
     "absent": "ApifyUI.MissingRecoveryPath"
+  },
+  {
+    "name": "UI uses shared and shorter sentence-length rules",
+    "format": "txt",
+    "input": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a.",
+    "contains": ["Apify.SentenceLength", "ApifyUI.SentenceLength"]
+  },
+  {
+    "name": "UI uses the shared comma-splice rule",
+    "format": "txt",
+    "input": "The task failed, it stopped processing.",
+    "contains": "Apify.CommaSplice"
   }
 ]

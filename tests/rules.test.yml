@@ -6670,5 +6670,110 @@
     "input": "$9.80–$14.70",
     "want": "",
     "rule": "../styles/ApifyContent/PricingDecimalPrecision.yml"
+  },
+  {
+    "name": "SentenceLength: flag a sentence over 30 words",
+    "format": "md",
+    "input": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a.",
+    "want": "1:1:Apify.SentenceLength:Long sentence (31 words). Consider splitting it if it holds more than one idea; keep the conditions and limits readers need.\n",
+    "rule": "../styles/Apify/SentenceLength.yml"
+  },
+  {
+    "name": "SentenceLength: allow 30 words",
+    "format": "md",
+    "input": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceLength.yml"
+  },
+  {
+    "name": "SentenceLength: UI threshold flags 21 words",
+    "format": "md",
+    "input": "a a a a a a a a a a a a a a a a a a a a a.",
+    "want": "1:1:ApifyUI.SentenceLength:Long UI sentence (21 words). Focus on one purpose; keep necessary conditions, consequences, and next steps.\n",
+    "rule": "../styles/ApifyUI/SentenceLength.yml"
+  },
+  {
+    "name": "SentenceLength: UI threshold allows 20 words",
+    "format": "md",
+    "input": "a a a a a a a a a a a a a a a a a a a a.",
+    "want": "",
+    "rule": "../styles/ApifyUI/SentenceLength.yml"
+  },
+  {
+    "name": "CommaSplice: flag two independent clauses joined by a comma",
+    "format": "md",
+    "input": "The task failed, it stopped processing.",
+    "want": "1:16:Apify.CommaSplice:Possible comma splice: two independent clauses may be joined only by a comma. Use a period, semicolon, or comma plus a conjunction.\n",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a coordinating conjunction",
+    "format": "md",
+    "input": "The task failed, and it stopped processing.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a fronted dependent clause",
+    "format": "md",
+    "input": "Because the task failed, it stopped processing.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a relative clause",
+    "format": "md",
+    "input": "The task failed, which stopped processing.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a trailing dependent clause",
+    "format": "md",
+    "input": "The task completes, if the Actor has data.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a trailing as clause",
+    "format": "md",
+    "input": "The task ended, as it usually does.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: flag an existential clause after a comma",
+    "format": "md",
+    "input": "The task failed, there is no result.",
+    "want": "1:16:Apify.CommaSplice:Possible comma splice: two independent clauses may be joined only by a comma. Use a period, semicolon, or comma plus a conjunction.\n",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow coordinated clauses around a link",
+    "format": "md",
+    "input": "The linter rules in [apify/vale-rules](https://github.com/apify/vale-rules) implement this guide, and CI checks it against their [latest release](https://github.com/apify/vale-rules/releases/latest).",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a three-clause sequence ending in and",
+    "format": "md",
+    "input": "The LLM revises, Vale checks, and a person decides.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a list of dependent clauses",
+    "format": "md",
+    "input": "Then why it matters, how it works, and links.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a fronted where clause",
+    "format": "md",
+    "input": "Where they differ, this guide wins.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
   }
 ]

@@ -31,5 +31,17 @@
       "Apify.IeEgConfusion"
     ],
     "contains": "Apify.NoCommaAfterEg"
+  },
+  {
+    "name": "Content uses the shared sentence-length rule",
+    "format": "md",
+    "input": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a.",
+    "contains": "Apify.SentenceLength"
+  },
+  {
+    "name": "Content uses the shared comma-splice rule",
+    "format": "md",
+    "input": "The task failed, it stopped processing.",
+    "contains": "Apify.CommaSplice"
   }
 ]

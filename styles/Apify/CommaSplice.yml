@@ -1,0 +1,25 @@
+# POS-assisted heuristic for comma splices with a pronoun or existential
+# subject after the comma. It does not catch every fused or run-on sentence;
+# review the grammar and meaning before changing punctuation.
+extends: sequence
+level: suggestion
+message: "Possible comma splice: two independent clauses may be joined only by a comma. Use a period, semicolon, or comma plus a conjunction."
+scope: sentence & ~heading & ~frontmatter
+exceptions:
+  # A dependent clause before the comma makes it a valid sentence.
+  - '^(?i:(?:after|although|as|because|before|even if|even though|if|once|since|though|unless|until|when|whenever|where|whereas|while)\b)[^,]*,'
+  # Coordinating conjunctions and dependent/relative clauses after the comma
+  # do not create comma splices.
+  - ',\s+(?i:and|but|or|nor|for|so|yet)\b'
+  - ',\s+(?i:if|when|because|since|although|while|unless|until|after|before|as|once|even if|even though)\b'
+  - ',\s+(?i:who|whom|whose|which|that|how)\b'
+tokens:
+  - tag: PRP|NN|NNS|NNP|NNPS|EX
+    skip: 7
+  - tag: VBP|VBZ|VBD
+    skip: 2
+  - pattern: ','
+    target: true
+  - tag: PRP|EX
+    skip: 1
+  - tag: VBP|VBZ|VBD
