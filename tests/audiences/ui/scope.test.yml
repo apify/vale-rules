@@ -64,5 +64,23 @@
     "format": "txt",
     "input": "The task failed, it stopped processing.",
     "contains": "Apify.CommaSplice"
+  },
+  {
+    "name": "UI uses shared acronym first-use review",
+    "format": "txt",
+    "input": "RQ stores requests.",
+    "contains": "Apify.AcronymFirstUse"
+  },
+  {
+    "name": "UI uses shared user-first framing review",
+    "format": "txt",
+    "input": "We let you run Actors on a schedule.",
+    "contains": "Apify.SubjectCenteringWe"
+  },
+  {
+    "name": "UI flags limit messages without a next step",
+    "format": "txt",
+    "input": "You've reached the daily limit.",
+    "contains": "ApifyUI.LimitWithoutNextStep"
   }
 ]

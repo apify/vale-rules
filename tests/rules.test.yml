@@ -2054,7 +2054,7 @@
     "name": "Issue 3: acronym first use",
     "format": "md",
     "input": "Use RQ before defining it.",
-    "want": ""
+    "want": "1:5:Apify.AcronymFirstUse:Review whether 'RQ' needs expansion before first use. Define it if your readers may not know it.\n"
   },
   {
     "name": "Project config: flag Apify SDK without an article",
@@ -3060,7 +3060,7 @@
     "name": "Review acronym removal: Connect to MCP server",
     "format": "md",
     "input": "Connect to MCP server",
-    "want": ""
+    "want": "1:12:Apify.AcronymFirstUse:Review whether 'MCP' needs expansion before first use. Define it if your readers may not know it.\n"
   },
   {
     "name": "Review acronym removal: Export as CSV",
@@ -6775,5 +6775,131 @@
     "input": "Where they differ, this guide wins.",
     "want": "",
     "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "AcronymFirstUse: flag an undefined acronym",
+    "format": "md",
+    "input": "RQ stores requests.",
+    "want": "1:1:Apify.AcronymFirstUse:Review whether 'RQ' needs expansion before first use. Define it if your readers may not know it.\n",
+    "rule": "../styles/Apify/AcronymFirstUse.yml"
+  },
+  {
+    "name": "LooseSentence: flag a long chain of clauses for review",
+    "format": "md",
+    "input": "The Actor starts with the default options, and you can override them using URL query parameters, but long HTTP connections might break.",
+    "want": "1:1:Apify.LooseSentence:Loose sentence: 'The Actor starts with the default options, and you can override them using URL query parameters, but long HTTP connections might break': consider splitting at the conjunction for clarity (Strunk #14).\n",
+    "rule": "../styles/Apify/LooseSentence.yml"
+  },
+  {
+    "name": "LooseSentence: allow a short compound sentence",
+    "format": "md",
+    "input": "Save it, and continue.",
+    "want": "",
+    "rule": "../styles/Apify/LooseSentence.yml"
+  },
+  {
+    "name": "AcronymFirstUse: allow a definition before use",
+    "format": "md",
+    "input": "Request queue (RQ) stores requests. Use RQ again.",
+    "want": "",
+    "rule": "../styles/Apify/AcronymFirstUse.yml"
+  },
+  {
+    "name": "AcronymFirstUse: flag a use before a later definition",
+    "format": "md",
+    "input": "Use RQ first. Request queue (RQ) stores requests.",
+    "want": "1:5:Apify.AcronymFirstUse:Review whether 'RQ' needs expansion before first use. Define it if your readers may not know it.\n",
+    "rule": "../styles/Apify/AcronymFirstUse.yml"
+  },
+  {
+    "name": "AcronymFirstUse: ignore common terms, formats, and all-caps words",
+    "format": "md",
+    "input": "Use AI, API, SDK, READY, FAILED, ALL CAPS, SKILL, TL;DR, JPG, and USD.",
+    "want": "",
+    "rule": "../styles/Apify/AcronymFirstUse.yml"
+  },
+  {
+    "name": "AcronymFirstUse: ignore acronyms in code",
+    "format": "md",
+    "input": "Use `RQ` in the config.\n\n```text\nRQ\n```",
+    "want": "",
+    "rule": "../styles/Apify/AcronymFirstUse.yml"
+  },
+  {
+    "name": "AcronymFirstUse: flag an acronym from an unfamiliar domain",
+    "format": "md",
+    "input": "WCAG covers accessibility standards.",
+    "want": "1:1:Apify.AcronymFirstUse:Review whether 'WCAG' needs expansion before first use. Define it if your readers may not know it.\n",
+    "rule": "../styles/Apify/AcronymFirstUse.yml"
+  },
+  {
+    "name": "SubjectCenteringWe: flag user-as-object framing",
+    "format": "md",
+    "input": "We let you run Actors on a schedule.",
+    "want": "1:1:Apify.SubjectCenteringWe:User-first framing: review 'We let you' to see whether it can lead with the user's action or benefit.\n",
+    "rule": "../styles/Apify/SubjectCenteringWe.yml"
+  },
+  {
+    "name": "SubjectCenteringWe: flag company-as-subject capability framing",
+    "format": "md",
+    "input": "We make it possible to scrape a site.",
+    "want": "1:1:Apify.SubjectCenteringWe:User-first framing: review 'We make it possible to' to see whether it can lead with the user's action or benefit.\n",
+    "rule": "../styles/Apify/SubjectCenteringWe.yml"
+  },
+  {
+    "name": "SubjectCenteringWe: allow concrete system action",
+    "format": "md",
+    "input": "We'll notify you when the run finishes.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectCenteringWe.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: flag a limit without recovery",
+    "format": "md",
+    "input": "You've reached the daily limit.",
+    "want": "1:8:ApifyUI.LimitWithoutNextStep:Limit without a next step: 'reached the daily limit'. Tell users when the limit resets, how to free up room, or who can help.\n",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: allow a recovery action",
+    "format": "md",
+    "input": "You've reached the daily limit. Upgrade your plan to continue.",
+    "want": "",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: allow a recovery action in the same sentence",
+    "format": "md",
+    "input": "You've reached the daily limit; remove an item to continue.",
+    "want": "",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: allow a reset time",
+    "format": "md",
+    "input": "You've reached the daily limit. Try again tomorrow.",
+    "want": "",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: allow a descriptive cap",
+    "format": "md",
+    "input": "The limit is 100 requests per hour.",
+    "want": "",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: leave API rate-limit errors alone",
+    "format": "md",
+    "input": "You have exceeded the rate limit.",
+    "want": "",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: flag a passive maximum limit",
+    "format": "md",
+    "input": "The maximum number of runs has been reached.",
+    "want": "1:1:ApifyUI.LimitWithoutNextStep:Limit without a next step: 'The maximum number of runs has been reached'. Tell users when the limit resets, how to free up room, or who can help.\n",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
   }
 ]

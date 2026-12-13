@@ -1,0 +1,30 @@
+extends: existence
+level: suggestion
+scope: text & ~frontmatter & ~code & ~link & ~alt
+ignorecase: true
+message: "User-first framing: review '%s' to see whether it can lead with the user's action or benefit."
+
+tokens:
+  - '\b(?:we|Apify) (?:let|lets) you\b'
+  - '\b(?:we|Apify) (?:enable|enables|allow|allows) you to\b'
+  - '\b(?:we|Apify) (?:give|gives|provide|provides|offer|offers) you\b'
+  - '\bwe make it possible for you to\b'
+  - '\bwe make it possible to\b'
+  - '\bwe make it easy for you to\b'
+  - '\bwe make it easy to\b'
+
+tests:
+  - input: "We let you run Actors on a schedule."
+    expected_flag: true
+  - input: "Apify enables you to export data in multiple formats."
+    expected_flag: true
+  - input: "We offer you several ways to connect."
+    expected_flag: true
+  - input: "We make it possible for you to scrape a site."
+    expected_flag: true
+  - input: "You can run Actors on a schedule."
+    expected_flag: false
+  - input: "We'll notify you when the run finishes."
+    expected_flag: false
+  - input: "We shipped an update Tuesday."
+    expected_flag: false

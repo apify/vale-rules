@@ -43,5 +43,23 @@
     "format": "md",
     "input": "The task failed, it stopped processing.",
     "contains": "Apify.CommaSplice"
+  },
+  {
+    "name": "Content uses shared acronym first-use review",
+    "format": "md",
+    "input": "RQ stores requests.",
+    "contains": "Apify.AcronymFirstUse"
+  },
+  {
+    "name": "Content uses shared user-first framing review",
+    "format": "md",
+    "input": "We let you run Actors on a schedule.",
+    "contains": "Apify.SubjectCenteringWe"
+  },
+  {
+    "name": "Content does not enable UI-only limit recovery review",
+    "format": "md",
+    "input": "You've reached the daily limit.",
+    "absent": "ApifyUI.LimitWithoutNextStep"
   }
 ]
