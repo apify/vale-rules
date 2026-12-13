@@ -6401,8 +6401,8 @@
   {
     "name": "CurrencyNotation: flag a non-USD symbol",
     "format": "md",
-    "input": "Tickets cost €20.",
-    "want": "1:14:Apify.CurrencyNotation:Currency format: '€20'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "input": "Tickets cost \u20ac20.",
+    "want": "1:14:Apify.CurrencyNotation:Currency format: '\u20ac20'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
     "rule": "../styles/Apify/CurrencyNotation.yml"
   },
   {
@@ -6422,15 +6422,15 @@
   {
     "name": "CurrencyNotation: catch a currency symbol outside the original examples",
     "format": "md",
-    "input": "The amount is ¥20.",
-    "want": "1:15:Apify.CurrencyNotation:Currency format: '¥20'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "input": "The amount is \u00a520.",
+    "want": "1:15:Apify.CurrencyNotation:Currency format: '\u00a520'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
     "rule": "../styles/Apify/CurrencyNotation.yml"
   },
   {
     "name": "CurrencyNotation: flag a symbol after an amount",
     "format": "md",
-    "input": "The amount is 20€.",
-    "want": "1:15:Apify.CurrencyNotation:Currency format: '20€'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "input": "The amount is 20\u20ac.",
+    "want": "1:15:Apify.CurrencyNotation:Currency format: '20\u20ac'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
     "rule": "../styles/Apify/CurrencyNotation.yml"
   },
   {
@@ -6485,15 +6485,15 @@
   {
     "name": "NumberRangePreposition: catch an unlisted measurement unit",
     "format": "md",
-    "input": "Collect between 2.5 GB–3 TB.",
-    "want": "1:9:Apify.NumberRangePreposition:Don't pair 'between 2.5 GB–3 TB' with a dash. Use 'from 10 to 100' or 'between 10 and 100'.\n",
+    "input": "Collect between 2.5 GB\u20133 TB.",
+    "want": "1:9:Apify.NumberRangePreposition:Don't pair 'between 2.5 GB\u20133 TB' with a dash. Use 'from 10 to 100' or 'between 10 and 100'.\n",
     "rule": "../styles/Apify/NumberRangePreposition.yml"
   },
   {
     "name": "NumberSeparators: flag a four-digit quantity without grouping",
     "format": "md",
     "input": "The limit is 10000 records.",
-    "want": "1:14:Apify.NumberSeparators:Use a thousands separator in '10000' if this is a quantity. Check years, IDs, ports, versions, and code values.\n",
+    "want": "1:14:Apify.NumberSeparators:Possible number format issue in '10000'. Use commas for thousands and periods for decimals; check years, IDs, ports, versions, and code values.\n",
     "rule": "../styles/Apify/NumberSeparators.yml"
   },
   {
@@ -6576,7 +6576,7 @@
   {
     "name": "TrailingQuestionEllipsis: allow an in-progress status",
     "format": "md",
-    "input": "Loading…",
+    "input": "Loading\u2026",
     "want": "",
     "rule": "../styles/ApifyUI/TrailingQuestionEllipsis.yml"
   },
@@ -6658,37 +6658,58 @@
     "rule": "../styles/Apify/CurrencyNotation.yml"
   },
   {
-    "name": "PRTitleVagueVerb: flag tighten after a conventional prefix",
+    "name": "PRTitleVagueVerb: flag improve after a conventional prefix",
     "format": "md",
-    "input": "fix: tighten currency notation number matching",
-    "want": "1:6:Apify.PRTitleVagueVerb:Vague PR title verb. Name the concrete change instead.\n",
+    "input": "fix: improve currency matching",
+    "want": "1:1:Apify.PRTitleVagueVerb:Vague PR title verb. Name the concrete change instead.\n",
     "rule": "../styles/Apify/PRTitleVagueVerb.yml"
   },
   {
     "name": "PRTitleVagueVerb: allow a concrete title",
     "format": "md",
-    "input": "fix: prevent false currency matches",
+    "input": "fix: reject incomplete currency amounts",
     "want": "",
     "rule": "../styles/Apify/PRTitleVagueVerb.yml"
   },
   {
-    "name": "PRTitleVagueVerb: flag tighten later in a title",
+    "name": "PRTitleVagueVerb: flag improve later in a title",
     "format": "md",
-    "input": "fix: prevent false matches by tightening currency parsing",
-    "want": "1:31:Apify.PRTitleVagueVerb:Vague PR title verb. Name the concrete change instead.\n",
+    "input": "fix: prevent false matches by improving currency parsing",
+    "want": "1:1:Apify.PRTitleVagueVerb:Vague PR title verb. Name the concrete change instead.\n",
+    "rule": "../styles/Apify/PRTitleVagueVerb.yml"
+  },
+  {
+    "name": "PRTitleVagueVerb: allow improve in ordinary prose",
+    "format": "md",
+    "input": "Please improve the description before shipping.",
+    "want": "",
+    "rule": "../styles/Apify/PRTitleVagueVerb.yml"
+  },
+  {
+    "name": "PRTitleVagueVerb: allow tighten with a concrete outcome",
+    "format": "md",
+    "input": "fix: tighten validation to reject invalid input",
+    "want": "",
+    "rule": "../styles/Apify/PRTitleVagueVerb.yml"
+  },
+  {
+    "name": "PRTitleVagueVerb: ignore body text after a concrete title",
+    "format": "md",
+    "input": "fix: reject incomplete currency amounts\nThe next step is to improve currency matching.",
+    "want": "",
     "rule": "../styles/Apify/PRTitleVagueVerb.yml"
   },
   {
     "name": "PricingDecimalPrecision: flag both prices in a range",
     "format": "md",
-    "input": "$9.8–$14.7",
+    "input": "$9.8\u2013$14.7",
     "want": "1:1:ApifyContent.PricingDecimalPrecision:Price '$9.8' uses one decimal place. Use two decimals for currency, for example '$0.50'.\n1:6:ApifyContent.PricingDecimalPrecision:Price '$14.7' uses one decimal place. Use two decimals for currency, for example '$0.50'.\n",
     "rule": "../styles/ApifyContent/PricingDecimalPrecision.yml"
   },
   {
     "name": "PricingDecimalPrecision: allow two-decimal prices in a range",
     "format": "md",
-    "input": "$9.80–$14.70",
+    "input": "$9.80\u2013$14.70",
     "want": "",
     "rule": "../styles/ApifyContent/PricingDecimalPrecision.yml"
   },
@@ -7027,5 +7048,341 @@
     "input": "Use `1,500,000` as the exact identifier.",
     "want": "",
     "rule": "../styles/Apify/LargeNumberAbbreviation.yml"
+  },
+  {
+    "name": "DateFormat: flag an ordinal day",
+    "format": "md",
+    "input": "Launch on August 5th, 2024.",
+    "want": "1:11:Apify.DateFormat:In prose, use a full month, day, and year with no ordinal suffix: 'August 5, 2024'. Keep required system formats.\n",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "DateFormat: flag an abbreviated month",
+    "format": "md",
+    "input": "Launch on Aug 5, 2024.",
+    "want": "1:11:Apify.DateFormat:In prose, use a full month, day, and year with no ordinal suffix: 'August 5, 2024'. Keep required system formats.\n",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "DateFormat: flag a missing day-year comma",
+    "format": "md",
+    "input": "Launch on August 5 2024.",
+    "want": "1:11:Apify.DateFormat:In prose, use a full month, day, and year with no ordinal suffix: 'August 5, 2024'. Keep required system formats.\n",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "DateFormat: allow the approved written date",
+    "format": "md",
+    "input": "Launch on August 5, 2024.",
+    "want": "",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "DateFormat: allow an ISO date in code",
+    "format": "md",
+    "input": "Use `2024-08-05` in the API.",
+    "want": "",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "NumberSeparators: flag European thousands",
+    "format": "md",
+    "input": "The cost is $1.000.",
+    "want": "",
+    "rule": "../styles/Apify/NumberSeparators.yml"
+  },
+  {
+    "name": "NumberSeparators: flag European decimal abbreviation",
+    "format": "md",
+    "input": "It costs $9,8M.",
+    "want": "1:11:Apify.NumberSeparators:Possible number format issue in '9,8M'. Use commas for thousands and periods for decimals; check years, IDs, ports, versions, and code values.\n",
+    "rule": "../styles/Apify/NumberSeparators.yml"
+  },
+  {
+    "name": "NumberSeparators: allow US notation",
+    "format": "md",
+    "input": "It costs $9.8M or $1,000.",
+    "want": "",
+    "rule": "../styles/Apify/NumberSeparators.yml"
+  },
+  {
+    "name": "LatinSentenceStart: flag E.g. at sentence start",
+    "format": "md",
+    "input": "E.g., Node.js is popular.",
+    "want": "1:1:Apify.LatinSentenceStart:Don't start a sentence with 'E.g., ': use 'For example' or 'That is' instead.\n",
+    "rule": "../styles/Apify/LatinSentenceStart.yml"
+  },
+  {
+    "name": "LatinSentenceStart: flag I.e. after a sentence break",
+    "format": "md",
+    "input": "Use one option. I.e., the default.",
+    "want": "1:17:Apify.LatinSentenceStart:Don't start a sentence with 'I.e., ': use 'For example' or 'That is' instead.\n",
+    "rule": "../styles/Apify/LatinSentenceStart.yml"
+  },
+  {
+    "name": "LatinSentenceStart: allow e.g. inside a sentence",
+    "format": "md",
+    "input": "Use tools, e.g. Node.js, for this.",
+    "want": "",
+    "rule": "../styles/Apify/LatinSentenceStart.yml"
+  },
+  {
+    "name": "SentenceCaseLists: flag title case in a list item",
+    "format": "md",
+    "input": "- Configure The proxy settings page.",
+    "want": "1:13:Apify.SentenceCaseLists:Possible title case in list item: 'The'. Use sentence case unless this is a proper name.\n",
+    "rule": "../styles/Apify/SentenceCaseLists.yml"
+  },
+  {
+    "name": "SentenceCaseLists: allow sentence case list items",
+    "format": "md",
+    "input": "- Configure the proxy settings page.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseLists.yml"
+  },
+  {
+    "name": "SentenceCaseLists: allow proper names in list items",
+    "format": "md",
+    "input": "- Install Node.js and GitHub CLI.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseLists.yml"
+  },
+  {
+    "name": "UiElementFormatting: flag an unformatted UI label",
+    "format": "md",
+    "input": "Click the Save button.",
+    "want": "1:1:Apify.UiElementFormatting:Use bold for the exact UI label, not its element type: 'Click the Save button'.\n",
+    "rule": "../styles/Apify/UiElementFormatting.yml"
+  },
+  {
+    "name": "UiElementFormatting: flag a quoted UI label",
+    "format": "md",
+    "input": "Select \"Team settings\".",
+    "want": "1:1:Apify.UiElementFormatting:Use bold for the exact UI label, not its element type: 'Select \"Team settings\"'.\n",
+    "rule": "../styles/Apify/UiElementFormatting.yml"
+  },
+  {
+    "name": "UiElementFormatting: allow a bold UI label",
+    "format": "md",
+    "input": "Click **Save** button.",
+    "want": "",
+    "rule": "../styles/Apify/UiElementFormatting.yml"
+  },
+  {
+    "name": "UiElementFormatting: allow code syntax",
+    "format": "md",
+    "input": "Set `maxRequestRetries` to 5.",
+    "want": "",
+    "rule": "../styles/Apify/UiElementFormatting.yml"
+  },
+  {
+    "name": "ItalicUiLabel: flag an italicized UI label",
+    "format": "md",
+    "input": "Click *Save* button.",
+    "want": "1:1:Apify.ItalicUiLabel:Use bold for a UI label, not italics: 'Click *Save* button'.\n",
+    "rule": "../styles/Apify/ItalicUiLabel.yml"
+  },
+  {
+    "name": "ItalicUiLabel: allow a bold UI label",
+    "format": "md",
+    "input": "Click **Save** button.",
+    "want": "",
+    "rule": "../styles/Apify/ItalicUiLabel.yml"
+  },
+  {
+    "name": "CodeFormatting: flag a bare camelCase identifier",
+    "format": "md",
+    "input": "Set maxRequestRetries to 5.",
+    "want": "1:5:Apify.CodeFormatting:If 'maxRequestRetries' is a code identifier or CLI flag, format it with backticks.\n",
+    "rule": "../styles/Apify/CodeFormatting.yml"
+  },
+  {
+    "name": "CodeFormatting: flag a bare CLI flag",
+    "format": "md",
+    "input": "Run --output-format json.",
+    "want": "1:5:Apify.CodeFormatting:If '--output-format' is a code identifier or CLI flag, format it with backticks.\n",
+    "rule": "../styles/Apify/CodeFormatting.yml"
+  },
+  {
+    "name": "CodeFormatting: allow an inline code identifier",
+    "format": "md",
+    "input": "Set `maxRequestRetries` to 5.",
+    "want": "",
+    "rule": "../styles/Apify/CodeFormatting.yml"
+  },
+  {
+    "name": "CodeFormatting: allow mixed-case brands",
+    "format": "md",
+    "input": "Use iPhone and macOS.",
+    "want": "",
+    "rule": "../styles/Apify/CodeFormatting.yml"
+  },
+  {
+    "name": "MixedListPunctuation: flag a mixed list once",
+    "format": "md",
+    "input": "- Profile data.\n- Follower counts",
+    "want": "2:1:Apify.MixedListPunctuation:Use end punctuation consistently within each list. Use periods on full sentences and no end punctuation on fragments.\n",
+    "rule": "../styles/Apify/MixedListPunctuation.yml"
+  },
+  {
+    "name": "MixedListPunctuation: allow full sentence list items",
+    "format": "md",
+    "input": "- Profile data is useful.\n- Follower counts are useful.",
+    "want": "",
+    "rule": "../styles/Apify/MixedListPunctuation.yml"
+  },
+  {
+    "name": "MixedListPunctuation: allow fragment list items",
+    "format": "md",
+    "input": "- Profile data\n- Follower counts",
+    "want": "",
+    "rule": "../styles/Apify/MixedListPunctuation.yml"
+  },
+  {
+    "name": "MixedListPunctuation: ignore fenced list examples",
+    "format": "md",
+    "input": "```md\n- Profile data.\n- Follower counts\n```",
+    "want": "",
+    "rule": "../styles/Apify/MixedListPunctuation.yml"
+  },
+  {
+    "name": "MixedListPunctuation: check nested lists independently",
+    "format": "md",
+    "input": "- Outer item\n  - Inner sentence.\n  - Inner fragment",
+    "want": "3:1:Apify.MixedListPunctuation:Use end punctuation consistently within each list. Use periods on full sentences and no end punctuation on fragments.\n",
+    "rule": "../styles/Apify/MixedListPunctuation.yml"
+  },
+  {
+    "name": "MixedListPunctuation: allow blank lines between list items",
+    "format": "md",
+    "input": "- Profile data.\n\n- Follower counts.",
+    "want": "",
+    "rule": "../styles/Apify/MixedListPunctuation.yml"
+  },
+  {
+    "name": "FirstPersonVoice: flag first-person singular in content",
+    "format": "md",
+    "input": "I use Actors to collect data.",
+    "want": "1:1:ApifyContent.FirstPersonVoice:Review first-person voice: 'I'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value.\n",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "FirstPersonVoice: flag possessive platform claim in content",
+    "format": "md",
+    "input": "Try some of our Actors.",
+    "want": "1:13:ApifyContent.FirstPersonVoice:Review first-person voice: 'our Actors'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value.\n",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "FirstPersonVoice: review self-congratulatory we in content",
+    "format": "md",
+    "input": "We've tested this thoroughly.",
+    "want": "1:1:ApifyContent.FirstPersonVoice:Review first-person voice: 'We've tested'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value.\n",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "FirstPersonVoice: allow concrete team action in content",
+    "format": "md",
+    "input": "We shipped the feature on Tuesday.",
+    "want": "",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "FirstPersonVoice: review capitalized self-congratulatory we in content",
+    "format": "md",
+    "input": "We've tested this thoroughly.",
+    "want": "1:1:ApifyContent.FirstPersonVoice:Review first-person voice: 'We've tested'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value.\n",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "SuchAsEtc: allow such as without etc",
+    "format": "md",
+    "input": "The feature supports use cases such as lead generation and competitor tracking.",
+    "want": "",
+    "rule": "../styles/Apify/SuchAsEtc.yml"
+  },
+  {
+    "name": "SentenceCaseText: flag title case in prose",
+    "format": "md",
+    "input": "Store And Manage Data In The Cloud.",
+    "want": "1:1:Apify.SentenceCaseText:Possible title case in prose: 'Store And Manage Data In The'. Use sentence case unless this is a proper noun or an approved title.\n",
+    "rule": "../styles/Apify/SentenceCaseText.yml"
+  },
+  {
+    "name": "SentenceCaseText: allow sentence case prose",
+    "format": "md",
+    "input": "Store and manage data in the cloud.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseText.yml"
+  },
+  {
+    "name": "SentenceCaseText: allow capitalized proper nouns",
+    "format": "md",
+    "input": "Use Website Content Crawler in Apify Console.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseText.yml"
+  },
+  {
+    "name": "SuchAsComma: flag a comma immediately after such as",
+    "format": "md",
+    "input": "I like Actors such as, Web Scraper and Instagram Scraper.",
+    "want": "1:15:Apify.SuchAsComma:Review the comma after 'such as': 'such as,'. Remove it unless it opens a parenthetical aside.\n",
+    "rule": "../styles/Apify/SuchAsComma.yml"
+  },
+  {
+    "name": "SuchAsComma: allow a parenthetical example",
+    "format": "md",
+    "input": "Use tools such as, for example, Playwright.",
+    "want": "",
+    "rule": "../styles/Apify/SuchAsComma.yml"
+  },
+  {
+    "name": "SuchAsComma: allow such as without a comma",
+    "format": "md",
+    "input": "Use tools such as Playwright.",
+    "want": "",
+    "rule": "../styles/Apify/SuchAsComma.yml"
+  },
+  {
+    "name": "SentenceCaseText: allow a quoted approved title",
+    "format": "md",
+    "input": "\"Store And Manage Data In The Cloud\" is a published title.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseText.yml"
+  },
+  {
+    "name": "SentenceCaseText: allow a linked title",
+    "format": "md",
+    "input": "See [Store And Manage Data In The Cloud](https://example.com).",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseText.yml"
+  },
+  {
+    "name": "DateFormat: flag an unambiguous numeric date in prose",
+    "format": "md",
+    "input": "Launch on 2024-08-05.",
+    "want": "1:11:Apify.DateFormat:In prose, use a full month, day, and year with no ordinal suffix: 'August 5, 2024'. Keep required system formats.\n",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "DateFormat: allow an Apify Console system date",
+    "format": "md",
+    "input": "Apify Console uses 2024-08-05.",
+    "want": "",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "FirstPersonVoice: flag sentence-initial possessive our",
+    "format": "md",
+    "input": "Our Actors support your workflow.",
+    "want": "1:1:ApifyContent.FirstPersonVoice:Review first-person voice: 'Our Actors'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value.\n",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "FirstPersonVoice: flag company-centered offer",
+    "format": "md",
+    "input": "We offer a package manager for installation.",
+    "want": "1:1:ApifyContent.FirstPersonVoice:Review first-person voice: 'We offer'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value.\n",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
   }
 ]

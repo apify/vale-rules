@@ -112,5 +112,59 @@
     "format": "md",
     "input": "Book a one-on-one with your manager.",
     "contains": "Apify.OneOnOneUsage"
+  },
+  {
+    "name": "docs enables shared DateFormat check",
+    "format": "md",
+    "input": "Launch on August 5th, 2024.",
+    "contains": "Apify.DateFormat"
+  },
+  {
+    "name": "docs enables shared SentenceCaseLists check",
+    "format": "md",
+    "input": "- Configure The proxy settings page.",
+    "contains": "Apify.SentenceCaseLists"
+  },
+  {
+    "name": "docs enables shared UiElementFormatting check",
+    "format": "md",
+    "input": "Click the Save button.",
+    "contains": "Apify.UiElementFormatting"
+  },
+  {
+    "name": "docs enables shared ItalicUiLabel check",
+    "format": "md",
+    "input": "Click *Save* button.",
+    "contains": "Apify.ItalicUiLabel"
+  },
+  {
+    "name": "docs enables shared CodeFormatting check",
+    "format": "md",
+    "input": "Set maxRequestRetries to 5.",
+    "contains": "Apify.CodeFormatting"
+  },
+  {
+    "name": "docs enables shared MixedListPunctuation check",
+    "format": "md",
+    "input": "- Profile data.\n- Follower counts",
+    "contains": "Apify.MixedListPunctuation"
+  },
+  {
+    "name": "docs does not enable editorial first-person review",
+    "format": "md",
+    "input": "I use some of our Actors.",
+    "absent": "ApifyContent.FirstPersonVoice"
+  },
+  {
+    "name": "docs enables shared SentenceCaseText check",
+    "format": "md",
+    "input": "Store And Manage Data In The Cloud.",
+    "contains": "Apify.SentenceCaseText"
+  },
+  {
+    "name": "docs enables shared SuchAsComma check",
+    "format": "md",
+    "input": "I like Actors such as, Web Scraper and Instagram Scraper.",
+    "contains": "Apify.SuchAsComma"
   }
 ]

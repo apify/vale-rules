@@ -4,4 +4,4 @@ level: suggestion
 scope: raw
 ignorecase: true
 tokens:
-  - '\btighten(?:s|ed|ing)?\b'
+  - '\A(?:feat|fix|docs|chore|ci|refactor)(?:\([^)]+\))?!?:[^\n]*\bimprov(?:e|es|ed|ing)\b'
