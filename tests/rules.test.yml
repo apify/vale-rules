@@ -6901,5 +6901,61 @@
     "input": "The maximum number of runs has been reached.",
     "want": "1:1:ApifyUI.LimitWithoutNextStep:Limit without a next step: 'The maximum number of runs has been reached'. Tell users when the limit resets, how to free up room, or who can help.\n",
     "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "NumericTimePromise: flag a concrete completion estimate",
+    "format": "md",
+    "input": "The change will appear within 1 hour.",
+    "want": "1:24:Apify.NumericTimePromise:Numeric time promise: 'within 1 hour'. Verify the duration against system behavior; if it is unverified, use an honest range or omit it.\n",
+    "rule": "../styles/Apify/NumericTimePromise.yml"
+  },
+  {
+    "name": "NumericTimePromise: allow retry timing",
+    "format": "md",
+    "input": "Try again in 30 seconds.",
+    "want": "",
+    "rule": "../styles/Apify/NumericTimePromise.yml"
+  },
+  {
+    "name": "NumericTimePromise: allow a retention period",
+    "format": "md",
+    "input": "Unnamed storages are deleted after 14 days.",
+    "want": "",
+    "rule": "../styles/Apify/NumericTimePromise.yml"
+  },
+  {
+    "name": "NumericTimePromise: allow a billing cycle",
+    "format": "md",
+    "input": "The plan renews every 30 days.",
+    "want": "",
+    "rule": "../styles/Apify/NumericTimePromise.yml"
+  },
+  {
+    "name": "HiddenEmailAddress: flag a generic Markdown mailto label",
+    "format": "md",
+    "input": "[Contact support](mailto:help@example.com)",
+    "want": "1:1:Apify.HiddenEmailAddress:This email link hides its address. Consider showing the full address so readers can copy it without opening a mail app.\n",
+    "rule": "../styles/Apify/HiddenEmailAddress.yml"
+  },
+  {
+    "name": "HiddenEmailAddress: flag a generic HTML mailto label",
+    "format": "html",
+    "input": "<a href=\"mailto:help@example.com\">Contact support</a>",
+    "want": "1:1:Apify.HiddenEmailAddress:This email link hides its address. Consider showing the full address so readers can copy it without opening a mail app.\n",
+    "rule": "../styles/Apify/HiddenEmailAddress.yml"
+  },
+  {
+    "name": "HiddenEmailAddress: allow a visible email address",
+    "format": "md",
+    "input": "[help@example.com](mailto:help@example.com)",
+    "want": "",
+    "rule": "../styles/Apify/HiddenEmailAddress.yml"
+  },
+  {
+    "name": "HiddenEmailAddress: allow a non-email destination",
+    "format": "md",
+    "input": "[Contact support](https://example.com/contact)",
+    "want": "",
+    "rule": "../styles/Apify/HiddenEmailAddress.yml"
   }
 ]

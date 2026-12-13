@@ -61,5 +61,17 @@
     "format": "md",
     "input": "You've reached the daily limit.",
     "absent": "ApifyUI.LimitWithoutNextStep"
+  },
+  {
+    "name": "Content reviews concrete completion-time promises",
+    "format": "md",
+    "input": "The change will appear within 1 hour.",
+    "contains": "Apify.NumericTimePromise"
+  },
+  {
+    "name": "Content flags generic mailto link labels",
+    "format": "md",
+    "input": "[Contact support](mailto:help@example.com)",
+    "contains": "Apify.HiddenEmailAddress"
   }
 ]
