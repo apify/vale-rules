@@ -6656,5 +6656,19 @@
     "input": "fix: prevent false matches by tightening currency parsing",
     "want": "1:31:Apify.PRTitleVagueVerb:Vague PR title verb. Name the concrete change instead.\n",
     "rule": "../styles/Apify/PRTitleVagueVerb.yml"
+  },
+  {
+    "name": "PricingDecimalPrecision: flag both prices in a range",
+    "format": "md",
+    "input": "$9.8–$14.7",
+    "want": "1:1:ApifyContent.PricingDecimalPrecision:Price '$9.8' uses one decimal place. Use two decimals for currency, for example '$0.50'.\n1:6:ApifyContent.PricingDecimalPrecision:Price '$14.7' uses one decimal place. Use two decimals for currency, for example '$0.50'.\n",
+    "rule": "../styles/ApifyContent/PricingDecimalPrecision.yml"
+  },
+  {
+    "name": "PricingDecimalPrecision: allow two-decimal prices in a range",
+    "format": "md",
+    "input": "$9.80–$14.70",
+    "want": "",
+    "rule": "../styles/ApifyContent/PricingDecimalPrecision.yml"
   }
 ]
