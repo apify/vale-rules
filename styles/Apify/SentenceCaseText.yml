@@ -1,7 +1,7 @@
 extends: existence
 level: suggestion
 message: "Possible title case in prose: '%s'. Use sentence case unless this is a proper noun or an approved title."
-scope: raw & doc(p)
+scope: text & ~frontmatter & ~heading & ~code & ~link & ~alt
 ignorecase: false
 tokens:
   # Capitalized function words after a capitalized word are a strong title-case
