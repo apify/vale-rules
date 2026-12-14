@@ -6297,20 +6297,20 @@
     "name": "ActorRentalLanguage: flag renting an Actor",
     "format": "md",
     "input": "Rent the Actor for $20 per month.",
-    "want": "1:1:Apify.ActorRentalLanguage:Retired Actor pricing language: 'Rent the Actor'. Describe using or subscribing to an Actor, not renting it.\n",
+    "want": "1:1:Apify.ActorRentalLanguage:Retired Actor pricing term: 'Rent the Actor'. Name the current model; keep rental wording for historical records.\n",
     "rule": "../styles/Apify/ActorRentalLanguage.yml"
   },
   {
     "name": "ActorRentalLanguage: flag Actor available for rent",
     "format": "md",
     "input": "This Actor is available for rent.",
-    "want": "1:6:Apify.ActorRentalLanguage:Retired Actor pricing language: 'Actor is available for rent'. Describe using or subscribing to an Actor, not renting it.\n",
+    "want": "1:6:Apify.ActorRentalLanguage:Retired Actor pricing term: 'Actor is available for rent'. Name the current model; keep rental wording for historical records.\n",
     "rule": "../styles/Apify/ActorRentalLanguage.yml"
   },
   {
     "name": "ActorRentalLanguage: allow pricing explanation",
     "format": "md",
-    "input": "Actors no longer use rental pricing.",
+    "input": "Apify no longer offers rental pricing for Actors.",
     "want": "",
     "rule": "../styles/Apify/ActorRentalLanguage.yml"
   },
@@ -6318,6 +6318,55 @@
     "name": "ActorRentalLanguage: allow documented example",
     "format": "md",
     "input": "Not recommended: Rent the Actor for $20 per month.",
+    "want": "",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: flags the rental pricing comparison from a copy review",
+    "format": "md",
+    "input": "Migrate to PPE pricing. It makes your Actor more appealing to users and improves your Store ranking compared with rental or pay-per-result pricing.",
+    "want": "1:39:Apify.ActorRentalLanguage:Retired Actor pricing term: 'Actor more appealing to users and improves your Store ranking compared with rental or pay-per-result pricing'. Name the current model; keep rental wording for historical records.\n",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: flags an unqualified rental model",
+    "format": "md",
+    "input": "This Actor costs less than rental pricing.",
+    "want": "1:6:Apify.ActorRentalLanguage:Retired Actor pricing term: 'Actor costs less than rental pricing'. Name the current model; keep rental wording for historical records.\n",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: flags a stale claim that legacy Actors still use rental pricing",
+    "format": "md",
+    "input": "Legacy Actors may still use rental pricing.",
+    "want": "1:1:Apify.ActorRentalLanguage:Retired Actor pricing term: 'Legacy Actors may still use rental'. Name the current model; keep rental wording for historical records.\n",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: allows an explicit pricing-history reference",
+    "format": "md",
+    "input": "An Actor's pricing history lists its former rental fee.",
+    "want": "",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: allows a run from before the pricing migration",
+    "format": "md",
+    "input": "Runs started before rented Actors moved to another model may show the old price.",
+    "want": "",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: allows a clear past-tense reference",
+    "format": "md",
+    "input": "Actors used to have rental pricing.",
+    "want": "",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: allows unrelated rental language",
+    "format": "md",
+    "input": "The Actor took a rental car to the office.",
     "want": "",
     "rule": "../styles/Apify/ActorRentalLanguage.yml"
   },

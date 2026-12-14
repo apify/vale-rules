@@ -1,6 +1,7 @@
 extends: existence
 level: suggestion
 message: "In prose, use a full month, day, and year with no ordinal suffix: 'August 5, 2024'. Keep required system formats."
+link: https://github.com/apify/writing-style-guide/blob/main/numbers-and-dates/dates.md
 scope:
   - text & ~frontmatter & ~code & ~link & ~alt
   - heading

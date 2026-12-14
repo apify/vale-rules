@@ -19,6 +19,7 @@ test('release archive syncs and preserves every style rule', async () => {
     const archive = await readFile(path.join(temporary, 'ApifyStyleGuide.zip'));
     const {stdout: listing} = await execute('unzip', ['-Z1', path.join(temporary, 'ApifyStyleGuide.zip')]);
     assert.ok(listing.split('\n').includes('ApifyStyleGuide/LICENSE'));
+    assert.ok(listing.split('\n').includes('ApifyStyleGuide/styles/config/scripts/MixedListPunctuation.tengo'));
     assert.ok(!listing.includes('/tests/'));
     assert.ok(!listing.includes('/LatinAbbreviations.yml'));
     assert.ok(!listing.includes('/RepeatedExampleIntroducer.yml'));
@@ -45,9 +46,21 @@ test('release archive syncs and preserves every style rule', async () => {
       assert.deepEqual((await readdir(installed)).filter(shipped).sort(), names);
       for (const name of names) assert.deepEqual(await readFile(path.join(installed, name)), await readFile(path.join(source, name)));
     }
+    const scripts = (await readdir(path.join(root, 'styles', 'config', 'scripts'))).sort();
+    const installedScripts = path.join(temporary, 'installed', 'config', 'scripts');
+    assert.deepEqual((await readdir(installedScripts)).sort(), scripts);
+    for (const name of scripts) {
+      assert.deepEqual(await readFile(path.join(installedScripts, name)), await readFile(path.join(root, 'styles', 'config', 'scripts', name)));
+    }
     await writeFile(path.join(temporary, 'probe.md'), 'Use Apify SDK today.');
     const {stdout} = await execute(executable, ['--no-global', '--output=JSON', 'probe.md'], {cwd: temporary, timeout: 30000});
     assert.ok(Object.values(JSON.parse(stdout)).flat().some(a => a.Check === 'Apify.ProductArticles'));
+    await writeFile(path.join(temporary, 'date-probe.md'), 'Apify Console shows a release date: August 5th, 2024.');
+    const {stdout: dateOutput} = await execute(executable, ['--no-global', '--output=JSON', 'date-probe.md'], {cwd: temporary, timeout: 30000});
+    assert.ok(Object.values(JSON.parse(dateOutput)).flat().some(a =>
+      a.Check === 'Apify.DateFormat' &&
+      a.Link === 'https://github.com/apify/writing-style-guide/blob/main/numbers-and-dates/dates.md'
+    ));
   } finally {
     if (server?.listening) await new Promise(resolve => server.close(resolve));
     await rm(temporary, {recursive: true, force: true});
