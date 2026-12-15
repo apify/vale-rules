@@ -3247,6 +3247,13 @@
     "rule": "../styles/Apify/Misspellings.yml"
   },
   {
+    "name": "Misspellings: accept smolagents and Parsel as their projects spell them",
+    "format": "md",
+    "input": "Build the agent with smolagents, then parse the page with Parsel.",
+    "want": "",
+    "rule": "../styles/Apify/Misspellings.yml"
+  },
+  {
     "name": "flag only the misspelled line",
     "format": "md",
     "input": "The run finished.\n\nThe datset is empty.",
