@@ -2183,6 +2183,27 @@
     "rule": "../styles/ApifyUI/ButtonNarration.yml"
   },
   {
+    "name": "ButtonNarration: allow Apify product names as action targets",
+    "format": "md",
+    "input": "Use the Apify platform to build your own Actors. Use the Actor README. Use the Server URL above. Use the Gmail linked to your account. Select Actors about which you want to receive updates.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ButtonNarration.yml"
+  },
+  {
+    "name": "ButtonNarration: allow a short unpunctuated selector label",
+    "format": "md",
+    "input": "Select Git provider",
+    "want": "",
+    "rule": "../styles/ApifyUI/ButtonNarration.yml"
+  },
+  {
+    "name": "ButtonNarration: retain a complete Select GitHub instruction",
+    "format": "md",
+    "input": "Apify wasn't authorized to access GitHub. Select GitHub again to retry.",
+    "want": "1:43:ApifyUI.ButtonNarration:Button narration: 'Select ' tells users what a visible button does. The button label is the instruction.\n",
+    "rule": "../styles/ApifyUI/ButtonNarration.yml"
+  },
+  {
     "name": "UI revised empty state is allowed",
     "rule": "../styles/ApifyUI/EmptyStates.yml",
     "format": "md",

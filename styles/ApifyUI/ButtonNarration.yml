@@ -1,9 +1,10 @@
 extends: existence
 level: suggestion
 message: "Button narration: '%s' tells users what a visible button does. The button label is the instruction."
-# Flags a verb that narrates a button only when a capitalized label follows it: "Click Continue",
-# "Select Save". Ordinary uses stay quiet: "The Apify CLI will use the account you select",
-# "Select a plan". Acronyms such as "API" aren't read as labels, since "Use the API" names a product.
+# Flags a verb that narrates a button when a capitalized label follows: "Click Continue".
+# Apify product names such as Actor, Apify, Server URL, and Gmail are objects, not labels.
+# Short, unpunctuated strings such as "Select Git provider" are standalone field labels.
+# A complete instruction such as "Select GitHub again." remains a finding.
 nonword: true
 tokens:
-  - '\b(?:[Cc]lick|[Pp]ress|[Ss]elect|[Uu]se the|[Hh]it the) (?=["“]?[A-Z][a-z])'
+  - '\b(?!^Select [A-Z][A-Za-z]*(?: [a-z][A-Za-z-]*)?$)(?:[Cc]lick|[Pp]ress|[Ss]elect|[Uu]se the|[Hh]it the) (?=["“]?(?!(?:Actors?|Apify|Server URL|Gmail)\b)[A-Z][a-z])'
