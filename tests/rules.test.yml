@@ -6470,6 +6470,27 @@
     "rule": "../styles/Apify/SpellOutAnd.yml"
   },
   {
+    "name": "SpellOutAnd: allow a sentence-case label named in a sentence",
+    "format": "md",
+    "input": "Update your Login & privacy settings. Go to the API & integrations page.",
+    "want": "",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: allow a label in a menu path",
+    "format": "md",
+    "input": "If you did not create it, secure your account in Settings > Security & privacy right away.",
+    "want": "",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: flag a lowercase pair after a capitalized word in prose",
+    "format": "md",
+    "input": "If the Actor is blocked for free users & users without runs, they see a notice.",
+    "want": "1:34:Apify.SpellOutAnd:Symbol in a sentence ('users & users'). Write 'and', or 'plus' for an amount added on top.\n",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
     "name": "SpellOutAnd: retain two capitalized words in prose",
     "format": "md",
     "input": "We write JavaScript & Python every day.",

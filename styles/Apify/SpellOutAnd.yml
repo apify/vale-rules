@@ -3,15 +3,18 @@ message: "Symbol in a sentence ('%s'). Write 'and', or 'plus' for an amount adde
 level: suggestion
 # "&" and "+" are flagged only inside a sentence: text that ends with a period,
 # question mark, or exclamation point, or that runs to eight words or more.
-# A short label ("Save & start", "Login & Privacy") is left alone. So is a
-# heading, and bold or linked text, which names a label ("**API & Integrations**").
-# A capitalized pair is read as a label when it is quoted, follows "click",
-# "select", "open", "to", or "the", or comes before "page", "tab", or "section".
+# A short label ("Save & start", "Login & privacy") is left alone. So is a
+# heading, and bold or linked text, which names a label ("**API & integrations**").
+# A pair that starts with a capital is read as a label when it is quoted, follows
+# "click", "select", "open", "to", "the", or a menu path ("Settings > Login & privacy"),
+# or comes before "page", "tab", "section", or "settings", also after a closing tag
+# in a message file ("<settingsLink>API & integrations</settingsLink> tab").
+# The second word can be lowercase, since labels use sentence case (see ApifyUI.AmpersandCase).
 # "+" is also left alone in a sum in parentheses ("(succeeded + failed)"),
 # between two names ("Crawlee + Cheerio"), in a key combination ("Ctrl + C"),
 # and as the name of a button ("click + to add a node").
 scope: 'sentence & ~heading & ~strong & ~link'
 nonword: true
 tokens:
-  - '(?<=^(?=.*[.!?]["”’)]?$|(?:\S+\s+){7,}\S).*)(?![A-Z]\w* & [A-Z]\w* (?:page|tab|section|menu|button|screen|settings)\b)(?!(?<=\b(?:[Cc]lick|[Ss]elect|[Oo]pen|to|the) (?:[A-Z]\w* ){0,3}|[“"])[A-Z]\w* & [A-Z])\b\w+ & \w+\b'
+  - '(?<=^(?=.*[.!?]["”’)]?$|(?:\S+\s+){7,}\S).*)(?![A-Z]\w* & [A-Za-z]\w*(?:</\w+>)? (?:page|tab|section|menu|button|screen|settings)\b)(?!(?<=\b(?:[Cc]lick|[Ss]elect|[Oo]pen|to|the) (?:[A-Z]\w* ){0,3}|[“"]|\S > )[A-Z]\w* & [A-Za-z])\b\w+ & \w+\b'
   - '(?<=^(?=.*[.!?]["”’)]?$|(?:\S+\s+){7,}\S).*)(?<!\()(?<!\b(?:[Cc]lick|[Pp]ress|[Tt]ap|[Ss]elect|the) )\b(?![A-Z]\w* \+ (?:[A-Z]|\w*\d))\w+ \+ (?!\w\b|to\b)\w+\b'
