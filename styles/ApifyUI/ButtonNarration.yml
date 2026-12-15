@@ -1,17 +1,9 @@
-
 extends: existence
 level: suggestion
 message: "Button narration: '%s' tells users what a visible button does. The button label is the instruction."
-ignorecase: true
-
+# Flags a verb that narrates a button only when a capitalized label follows it: "Click Continue",
+# "Select Save". Ordinary uses stay quiet: "The Apify CLI will use the account you select",
+# "Select a plan". Acronyms such as "API" aren't read as labels, since "Use the API" names a product.
+nonword: true
 tokens:
-  - 'Click '
-  - 'Click '
-  - 'Press '
-  - 'Press '
-  - 'Select '
-  - 'Select '
-  - 'Use the '
-  - 'Use the '
-  - 'Hit the '
-  - 'Hit the '
+  - '\b(?:[Cc]lick|[Pp]ress|[Ss]elect|[Uu]se the|[Hh]it the) (?=["“]?[A-Z][a-z])'

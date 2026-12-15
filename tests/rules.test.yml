@@ -2162,6 +2162,27 @@
     "want": "1:9:ApifyUI.SentenceCaseLabels:Sentence case: 'Save changes' instead of 'Save Changes'. Only capitalize proper nouns.\n"
   },
   {
+    "name": "ButtonNarration: flag a verb before a button label",
+    "format": "md",
+    "input": "Click Continue to skip the wait.",
+    "want": "1:1:ApifyUI.ButtonNarration:Button narration: 'Click ' tells users what a visible button does. The button label is the instruction.\n",
+    "rule": "../styles/ApifyUI/ButtonNarration.yml"
+  },
+  {
+    "name": "ButtonNarration: flag a bold button label",
+    "format": "md",
+    "input": "Then select **Save** to keep your changes.",
+    "want": "1:6:ApifyUI.ButtonNarration:Button narration: 'select ' tells users what a visible button does. The button label is the instruction.\n",
+    "rule": "../styles/ApifyUI/ButtonNarration.yml"
+  },
+  {
+    "name": "ButtonNarration: allow the verb in an ordinary sentence",
+    "format": "md",
+    "input": "The Apify CLI will use the account you select. Select a plan that fits. Use the API to start a run.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ButtonNarration.yml"
+  },
+  {
     "name": "UI revised empty state is allowed",
     "rule": "../styles/ApifyUI/EmptyStates.yml",
     "format": "md",
