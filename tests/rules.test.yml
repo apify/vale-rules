@@ -3903,6 +3903,20 @@
     "want": ""
   },
   {
+    "name": "SystemVoice: preserve is shown in a display-format context",
+    "format": "md",
+    "input": "These happen many times per Actor run, so their price is shown per 1,000.",
+    "want": "",
+    "rule": "../styles/ApifyUI/SystemVoice.yml"
+  },
+  {
+    "name": "SystemVoice: flag is shown when a UI element appears",
+    "format": "md",
+    "input": "The error is shown below the form.",
+    "want": "1:11:ApifyUI.SystemVoice:System voice: 'appears' instead of 'is shown': sounds like a system, not a person.\n",
+    "rule": "../styles/ApifyUI/SystemVoice.yml"
+  },
+  {
     "name": "PossessiveStatus: preserve a possessive status",
     "rule": "../styles/ApifyUI/PossessiveStatus.yml",
     "format": "md",
