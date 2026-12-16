@@ -6788,5 +6788,68 @@
     "format": "html",
     "input": "<figure><a href=\"https://example.com/\"><div><div>A guide</div><div><span>Apify Blog</span><span>Theo Zzqspan</span></div></div></a></figure>",
     "want": "1:97:Apify.Misspellings:Check the spelling of 'Theo'.\n1:102:Apify.Misspellings:Check the spelling of 'Zzqspan'.\n"
+  },
+  {
+    "name": "EmDashSpacing: flag an unspaced em dash",
+    "format": "md",
+    "input": "Selenium is versatile\u2014it works for testing too.",
+    "want": "1:13:ApifyContent.EmDashSpacing:Put a space on each side of the em dash in 'versatile\u2014it'.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: flag an em dash with a space after only",
+    "format": "md",
+    "input": "The run failed\u2014 check the log.",
+    "want": "1:9:ApifyContent.EmDashSpacing:Put a space on each side of the em dash in 'failed\u2014'.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: flag an em dash with a space before only",
+    "format": "md",
+    "input": "The run failed \u2014check the log.",
+    "want": "1:16:ApifyContent.EmDashSpacing:Put a space on each side of the em dash in '\u2014check'.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow a spaced em dash",
+    "format": "md",
+    "input": "The run failed \u2014 check the log.",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow a quote attribution",
+    "format": "md",
+    "input": "\u2014 Ryo Chiba, co-founder",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow an em dash that stands alone",
+    "format": "md",
+    "input": "Memory: \u2014",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow an en dash in a number range",
+    "format": "md",
+    "input": "Open 8\u201310 pm on pages 1\u20135.",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow hair spaces around an em dash",
+    "format": "md",
+    "input": "The run failed\u200a\u2014\u200acheck the log.",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow non-breaking spaces around an em dash",
+    "format": "html",
+    "input": "<p>The run failed&nbsp;\u2014&nbsp;check the log.</p>",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
   }
 ]
