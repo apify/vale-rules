@@ -237,17 +237,14 @@ Run the test suites from the repository root with Vale 3.24.0 or later and
 Node.js 18 or later:
 
 ```bash
-vale --no-global --config=tests/.vale.ini test tests/rules.test.yml
-for audience in docs ui content; do
-  vale --no-global --config="tests/audiences/$audience/.vale.ini" test "tests/audiences/$audience/scope.test.yml"
-done
-node --test tests/compatibility.test.mjs tests/actions.test.mjs tests/package.test.mjs
+node tools/test.mjs
 ```
 
-The native Vale suites check diagnostics, false positives, and audience scopes.
-The Node suites check compatibility, replacement actions, and package installation
-using the same rule sources. Package tests also require `bash`, `zip`, and `unzip`.
-See [Validation](./CONTRIBUTING.md#validation) for how to add tests and validate
+Native cases verify diagnostics and false positives across the audience scopes.
+Node tests check compatibility, replacements, and package installation.
+
+Package tests require `bash`, `zip`, and `unzip`. See
+[Validation](./CONTRIBUTING.md#validation) for how to add tests and validate
 changes in consumer repositories.
 
 ## License

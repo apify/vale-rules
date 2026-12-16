@@ -113,14 +113,14 @@ Node.js 18 or later. The package integration test also needs `bash`, `zip`, and
 `unzip`. No npm dependencies are required:
 
 ```bash
-node tools/build-generic-terms.mjs --check
-vale --no-global --config=tests/.vale.ini test tests/rules.test.yml
-for audience in docs ui content; do
-  vale --no-global --config="tests/audiences/$audience/.vale.ini" test "tests/audiences/$audience/scope.test.yml"
-done
-node --test tests/compatibility.test.mjs tests/actions.test.mjs tests/package.test.mjs tests/consumer-overrides.test.mjs
-node tools/report-test-coverage.mjs
+node tools/test.mjs
 ```
+
+The runner checks generated terms, native rule and audience cases, Node
+integration, and rule coverage.
+
+Native tests need Vale `3.24.0` or later. The matrix also runs the Node suite
+with Vale `3.22.0` and skips native suites there.
 
 The native Vale suite checks exact diagnostic output, including false positives,
 alert counts, messages, and locations. Rule cases run in isolation; project cases
