@@ -7,4 +7,5 @@ message: "Put a space on each side of the em dash in '%s'."
 nonword: true
 tokens:
   - '[^\s\p{Z}—]+—[^\s\p{Z}—]*'
+  - '(?m)^—[^\s\p{Z}—]+'
   - '(?<=[\s\p{Z}])—[^\s\p{Z}—]+'

@@ -7559,5 +7559,12 @@
     "input": "The Instagram Scraper output includes profile data.",
     "want": "",
     "rule": "../styles/Apify/ActorNameSuffix.yml"
+  },
+  {
+    "name": "EmDashSpacing: flag a line-opening dash without following space",
+    "format": "md",
+    "input": "First line.\n\u2014Ryo Chiba, co-founder",
+    "want": "2:1:ApifyContent.EmDashSpacing:Put a space on each side of the em dash in '\u2014Ryo'.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
   }
 ]
