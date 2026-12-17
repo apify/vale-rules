@@ -4659,6 +4659,20 @@
     "rule": "../styles/Apify/WrongWords.yml"
   },
   {
+    "name": "WrongWords: close hyphenated un verbs",
+    "format": "md",
+    "input": "Please un-publish and un-deprecate the Actor.",
+    "want": "1:8:Apify.WrongWords:Use 'unpublish' instead of 'un-publish'.\n1:23:Apify.WrongWords:Use 'undeprecate' instead of 'un-deprecate'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: allow closed un verbs and ambiguity hyphens",
+    "format": "md",
+    "input": "You can unpublish or undeprecate it; do not un-ionize the material.",
+    "want": "",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
     "name": "WrongWords: allow nouns, possessives, and the Console label",
     "format": "md",
     "input": "Check your scraping setup and its best uses. Choose the Pay per event option. The crawler uses less memory.",
