@@ -763,24 +763,24 @@
     "rule": "../styles/Apify/DashAsAside.yml"
   },
   {
-    "name": "EmDashAvoidance: review a trailing fragment",
+    "name": "EmDashAvoidance: allow one dash in an afterthought",
     "format": "md",
     "input": "This is fine — mostly.",
-    "want": "1:14:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
+    "want": "",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
-    "name": "EmDashAvoidance: review independent clauses",
+    "name": "EmDashAvoidance: allow one dash between clauses",
     "format": "md",
     "input": "The run finished — the dataset is ready.",
-    "want": "1:18:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
+    "want": "",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
-    "name": "EmDashAvoidance: review a participial aside",
+    "name": "EmDashAvoidance: allow a one-dash aside",
     "format": "md",
     "input": "The tool is useful — designed for developers.",
-    "want": "1:20:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
+    "want": "",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
@@ -2086,10 +2086,10 @@
     "want": ""
   },
   {
-    "name": "Project config: EmDashAvoidance: review a trailing fragment",
+    "name": "Project config: EmDashAvoidance: flag a third dash in a paragraph",
     "format": "md",
-    "input": "This is fine — mostly.",
-    "want": "1:14:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n"
+    "input": "The new feature — available now — saves time — try it today.",
+    "want": "1:17:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; keep dashes that clarify meaning or add useful emphasis.\n"
   },
   {
     "name": "Project config: EmDashAvoidance: allow prose without a dash",
@@ -3319,10 +3319,10 @@
     "rule": "../styles/Apify/ActorNameArticle.yml"
   },
   {
-    "name": "Feedback audit: one dash in each sentence",
+    "name": "Feedback audit: flag a three-dash cluster",
     "format": "md",
-    "input": "This is fine — mostly. This is useful — usually.",
-    "want": "1:14:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n1:39:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
+    "input": "The new feature — available now — saves time — try it today.",
+    "want": "1:17:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; keep dashes that clarify meaning or add useful emphasis.\n",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
