@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Actor README enables editorial content guidance",
+    "format": "md",
+    "input": "You can configure the Actor.",
+    "contains": "ApifyContent.WeakOpener"
+  },
+  {
+    "name": "Actor README bans an em dash",
+    "format": "md",
+    "input": "The run failed — check the log.",
+    "contains": "ApifyActorReadme.EmDash"
+  },
+  {
+    "name": "Actor README allows a lone dash placeholder",
+    "format": "md",
+    "input": "—",
+    "absent": "ApifyActorReadme.EmDash"
+  }
+]

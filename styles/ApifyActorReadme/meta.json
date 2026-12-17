@@ -1,0 +1,4 @@
+{
+  "feed": "https://github.com/apify/vale-rules/releases.atom",
+  "vale_version": ">=3.22.0"
+}

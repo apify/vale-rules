@@ -34,10 +34,10 @@ test('release archive syncs and preserves every style rule', async () => {
     await writeFile(path.join(temporary, '.vale.ini'), [
       'StylesPath = installed',
       `Packages = http://127.0.0.1:${server.address().port}/ApifyStyleGuide.zip`,
-      'MinAlertLevel = suggestion', '[*.md]', 'BasedOnStyles = Apify, ApifyDocs, ApifyUI, ApifyContent', '',
+      'MinAlertLevel = suggestion', '[*.md]', 'BasedOnStyles = Apify, ApifyDocs, ApifyUI, ApifyContent, ApifyActorReadme', '',
     ].join('\n'));
     await execute(executable, ['--no-global', 'sync'], {cwd: temporary, timeout: 30000});
-    for (const style of ['Apify', 'ApifyDocs', 'ApifyUI', 'ApifyContent']) {
+    for (const style of ['Apify', 'ApifyDocs', 'ApifyUI', 'ApifyContent', 'ApifyActorReadme']) {
       const source = path.join(root, 'styles', style);
       const installed = path.join(temporary, 'installed', style);
       const shipped = n => n.endsWith('.yml') || n.endsWith('.txt') || n === 'meta.json';

@@ -12,9 +12,10 @@ guide. All rules ship in one package. Each team selects the styles it needs in
 | `ApifyDocs` | 13 | Documentation conventions: generated H1s, titled admonitions, heading form, and factual language |
 | `ApifyUI` | 85 | Console and product microcopy: controls, errors, dialogs, empty states, notifications, and recovery paths |
 | `ApifyContent` | 56 | Blog, marketing, Store, and Actor editorial copy: positioning, claims, feature language, and content structure |
+| `ApifyActorReadme` | 1 | Actor README conventions, including the no-em-dash rule |
 
 Each rule exists in exactly one style. Team configurations compose the shared
-`Apify` style with an audience style, so common rules remain single-sourced.
+`Apify` style with one or more audience styles, so common rules remain single-sourced.
 
 ## Requirements
 
@@ -46,7 +47,7 @@ versions are not supported.
 3. Add your `StylesPath` directory, `.github/styles` in this example, to
    `.gitignore`.
 
-`vale sync` installs all four styles in `StylesPath`. `BasedOnStyles` selects
+`vale sync` installs all five styles in `StylesPath`. `BasedOnStyles` selects
 which styles run. Run `vale sync` again after changing the package URL or version,
 or to adopt a newer release through `releases/latest`.
 
@@ -155,6 +156,16 @@ would also lint keys and implementation code.
 BasedOnStyles = Apify, ApifyContent
 ```
 
+### Actor READMEs
+
+Combine the content style with the Actor README style to keep editorial rules
+while applying the no-em-dash rule:
+
+```ini
+[actors/**/README.md]
+BasedOnStyles = Apify, ApifyContent, ApifyActorReadme
+```
+
 ### Repositories with several content types
 
 Use path-specific sections when a repository contains several kinds of content:
@@ -168,6 +179,9 @@ BasedOnStyles = Apify, ApifyUI
 
 [blog/**/*.{md,mdx}]
 BasedOnStyles = Apify, ApifyContent
+
+[actors/**/README.md]
+BasedOnStyles = Apify, ApifyContent, ApifyActorReadme
 ```
 
 ## Strictness and overrides
