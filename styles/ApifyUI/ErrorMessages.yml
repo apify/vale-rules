@@ -45,7 +45,7 @@ swap:
   'An error occurred\.': "That didn't work. Try again."
   'Something went wrong\. Try again\.': "That didn't work. Try again."
   'Something went wrong\. Please try again\.': "That didn't work. Try again."
-  'Something went wrong\.': "That didn't work. Try again."
+  'Something went wrong': "That didn't work. Try again."
   'Request failed!': 'request failed.'
   'Request error\.': 'request failed.'
   'Please try again later': 'try again later'

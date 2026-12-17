@@ -1,7 +1,8 @@
 extends: existence
 level: suggestion
 message: "Brand positioning: '%s' in a heading: consider broader framing (web data, automation) unless the heading names a specific technical process."
-scope: heading
+scope: raw
+nonword: true
 ignorecase: true
 
 exceptions:

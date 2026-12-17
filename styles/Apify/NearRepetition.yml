@@ -1,3 +1,7 @@
+# Apify Microcopy 101, rule 2, concerns repeated information within one visible
+# component. This lexical check is only a review signal inside one text block;
+# it cannot determine whether sibling UI elements repeat information or whether
+# a repeated term is needed for clarity. Use component context for those decisions.
 extends: existence
 level: suggestion
 message: "Near-repetition: '%s'. Same word/root used twice in close proximity."

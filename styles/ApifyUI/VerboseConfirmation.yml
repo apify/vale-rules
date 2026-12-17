@@ -10,3 +10,7 @@ tokens:
 exceptions:
   # Multi-step confirmations where intent is genuinely unclear
   - '\b(?:instead|alternatively|or would you)\b'
+  # Keep confirmation friction for consequential actions. The question is part of
+  # the safeguard, not a removable preamble, when the action is destructive or
+  # sends/publishes something on the user's behalf.
+  - '^Do you (?:want|wish|really want) to (?:delete|remove|cancel|disconnect|disable|revoke|send|publish|submit|leave|transfer)\b'

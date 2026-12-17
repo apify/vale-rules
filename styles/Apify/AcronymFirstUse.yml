@@ -63,8 +63,8 @@ script: |
     "SKILL":true,"TL":true,"DR":true,"JPG":true,"PNG":true,"GIF":true,"SVG":true,
     "USD":true,"EUR":true,"CZK":true,"GBP":true,"NPM":true
   }
-  definitions := text.re_find("(?:[A-Z]?[a-z][A-Za-z-]*(?:[ \\t]+|\\r?\\n[ \\t]*)){1,8}\\(([A-Z]{2,6})\\)", scope, -1)
-  uses := text.re_find("\\b([A-Z]{2,6})\\b", scope, -1)
+  definitions := text.re_find("(?:[A-Z]?[a-z][A-Za-z-]*(?:[ \\t]+|\\r?\\n[ \\t]*)){1,8}\\(([A-Z]{2,6}(?:/[a-z]{1,6})?)\\)", scope, -1)
+  uses := text.re_find("\\b([A-Z]{2,6}(?:/[a-z]{1,6})?)\\b", scope, -1)
   seen := {}
   if uses != undefined {
     for use in uses {
