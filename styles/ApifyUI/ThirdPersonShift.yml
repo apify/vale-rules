@@ -4,6 +4,9 @@ message: "Use direct address: '%s' instead of '%s'."
 ignorecase: true
 
 exceptions:
+  # This guide-approved sentence uses "users" as a noun phrase for the
+  # people running the task, not as an instruction aimed at another audience.
+  - 'Select which fields users need to run your task'
   # Don't fire if "you/your" already appears - prevents "you... pay you" incoherence
   # where the two "you"s refer to different people (user vs developer).
   # [Yy]: guards with regex syntax compile case-sensitive, so "Your Actor" needs the class.

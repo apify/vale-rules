@@ -13,7 +13,6 @@ exceptions:
   - '\.\s+[A-Z]'
   - "<[a-zA-Z]"
   - '\{[^}]+,\s*(?:plural|select)'
-  - '(?:Enter|Type)\s+(?:the|a|an)\s+\w+.*(?:to|for|of)\s+\w+'
   # "Enter your X" with no instructional clause - validation error, not placeholder.
   # Placeholder text instructs the user what to type ("Enter your email to subscribe").
   # A bare "Enter your email address" in an error context is a validation message.
@@ -34,6 +33,7 @@ exceptions:
   - 'Enter your[\s\S]+<'
 
 tokens:
+  - 'Enter the'
   - 'Enter your'
   - 'Type your'
   - 'Enter a'

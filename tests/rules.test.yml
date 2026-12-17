@@ -504,10 +504,10 @@
     "rule": "../styles/Apify/ActorNameArticle.yml"
   },
   {
-    "name": "allow an Actor name modifying Actor",
+    "name": "flag article before an Actor name with Actor suffix",
     "format": "md",
     "input": "Use the Website Content Crawler Actor for this.",
-    "want": "",
+    "want": "1:5:Apify.ActorNameArticle:Drop 'the' before an Actor name: 'the Website Content Crawler'. Treat Actor names as proper nouns.\n",
     "rule": "../styles/Apify/ActorNameArticle.yml"
   },
   {
@@ -1067,13 +1067,6 @@
     "name": "ActorNameArticle: Website Content Crawler performs deep crawls.",
     "format": "md",
     "input": "Website Content Crawler performs deep crawls.",
-    "want": "",
-    "rule": "../styles/Apify/ActorNameArticle.yml"
-  },
-  {
-    "name": "ActorNameArticle: Use the Website Content Crawler Actor for this.",
-    "format": "md",
-    "input": "Use the Website Content Crawler Actor for this.",
     "want": "",
     "rule": "../styles/Apify/ActorNameArticle.yml"
   },
@@ -2271,6 +2264,13 @@
     "format": "md",
     "input": "No Actors yet.",
     "want": ""
+  },
+  {
+    "name": "UI empty-state rule flags the guide's first-run example",
+    "rule": "../styles/ApifyUI/EmptyStates.yml",
+    "format": "md",
+    "input": "No saved tasks.",
+    "want": "1:1:ApifyUI.EmptyStates:Replace robotic phrase: 'Save your first task.' instead of 'No saved tasks.'.\n"
   },
   {
     "name": "UI empty-state rule preserves negation",
@@ -7596,6 +7596,13 @@
     "rule": "../styles/ApifyUI/PlaceholderAsGuidance.yml"
   },
   {
+    "name": "Microcopy 8: flag the guide's instructional URL placeholder",
+    "format": "md",
+    "input": "Enter the URL of the page you want to scrape",
+    "want": "1:1:ApifyUI.PlaceholderAsGuidance:Placeholder-as-guidance: 'Enter the': this instruction disappears when the user starts typing.\n",
+    "rule": "../styles/ApifyUI/PlaceholderAsGuidance.yml"
+  },
+  {
     "name": "Microcopy 8: allow a concrete placeholder example",
     "format": "md",
     "input": "alex@example.com",
@@ -8005,6 +8012,13 @@
     "name": "Microcopy 4: allow direct address",
     "format": "md",
     "input": "You can run Actors from the Console.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ThirdPersonShift.yml"
+  },
+  {
+    "name": "Microcopy 4: allow the guide-approved fields-users wording",
+    "format": "md",
+    "input": "Select which fields users need to run your task.",
     "want": "",
     "rule": "../styles/ApifyUI/ThirdPersonShift.yml"
   },
