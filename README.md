@@ -10,7 +10,7 @@ guide. All rules ship in one package. Each team selects the styles it needs in
 |---|---:|---|
 | `Apify` | 128 | Shared brand, terminology, US English, accessibility, grammar, punctuation, readability, sentence length, and voice |
 | `ApifyDocs` | 12 | Documentation conventions: generated H1s, titled admonitions, heading form, and factual language |
-| `ApifyUI` | 88 | Console and product microcopy: controls, errors, dialogs, sentence length, empty states, notifications, and recovery paths |
+| `ApifyUI` | 89 | Console and product microcopy: controls, errors, dialogs, sentence length, empty states, notifications, and recovery paths |
 | `ApifyContent` | 59 | Blog, marketing, Store, and Actor editorial copy: positioning, claims, feature language, and content structure |
 
 Each rule exists in exactly one style. Team configurations compose the shared
@@ -147,6 +147,22 @@ BasedOnStyles = Apify, ApifyUI
 For JSON, TypeScript, or TSX, use a Vale View or an extraction step to isolate
 user-facing strings. Do not map the entire source-code format to Markdown. Vale
 would also lint keys and implementation code.
+
+To check standalone em-dash empty-value markers in TSX, the package includes a
+View and a suggestion that asks authors to provide accessible text where the
+marker is rendered. Add this to the consumer configuration:
+
+```ini
+Grammars = tsx
+
+[*.tsx]
+BasedOnStyles = ApifyUI
+View = ApifyUIEmptyValue
+```
+
+This source-code View requires Vale 3.30 or later. It flags the marker for
+review; it does not verify the rendered accessibility tree. Run `vale sync` to
+install the TSX grammar.
 
 ### Blog, marketing, Store, and Actor content
 
