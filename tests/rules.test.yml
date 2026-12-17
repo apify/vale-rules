@@ -2903,6 +2903,27 @@
     "want": ""
   },
   {
+    "name": "ApifyProductNames: allow the product name modifying a noun",
+    "format": "md",
+    "input": "The Apify Console homepage needs a redesign.",
+    "want": "",
+    "rule": "../styles/Apify/ApifyProductNames.yml"
+  },
+  {
+    "name": "ApifyProductNames: allow the Store modifying a following noun",
+    "format": "md",
+    "input": "Review the Apify Store search results.",
+    "want": "",
+    "rule": "../styles/Apify/ApifyProductNames.yml"
+  },
+  {
+    "name": "ApifyProductNames: allow the Proxy modifying a following noun",
+    "format": "md",
+    "input": "Check the Apify Proxy trial.",
+    "want": "",
+    "rule": "../styles/Apify/ApifyProductNames.yml"
+  },
+  {
     "name": "Edge review: replacement product real prose",
     "rule": "../styles/Apify/ApifyProductNames.yml",
     "format": "md",
@@ -7820,10 +7841,17 @@
     "rule": "../styles/ApifyUI/EmojiCapitalization.yml"
   },
   {
-    "name": "Microcopy 1: flag a destructive confirmation without consequences",
+    "name": "Microcopy 1: allow a short confirmation title whose body is separate",
     "format": "md",
     "input": "Delete all builds?",
-    "want": "1:1:ApifyUI.PrecisionMarkers:Missing consequence marker: 'Delete all builds': destructive actions should state what will be lost or that the action can't be undone.\n",
+    "want": "",
+    "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
+  },
+  {
+    "name": "Microcopy 1: flag a verbose destructive confirmation without consequences",
+    "format": "md",
+    "input": "Are you sure you want to delete all builds?",
+    "want": "1:1:ApifyUI.PrecisionMarkers:Missing consequence marker: 'Are you sure you want to delete': destructive actions should state what will be lost or that the action can't be undone.\n",
     "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
   },
   {
@@ -7834,17 +7862,24 @@
     "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
   },
   {
-    "name": "Microcopy 1: flag a named destructive action without consequences",
+    "name": "Microcopy 1: allow the recommended short title for this Actor",
     "format": "md",
     "input": "Delete this Actor?",
-    "want": "1:1:ApifyUI.PrecisionMarkers:Missing consequence marker: 'Delete this Actor': destructive actions should state what will be lost or that the action can't be undone.\n",
+    "want": "",
+    "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
+  },
+  {
+    "name": "Microcopy 1: allow recommended confirmation buttons",
+    "format": "md",
+    "input": "**Delete task** / **Cancel**",
+    "want": "",
     "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
   },
   {
     "name": "Microcopy 1: an unrelated second sentence does not supply consequences",
     "format": "md",
-    "input": "Delete all builds? This operation takes a few seconds.",
-    "want": "1:1:ApifyUI.PrecisionMarkers:Missing consequence marker: 'Delete all builds': destructive actions should state what will be lost or that the action can't be undone.\n",
+    "input": "Are you sure you want to delete all builds? This operation takes a few seconds.",
+    "want": "1:1:ApifyUI.PrecisionMarkers:Missing consequence marker: 'Are you sure you want to delete': destructive actions should state what will be lost or that the action can't be undone.\n",
     "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
   },
   {
@@ -9014,6 +9049,13 @@
     "format": "md",
     "input": "You entered the wrong",
     "want": "1:1:ApifyUI.BlameEnteredWrong:Blame language: 'You entered the wrong'. Rewrite: 'That [noun] doesn't look right' or 'Wrong [noun]'.\n",
+    "rule": "../styles/ApifyUI/BlameEnteredWrong.yml"
+  },
+  {
+    "name": "BlameEnteredWrong: flag an invalid URL blamed on the user",
+    "format": "md",
+    "input": "You entered an invalid URL.",
+    "want": "1:1:ApifyUI.BlameEnteredWrong:Blame language: 'You entered an invalid'. Rewrite: 'That [noun] doesn't look right' or 'Wrong [noun]'.\n",
     "rule": "../styles/ApifyUI/BlameEnteredWrong.yml"
   },
   {

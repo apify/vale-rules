@@ -5,4 +5,5 @@ message: "Blame language: '%s'. Rewrite: 'That [noun] doesn't look right' or 'Wr
 tokens:
   - 'You entered the wrong'
   - 'You entered an incorrect'
+  - 'You entered an invalid'
   - 'You typed the wrong'

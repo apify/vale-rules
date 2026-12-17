@@ -5,15 +5,11 @@ message: "Missing consequence marker: '%s': destructive actions should state wha
 ignorecase: true
 
 exceptions:
-  # A consequence in the confirmation's follow-up sentence should cover the
-  # destructive action it describes. Keep the match anchored to that action.
-  - '^(?:Delete|Remove|Disconnect|Revoke|Cancel) [\w ]+\?[\s\S]{0,160}(?:can.t be undone|cannot be undone|irreversible|permanently|will be lost|will no longer|won.t be able)'
   # Already has consequence language
   - "(?:can.t be undone|cannot be undone|irreversible|permanently|will be lost|will no longer|won.t be able)"
 
 tokens:
-  # Match the confirmation text without anchoring to terminal punctuation: Vale's
-  # sentence scope may omit the question mark, and some UI strings omit it.
-  - '^(?:Delete|Remove|Disconnect|Revoke|Cancel) [\w ]+'
+  # Complete confirmation prompts are unambiguously dialog copy; titles and
+  # buttons are separate UI components and are outside this rule's scope.
   - 'Are you sure you want to (?:delete|remove|disconnect|revoke|cancel|discard|erase)'
   - 'Do you want to (?:delete|remove|disconnect|revoke|cancel|discard|erase)'
