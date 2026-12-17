@@ -7834,6 +7834,20 @@
     "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
   },
   {
+    "name": "Microcopy 1: flag a named destructive action without consequences",
+    "format": "md",
+    "input": "Delete this Actor?",
+    "want": "1:1:ApifyUI.PrecisionMarkers:Missing consequence marker: 'Delete this Actor': destructive actions should state what will be lost or that the action can't be undone.\n",
+    "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
+  },
+  {
+    "name": "Microcopy 1: an unrelated second sentence does not supply consequences",
+    "format": "md",
+    "input": "Delete all builds? This operation takes a few seconds.",
+    "want": "1:1:ApifyUI.PrecisionMarkers:Missing consequence marker: 'Delete all builds': destructive actions should state what will be lost or that the action can't be undone.\n",
+    "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
+  },
+  {
     "name": "Microcopy 5: flag privacy language for review",
     "format": "md",
     "input": "Personal data must not be shared with third parties.",
@@ -7876,16 +7890,16 @@
     "rule": "../styles/ApifyUI/AssumedEmotion.yml"
   },
   {
-    "name": "Microcopy 1: flag an apology without impact or recovery",
+    "name": "Microcopy 1: flag an apology without context or recovery",
     "format": "md",
     "input": "We apologize for the inconvenience.",
-    "want": "1:1:ApifyUI.DeadEndApology:Dead-end apology: 'Some features may be temporarily unavailable.' instead of 'We apologize for the inconvenience'. Tell users what's affected, not sorry.\n",
+    "want": "1:1:ApifyUI.DeadEndApology:Generic apology: 'We apologize for the inconvenience'. State what happened and what the user can do next; keep an apology only when it adds useful empathy.\n",
     "rule": "../styles/ApifyUI/DeadEndApology.yml"
   },
   {
-    "name": "Microcopy 1: allow an impact statement",
+    "name": "Microcopy 1: allow an apology paired with impact and recovery",
     "format": "md",
-    "input": "Some features may be temporarily unavailable.",
+    "input": "We apologize for the inconvenience. We couldn't save your changes. Try again.",
     "want": "",
     "rule": "../styles/ApifyUI/DeadEndApology.yml"
   },
@@ -9034,6 +9048,13 @@
     "name": "Coverage ApifyUI.ConditionalPreamble: allow clear text",
     "format": "md",
     "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ConditionalPreamble.yml"
+  },
+  {
+    "name": "Microcopy toggle: allow a secondary consequence after the direct effect",
+    "format": "md",
+    "input": "Simulate transactions to test checkout. When test mode is on, checkout does not accept real credit cards.",
     "want": "",
     "rule": "../styles/ApifyUI/ConditionalPreamble.yml"
   },

@@ -1,16 +1,17 @@
-
-extends: substitution
+extends: existence
+scope: paragraph
 level: suggestion
-message: "Dead-end apology: '%s' instead of '%s'. Tell users what's affected, not sorry."
+message: "Generic apology: '%s'. State what happened and what the user can do next; keep an apology only when it adds useful empathy."
+ignorecase: true
 
-swap:
-  'We apologize for the inconvenience': 'Some features may be temporarily unavailable.'
-  'We apologize for any inconvenience': 'Some features may be temporarily unavailable.'
-  'Sorry for the inconvenience': 'Some features may be temporarily unavailable.'
-  'Sorry for any inconvenience': 'Some features may be temporarily unavailable.'
-  'We are sorry for the inconvenience': 'Some features may be temporarily unavailable.'
-  'We are sorry for any inconvenience': 'Some features may be temporarily unavailable.'
-  'We apologize for any inconvenience this may cause': 'Some features may be temporarily unavailable.'
-  'We apologize for the inconvenience this may cause': 'Some features may be temporarily unavailable.'
-  'Sorry for any inconvenience this may cause': 'Some features may be temporarily unavailable.'
-  'We apologize for any inconvenience caused': 'Some features may be temporarily unavailable.'
+tokens:
+  - 'We apologize for the inconvenience(?![\s\S]{0,200}(?:couldn.t|can.t|won.t|isn.t|is unavailable|temporarily unavailable|try again|check|contact|reach out|update|change|we.re working|we are working|we.ll|we will))'
+  - 'We apologize for any inconvenience(?![\s\S]{0,200}(?:couldn.t|can.t|won.t|isn.t|is unavailable|temporarily unavailable|try again|check|contact|reach out|update|change|we.re working|we are working|we.ll|we will))'
+  - 'Sorry for the inconvenience(?![\s\S]{0,200}(?:couldn.t|can.t|won.t|isn.t|is unavailable|temporarily unavailable|try again|check|contact|reach out|update|change|we.re working|we are working|we.ll|we will))'
+  - 'Sorry for any inconvenience(?![\s\S]{0,200}(?:couldn.t|can.t|won.t|isn.t|is unavailable|temporarily unavailable|try again|check|contact|reach out|update|change|we.re working|we are working|we.ll|we will))'
+  - 'We are sorry for the inconvenience(?![\s\S]{0,200}(?:couldn.t|can.t|won.t|isn.t|is unavailable|temporarily unavailable|try again|check|contact|reach out|update|change|we.re working|we are working|we.ll|we will))'
+  - 'We are sorry for any inconvenience(?![\s\S]{0,200}(?:couldn.t|can.t|won.t|isn.t|is unavailable|temporarily unavailable|try again|check|contact|reach out|update|change|we.re working|we are working|we.ll|we will))'
+  - 'We apologize for any inconvenience this may cause(?![\s\S]{0,200}(?:couldn.t|can.t|won.t|isn.t|is unavailable|temporarily unavailable|try again|check|contact|reach out|update|change|we.re working|we are working|we.ll|we will))'
+  - 'We apologize for the inconvenience this may cause(?![\s\S]{0,200}(?:couldn.t|can.t|won.t|isn.t|is unavailable|temporarily unavailable|try again|check|contact|reach out|update|change|we.re working|we are working|we.ll|we will))'
+  - 'Sorry for any inconvenience this may cause(?![\s\S]{0,200}(?:couldn.t|can.t|won.t|isn.t|is unavailable|temporarily unavailable|try again|check|contact|reach out|update|change|we.re working|we are working|we.ll|we will))'
+  - 'We apologize for any inconvenience caused(?![\s\S]{0,200}(?:couldn.t|can.t|won.t|isn.t|is unavailable|temporarily unavailable|try again|check|contact|reach out|update|change|we.re working|we are working|we.ll|we will))'
