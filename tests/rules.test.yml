@@ -7669,7 +7669,7 @@
     "name": "Microcopy 5: flag a meta-qualifier without an example",
     "format": "md",
     "input": "Choose a meaningful name.",
-    "want": "1:10:ApifyUI.MetaQualifiers:Meta-qualifier: 'meaningful': show, don't tell. Can you replace this with a concrete constraint or example?\n",
+    "want": "1:10:ApifyUI.MetaQualifiers:Meta-qualifier: 'meaningful'. State the constraint or show an example.\n",
     "rule": "../styles/ApifyUI/MetaQualifiers.yml"
   },
   {
