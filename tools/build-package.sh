@@ -7,7 +7,7 @@ output=$(cd "$1" && pwd)
 staging=$(mktemp -d)
 trap 'rm -rf "$staging"' EXIT
 mkdir -p "$staging/ApifyStyleGuide/styles"
-for style in Apify ApifyDocs ApifyUI ApifyContent; do
+for style in Apify ApifyDocs ApifyUI ApifyContent ApifyActorReadme; do
   cp -R "$repository/styles/$style" "$staging/ApifyStyleGuide/styles/"
 done
 cp "$repository/LICENSE" "$staging/ApifyStyleGuide/"

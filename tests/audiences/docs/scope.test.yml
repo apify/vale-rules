@@ -1,5 +1,17 @@
 [
   {
+    "name": "docs does not apply the Actor README em dash ban",
+    "format": "md",
+    "input": "The run failed — check the log.",
+    "absent": "ApifyActorReadme.EmDash"
+  },
+  {
+    "name": "Docs ban a lone em dash glyph",
+    "format": "md",
+    "input": "—",
+    "contains": "ApifyDocs.EmDash"
+  },
+  {
     "name": "docs enables shared terminology",
     "format": "md",
     "input": "Use Apify SDK today.",
@@ -46,6 +58,12 @@
     "format": "mdx",
     "input": "```text\ne.g., Node.js\n```",
     "absent": "Apify.NoCommaAfterEg"
+  },
+  {
+    "name": "Docs check shared em dash spacing",
+    "format": "md",
+    "input": "The run failed—check the log.",
+    "contains": "Apify.EmDashSpacing"
   },
   {
     "name": "Docs detect long bold passages",

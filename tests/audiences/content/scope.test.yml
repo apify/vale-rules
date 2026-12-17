@@ -1,5 +1,11 @@
 [
   {
+    "name": "content does not apply the Actor README em dash ban",
+    "format": "md",
+    "input": "The run failed — check the log.",
+    "absent": "ApifyActorReadme.EmDash"
+  },
+  {
     "name": "content enables shared terminology",
     "format": "md",
     "input": "Use Apify SDK today.",
@@ -22,6 +28,12 @@
     "format": "md",
     "input": "You can configure the Actor.",
     "contains": "ApifyContent.WeakOpener"
+  },
+  {
+    "name": "content checks shared em dash spacing",
+    "format": "md",
+    "input": "The run failed—check the log.",
+    "contains": "Apify.EmDashSpacing"
   },
   {
     "name": "Complete restatements retain meaning while comma style is checked",

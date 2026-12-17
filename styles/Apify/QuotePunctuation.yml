@@ -1,0 +1,12 @@
+extends: existence
+level: suggestion
+message: "Put the period or comma outside the quotes in '%s', unless it is part of the quoted text."
+# A quoted term or message of one to three words takes its period or comma
+# outside the closing quote, so the punctuation doesn't read as part of the
+# string: say "tools", not "Actors". A quotation keeps them inside, so a quote
+# that opens the sentence or comes before "says" is left alone. So is an
+# abbreviation that ends in a period ("etc.").
+scope: sentence
+nonword: true
+tokens:
+  - '(?<!^)(?<=[a-z,] )["“](?!(?:etc|e\.g|i\.e|vs|approx|Inc|Ltd)\.)[A-Za-z][\w-]*(?: [\w-]+){0,2}[.,]["”](?! (?:says?|said|asks?|asked|writes?|wrote|adds?|added)\b)'

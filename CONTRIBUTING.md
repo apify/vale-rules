@@ -8,6 +8,7 @@ Every rule has one canonical YAML file in one style:
 - `styles/ApifyDocs/`: specific to documentation tooling or document structure.
 - `styles/ApifyUI/`: specific to interface strings and product interactions.
 - `styles/ApifyContent/`: specific to editorial, marketing, Store, or Actor content.
+- `styles/ApifyActorReadme/`: specific to Actor README requirements.
 
 If a rule applies to more than one audience, put it in `Apify` instead of
 copying it. Consumers compose styles through `BasedOnStyles`.
@@ -36,7 +37,7 @@ rule and breaks every override that names it.
   Elastic packages commonly used with these styles. Keep acronyms uppercase:
   `HTMLEntities`, `UIContextTerms`, `VagueCTAs`.
 - Use the `.yml` extension, and pick a filename that no other style already uses.
-  A duplicate filename shadows one of the rules because all four styles share a
+  A duplicate filename shadows one of the rules because all five styles share a
   `StylesPath`.
 - Every rule needs `extends`, `level`, and `message`.
 
@@ -124,7 +125,7 @@ node tools/report-test-coverage.mjs
 
 The native Vale suite checks exact diagnostic output, including false positives,
 alert counts, messages, and locations. Rule cases run in isolation; project cases
-run through `tests/.vale.ini` with all four styles enabled. Audience fixtures
+run through `tests/.vale.ini` with all five styles enabled. Audience fixtures
 separately check the documented Docs, UI, and Content combinations, including
 Markdown, MDX mapping, HTML, and plain-text UI labels. This keeps unrelated rule
 findings out of individual rule expectations while retaining configuration checks.
@@ -194,7 +195,7 @@ Validate changes in each affected consumer repository, starting with
 4. Confirm that Vale loads each affected style. Unknown `extends` values and
    invalid regular expressions cause `E201` and a non-zero exit. Vale refuses to
    load the styles instead of skipping the invalid rule.
-5. Confirm that rule filenames are unique across all four styles. Duplicate names
+5. Confirm that rule filenames are unique across all five styles. Duplicate names
    silently shadow a rule in the shared `StylesPath`.
 
 A rule matching its own example is not sufficient validation.
@@ -262,7 +263,8 @@ ApifyStyleGuide/
     ├── Apify/
     ├── ApifyDocs/
     ├── ApifyUI/
-    └── ApifyContent/
+    ├── ApifyContent/
+    └── ApifyActorReadme/
 ```
 
 Consumers download the archive once with `vale sync`, then select styles in

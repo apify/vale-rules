@@ -3,6 +3,10 @@ extends: substitution
 level: suggestion
 message: "Positive form: '%s' instead of '%s': express positively for clarity (Strunk #18)."
 ignorecase: true
+# Applies to docs, UI, and content. Covers double negatives ("not uncommon")
+# and "not the same as" only. It does not check the wider advice to say what
+# the reader can do. "doesn't need to" is left alone: "need not" reads stiffer
+# and removes a contraction.
 
 swap:
   'not uncommon': 'common'
@@ -31,7 +35,3 @@ swap:
   "isn't the same as": 'differs from'
   'are not the same as': 'differ from'
   "aren't the same as": 'differ from'
-  'does not need to': 'need not'
-  "doesn't need to": 'need not'
-  'do not need to': 'need not'
-  "don't need to": 'need not'
