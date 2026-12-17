@@ -6781,7 +6781,7 @@
     "name": "Project config: em dash findings across loaded audience styles",
     "format": "md",
     "input": "This is fine — mostly.",
-    "want": "1:14:ApifyActorReadme.EmDash:Don't use an em dash in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyDocs.EmDash:Don't use an em dash in documentation. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyUI.EmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n"
+    "want": "1:14:ApifyActorReadme.EmDash:Don't use em dashes in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyDocs.EmDash:Don't use an em dash in documentation. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyUI.EmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n"
   },
   {
     "name": "EmDash (UI): allow a lone dash for an empty value",
@@ -6836,7 +6836,7 @@
     "name": "ActorReadme.EmDash: flag an em dash in an Actor README",
     "format": "md",
     "input": "Retries — so users do not have to.",
-    "want": "1:9:ApifyActorReadme.EmDash:Don't use an em dash in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n",
+    "want": "1:9:ApifyActorReadme.EmDash:Don't use em dashes in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n",
     "rule": "../styles/ApifyActorReadme/EmDash.yml"
   },
   {
@@ -6844,6 +6844,13 @@
     "format": "md",
     "input": "Retries protect users.",
     "want": "",
+    "rule": "../styles/ApifyActorReadme/EmDash.yml"
+  },
+  {
+    "name": "ActorReadme.EmDash: flag a lone em dash glyph",
+    "format": "md",
+    "input": "—",
+    "want": "1:1:ApifyActorReadme.EmDash:Don't use em dashes in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n",
     "rule": "../styles/ApifyActorReadme/EmDash.yml"
   },
   {

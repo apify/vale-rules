@@ -30,9 +30,9 @@
     "absent": "ApifyActorReadme.EmDash"
   },
   {
-    "name": "Actor README allows a lone dash placeholder",
+    "name": "Actor README flags a lone em dash glyph",
     "format": "md",
     "input": "—",
-    "absent": "ApifyActorReadme.EmDash"
+    "contains": "ApifyActorReadme.EmDash"
   }
 ]

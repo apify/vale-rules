@@ -1,7 +1,7 @@
 extends: existence
 level: warning
-message: "Don't use an em dash in an Actor README. Rewrite the sentence without changing its meaning or grammar."
+message: "Don't use em dashes in an Actor README. Rewrite the sentence without changing its meaning or grammar."
 link: https://github.com/apify/writing-style-guide/blob/main/grammar-and-mechanics/em-and-en-dashes.md
 nonword: true
 tokens:
-  - '(?<=[\w.,!?)"”’] ?)—|—(?= ?[\w"“])'
+  - '—'
