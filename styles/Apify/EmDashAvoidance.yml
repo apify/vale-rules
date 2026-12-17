@@ -1,6 +1,7 @@
 extends: occurrence
 level: warning
 message: "More than two dashes in this paragraph. Review the cluster; keep any dash that makes the sentence clearer."
+link: https://github.com/apify/writing-style-guide/blob/main/grammar-and-mechanics/em-and-en-dashes.md
 # One dash, or a pair that sets off an aside, is allowed. A third triggers a
 # review for a cluster; keep it when alternatives would make the sentence less
 # clear. Spaced hyphens and spaced en dashes count too. Compound hyphens, number

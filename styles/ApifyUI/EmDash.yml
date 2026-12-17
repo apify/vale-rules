@@ -1,6 +1,7 @@
 extends: existence
 level: warning
 message: "Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar."
+link: https://github.com/apify/writing-style-guide/blob/main/grammar-and-mechanics/em-and-en-dashes.md
 # An em dash that stands alone, as the placeholder for an empty value, is left alone.
 nonword: true
 tokens:

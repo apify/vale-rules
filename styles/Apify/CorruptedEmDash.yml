@@ -1,5 +1,6 @@
 extends: existence
 message: "Corrupted em dash encoding. Fix the encoding; don't replace the dash with a hyphen."
+link: https://github.com/apify/writing-style-guide/blob/main/grammar-and-mechanics/em-and-en-dashes.md
 level: warning
 scope: raw
 raw:

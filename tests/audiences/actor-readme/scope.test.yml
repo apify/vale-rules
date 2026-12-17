@@ -12,6 +12,24 @@
     "contains": "ApifyActorReadme.EmDash"
   },
   {
+    "name": "Actor README flags a paired aside",
+    "format": "md",
+    "input": "The export formats — JSON and CSV — work on all plans.",
+    "contains": "ApifyActorReadme.EmDash"
+  },
+  {
+    "name": "Actor README leaves inline code examples alone",
+    "format": "md",
+    "input": "Use `value — empty` as a syntax example.",
+    "absent": "ApifyActorReadme.EmDash"
+  },
+  {
+    "name": "Actor README leaves fenced code examples alone",
+    "format": "md",
+    "input": "```text\nvalue — empty\n```",
+    "absent": "ApifyActorReadme.EmDash"
+  },
+  {
     "name": "Actor README allows a lone dash placeholder",
     "format": "md",
     "input": "—",
