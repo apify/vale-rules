@@ -6662,7 +6662,7 @@
     "name": "EmDashAvoidance: flag a third em dash in a paragraph",
     "format": "md",
     "input": "The new feature — available now — saves time — try it today.",
-    "want": "1:17:Apify.EmDashAvoidance:More than two dashes in this paragraph. Would a comma, a colon, or a new sentence work instead?\n",
+    "want": "1:17:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; keep any dash that makes the sentence clearer.\n",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
@@ -6680,10 +6680,31 @@
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
+    "name": "EmDashAvoidance: allow a dash that sets off a list with commas",
+    "format": "md",
+    "input": "The export formats — JSON, CSV, and Excel — work on all plans.",
+    "want": "",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDashAvoidance: allow a dash that marks an afterthought",
+    "format": "md",
+    "input": "The run finished in two minutes — faster than any run this week.",
+    "want": "",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
+    "name": "EmDashAvoidance: allow a dash that sums up a list",
+    "format": "md",
+    "input": "Proxies, retries, and fingerprints — the Actor handles all three.",
+    "want": "",
+    "rule": "../styles/Apify/EmDashAvoidance.yml"
+  },
+  {
     "name": "EmDashAvoidance: count a spaced hyphen and a spaced en dash",
     "format": "md",
     "input": "The run failed - check the log – then retry — or stop.",
-    "want": "1:15:Apify.EmDashAvoidance:More than two dashes in this paragraph. Would a comma, a colon, or a new sentence work instead?\n",
+    "want": "1:15:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; keep any dash that makes the sentence clearer.\n",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
@@ -6704,7 +6725,7 @@
     "name": "EmDash (UI): flag an em dash",
     "format": "md",
     "input": "Run failed — check the log.",
-    "want": "1:12:ApifyUI.EmDash:Don't use an em dash in UI copy. Use a colon, a comma, or a new sentence.\n",
+    "want": "1:12:ApifyUI.EmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n",
     "rule": "../styles/ApifyUI/EmDash.yml"
   },
   {
@@ -6718,7 +6739,7 @@
     "name": "EmDash (docs): flag an em dash",
     "format": "md",
     "input": "The Actor stores results — one item per page.",
-    "want": "1:26:ApifyDocs.EmDash:Don't use an em dash in documentation. Use a colon, a comma, or a new sentence.\n",
+    "want": "1:26:ApifyDocs.EmDash:Don't use an em dash in documentation. Rewrite the sentence without changing its meaning or grammar.\n",
     "rule": "../styles/ApifyDocs/EmDash.yml"
   },
   {
@@ -6732,7 +6753,7 @@
     "name": "Project config: EmDash: flag an em dash in docs and UI copy",
     "format": "md",
     "input": "This is fine — mostly.",
-    "want": "1:14:ApifyDocs.EmDash:Don't use an em dash in documentation. Use a colon, a comma, or a new sentence.\n1:14:ApifyUI.EmDash:Don't use an em dash in UI copy. Use a colon, a comma, or a new sentence.\n"
+    "want": "1:14:ApifyDocs.EmDash:Don't use an em dash in documentation. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyUI.EmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n"
   },
   {
     "name": "EmDash (UI): allow a lone dash for an empty value",
@@ -6745,7 +6766,7 @@
     "name": "EmDash (UI): flag an unspaced em dash",
     "format": "md",
     "input": "Run failed—check the log.",
-    "want": "1:11:ApifyUI.EmDash:Don't use an em dash in UI copy. Use a colon, a comma, or a new sentence.\n",
+    "want": "1:11:ApifyUI.EmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n",
     "rule": "../styles/ApifyUI/EmDash.yml"
   },
   {
