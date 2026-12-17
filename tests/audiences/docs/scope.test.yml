@@ -48,10 +48,10 @@
     "absent": "Apify.NoCommaAfterEg"
   },
   {
-    "name": "Docs do not apply marketing em dash spacing",
+    "name": "Docs check shared em dash spacing",
     "format": "md",
     "input": "The run failed—check the log.",
-    "absent": "ApifyContent.EmDashSpacing"
+    "contains": "Apify.EmDashSpacing"
   },
   {
     "name": "Docs detect long bold passages",

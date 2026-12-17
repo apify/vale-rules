@@ -24,10 +24,10 @@
     "contains": "ApifyContent.WeakOpener"
   },
   {
-    "name": "content checks em dash spacing",
+    "name": "content checks shared em dash spacing",
     "format": "md",
     "input": "The run failed—check the log.",
-    "contains": "ApifyContent.EmDashSpacing"
+    "contains": "Apify.EmDashSpacing"
   },
   {
     "name": "Complete restatements retain meaning while comma style is checked",
