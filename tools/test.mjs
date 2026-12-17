@@ -34,6 +34,7 @@ function run(label, executable, args) {
 const runStaticChecks = process.env.TEST_STATIC_CHECKS !== 'false';
 if (runStaticChecks) {
   run('Generated terminology check', process.execPath, ['tools/build-generic-terms.mjs', '--check']);
+  run('Supplemental JavaScript string cases', process.execPath, ['--test', 'tests/js-string-entities.test.mjs']);
 }
 
 if (compareVersion(valeVersion, [3, 24, 0]) >= 0) {

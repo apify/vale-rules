@@ -178,12 +178,13 @@ metadata files with their sources, and lints with the installed package. It does
 not contact GitHub or publish anything. A sandbox that prohibits local listening
 sockets needs permission to run this test.
 
-Dedicated positive and valid-text cases cover only some rules. Run
-`node tools/report-test-coverage.mjs` for the current totals. The coverage
-report requires both kinds for every tested rule and counts the rules that lack
-them. It is not a complete rule-coverage claim. Consumer Views, JSON or
-TypeScript extraction, and real consumer repository corpora still need their
-own integration tests.
+Dedicated positive and valid-text cases cover all 287 style rules. Run
+`node tools/report-test-coverage.mjs` for the current totals. Vale's native
+fixtures cover 286 rules; `ApifyUI.HTMLEntities` uses a supplemental source-code
+test because Vale's JavaScript format reads comments rather than string literals.
+This case checks the rule's swap table against JavaScript strings outside Vale's
+markup parser. Consumer Views, JSON or TypeScript extraction, and real consumer
+repository corpora still need their own integration tests.
 
 Validate changes in each affected consumer repository, starting with
 `apify-docs`:
