@@ -6662,7 +6662,7 @@
     "name": "EmDashAvoidance: flag a third em dash in a paragraph",
     "format": "md",
     "input": "The new feature — available now — saves time — try it today.",
-    "want": "1:17:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; keep any dash that makes the sentence clearer.\n",
+    "want": "1:17:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; keep dashes that clarify meaning or add useful emphasis.\n",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
@@ -6732,7 +6732,7 @@
     "name": "EmDashAvoidance: count a spaced hyphen and a spaced en dash",
     "format": "md",
     "input": "The run failed - check the log – then retry — or stop.",
-    "want": "1:15:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; keep any dash that makes the sentence clearer.\n",
+    "want": "1:15:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; keep dashes that clarify meaning or add useful emphasis.\n",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {

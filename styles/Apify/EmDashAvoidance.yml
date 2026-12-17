@@ -1,11 +1,12 @@
 extends: occurrence
 level: warning
-message: "More than two dashes in this paragraph. Review the cluster; keep any dash that makes the sentence clearer."
+message: "More than two dashes in this paragraph. Review the cluster; keep dashes that clarify meaning or add useful emphasis."
 link: https://github.com/apify/writing-style-guide/blob/main/grammar-and-mechanics/em-and-en-dashes.md
 # One dash, or a pair that sets off an aside, is allowed. A third triggers a
-# review for a cluster; keep it when alternatives would make the sentence less
-# clear. Spaced hyphens and spaced en dashes count too. Compound hyphens, number
-# ranges, and minus signs are not counted.
+# human review, not an instruction to remove it: Vale can count a cluster but
+# cannot judge whether another mark preserves clarity or useful emphasis. Spaced
+# hyphens and spaced en dashes count too. Compound hyphens, number ranges, and
+# minus signs are not counted.
 scope: paragraph
 max: 2
 token: '—|(?<=[A-Za-z,.)"”’]) [-–] (?=[A-Za-z"“‘])'
