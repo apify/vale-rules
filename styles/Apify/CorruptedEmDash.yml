@@ -1,5 +1,5 @@
 extends: existence
-message: "Corrupted em dash encoding artifact. Replace with a spaced hyphen ( - )."
+message: "Corrupted em dash encoding. Fix the encoding; don't replace the dash with a hyphen."
 level: warning
 scope: raw
 raw:

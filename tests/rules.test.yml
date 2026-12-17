@@ -6784,6 +6784,20 @@
     "rule": "../styles/Apify/ActorCapitalization.yml"
   },
   {
+    "name": "CorruptedEmDash: recommend repairing encoding, not replacing the dash",
+    "format": "md",
+    "input": "This â€” encoding is broken.",
+    "want": "1:6:Apify.CorruptedEmDash:Corrupted em dash encoding. Fix the encoding; don't replace the dash with a hyphen.\n",
+    "rule": "../styles/Apify/CorruptedEmDash.yml"
+  },
+  {
+    "name": "CorruptedEmDash: allow a correctly encoded em dash",
+    "format": "md",
+    "input": "This — encoding is correct.",
+    "want": "",
+    "rule": "../styles/Apify/CorruptedEmDash.yml"
+  },
+  {
     "name": "Misspellings: flag a word inside a link once",
     "format": "html",
     "input": "<figure><a href=\"https://example.com/\"><div><div>A guide</div><div><span>Apify Blog</span><span>Theo Zzqspan</span></div></div></a></figure>",
