@@ -6,6 +6,12 @@
     "absent": "ApifyActorReadme.EmDash"
   },
   {
+    "name": "Docs ban a lone em dash glyph",
+    "format": "md",
+    "input": "—",
+    "contains": "ApifyDocs.EmDash"
+  },
+  {
     "name": "docs enables shared terminology",
     "format": "md",
     "input": "Use Apify SDK today.",

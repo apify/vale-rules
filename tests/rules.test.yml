@@ -6767,7 +6767,7 @@
     "name": "EmDash (docs): flag an em dash",
     "format": "md",
     "input": "The Actor stores results — one item per page.",
-    "want": "1:26:ApifyDocs.EmDash:Don't use an em dash in documentation. Rewrite the sentence without changing its meaning or grammar.\n",
+    "want": "1:26:ApifyDocs.EmDash:Don't use em dashes in documentation. Rewrite the sentence without changing its meaning or grammar.\n",
     "rule": "../styles/ApifyDocs/EmDash.yml"
   },
   {
@@ -6781,7 +6781,7 @@
     "name": "Project config: em dash findings across loaded audience styles",
     "format": "md",
     "input": "This is fine — mostly.",
-    "want": "1:14:ApifyActorReadme.EmDash:Don't use em dashes in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyDocs.EmDash:Don't use an em dash in documentation. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyUI.EmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n"
+    "want": "1:14:ApifyActorReadme.EmDash:Don't use em dashes in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyDocs.EmDash:Don't use em dashes in documentation. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyUI.EmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n"
   },
   {
     "name": "EmDash (UI): allow a lone dash for an empty value",
@@ -6798,10 +6798,10 @@
     "rule": "../styles/ApifyUI/EmDash.yml"
   },
   {
-    "name": "EmDash (docs): allow a lone dash for an empty value",
+    "name": "EmDash (docs): flag a lone em dash glyph",
     "format": "md",
     "input": "—",
-    "want": "",
+    "want": "1:1:ApifyDocs.EmDash:Don't use em dashes in documentation. Rewrite the sentence without changing its meaning or grammar.\n",
     "rule": "../styles/ApifyDocs/EmDash.yml"
   },
   {
