@@ -48,6 +48,12 @@
     "absent": "Apify.NoCommaAfterEg"
   },
   {
+    "name": "Docs do not apply marketing em dash spacing",
+    "format": "md",
+    "input": "The run failed—check the log.",
+    "absent": "ApifyContent.EmDashSpacing"
+  },
+  {
     "name": "Docs detect long bold passages",
     "format": "md",
     "input": "**This entire passage is bold and contains considerably more than eighty characters to demonstrate excessive emphasis.**",

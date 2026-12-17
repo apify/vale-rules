@@ -6701,6 +6701,34 @@
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
+    "name": "EmDashSpacing: flag a dash with no spaces",
+    "format": "md",
+    "input": "The run failed—check the log.",
+    "want": "1:15:ApifyContent.EmDashSpacing:Space the em dash on both sides.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: flag a missing space before the dash",
+    "format": "md",
+    "input": "The run failed— check the log.",
+    "want": "1:15:ApifyContent.EmDashSpacing:Space the em dash on both sides.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: flag a missing space after the dash",
+    "format": "md",
+    "input": "The run failed —check the log.",
+    "want": "1:16:ApifyContent.EmDashSpacing:Space the em dash on both sides.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow spaces around a dash",
+    "format": "md",
+    "input": "The run failed — check the log.",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
     "name": "EmDashAvoidance: count a spaced hyphen and a spaced en dash",
     "format": "md",
     "input": "The run failed - check the log – then retry — or stop.",

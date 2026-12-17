@@ -1,0 +1,6 @@
+extends: existence
+level: warning
+message: "Space the em dash on both sides."
+nonword: true
+tokens:
+  - '(?<=\S)—|—(?=\S)'

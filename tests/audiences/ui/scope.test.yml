@@ -36,6 +36,12 @@
     "contains": "ApifyUI.SentenceCaseLabels"
   },
   {
+    "name": "UI does not apply marketing em dash spacing",
+    "format": "md",
+    "input": "The run failed—check the log.",
+    "absent": "ApifyContent.EmDashSpacing"
+  },
+  {
     "name": "UI recovery instruction is preserved",
     "format": "txt",
     "input": "Request failed. Try again.",

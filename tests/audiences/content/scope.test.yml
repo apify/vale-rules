@@ -24,6 +24,12 @@
     "contains": "ApifyContent.WeakOpener"
   },
   {
+    "name": "content checks em dash spacing",
+    "format": "md",
+    "input": "The run failed—check the log.",
+    "contains": "ApifyContent.EmDashSpacing"
+  },
+  {
     "name": "Complete restatements retain meaning while comma style is checked",
     "format": "md",
     "input": "The only allowed colors are the two primary options, i.e., red, blue.",
