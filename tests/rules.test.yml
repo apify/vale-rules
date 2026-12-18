@@ -6668,14 +6668,28 @@
     "name": "RequestCancellation: flag a nominalized cancellation request",
     "format": "md",
     "input": "You can request cancellation of skipped tests.",
-    "want": "1:9:ApifyUI.RequestCancellation:Nominalization: 'request cancellation of'. Consider a verb, such as 'ask to cancel'.\n",
+    "want": "1:9:ApifyUI.RequestCancellation:Nominalization: 'request cancellation of'. Rephrase with a direct verb that preserves the subject and tense.\n",
     "rule": "../styles/ApifyUI/RequestCancellation.yml"
   },
   {
     "name": "RequestCancellation: catch an article before the nominalization",
     "format": "md",
     "input": "You can request the cancellation of skipped tests.",
-    "want": "1:9:ApifyUI.RequestCancellation:Nominalization: 'request the cancellation of'. Consider a verb, such as 'ask to cancel'.\n",
+    "want": "1:9:ApifyUI.RequestCancellation:Nominalization: 'request the cancellation of'. Rephrase with a direct verb that preserves the subject and tense.\n",
+    "rule": "../styles/ApifyUI/RequestCancellation.yml"
+  },
+  {
+    "name": "RequestCancellation: flag the past-tense form",
+    "format": "md",
+    "input": "The customer requested the cancellation of the subscription.",
+    "want": "1:14:ApifyUI.RequestCancellation:Nominalization: 'requested the cancellation of'. Rephrase with a direct verb that preserves the subject and tense.\n",
+    "rule": "../styles/ApifyUI/RequestCancellation.yml"
+  },
+  {
+    "name": "RequestCancellation: flag the third-person present form",
+    "format": "md",
+    "input": "The customer requests the cancellation of the subscription.",
+    "want": "1:14:ApifyUI.RequestCancellation:Nominalization: 'requests the cancellation of'. Rephrase with a direct verb that preserves the subject and tense.\n",
     "rule": "../styles/ApifyUI/RequestCancellation.yml"
   },
   {
