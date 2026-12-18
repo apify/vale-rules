@@ -3557,11 +3557,11 @@
     "name": "TimeFormat: flag a missing space and periods in am and pm",
     "format": "md",
     "input": "The schedule runs at 5pm and at 9 a.m.",
-    "want": "1:22:Apify.TimeFormat:Time format: '5pm'. Put a space before am or pm, and no periods: '5 pm' or '11:30 AM'.\n1:33:Apify.TimeFormat:Time format: '9 a.m.'. Put a space before am or pm, and no periods: '5 pm' or '11:30 AM'.\n",
+    "want": "1:22:Apify.TimeFormat:Time format: '5pm'. Put a space before am or pm, and no periods: '5 pm' or '11:30 pm'. Docs may use uppercase AM/PM.\n1:33:Apify.TimeFormat:Time format: '9 a.m.'. Put a space before am or pm, and no periods: '5 pm' or '11:30 pm'. Docs may use uppercase AM/PM.\n",
     "rule": "../styles/Apify/TimeFormat.yml"
   },
   {
-    "name": "TimeFormat: allow 5 pm, 11:30 AM, and a slug",
+    "name": "TimeFormat: allow lower-case prose, the Docs uppercase exception, and a slug",
     "format": "md",
     "input": "The schedule runs at 5 pm and at 11:30 AM. The slug is daily-9am.",
     "want": "",
