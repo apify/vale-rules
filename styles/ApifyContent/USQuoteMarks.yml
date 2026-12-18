@@ -1,0 +1,14 @@
+extends: existence
+level: suggestion
+message: "Use US double quotation marks for primary quotes."
+ignorecase: false
+scope: sentence
+nonword: true
+# Marketing and editorial copy follows the Apify quotation-marks guide. Anchor
+# at the start of the sentence so a single-quoted phrase nested inside a US
+# double-quoted quotation isn't mistaken for British primary quotes. This
+# conservative pattern skips later quote pairs when the sentence already has
+# a US opening quote.
+tokens:
+  - '^[^“\n]*‘[^’\n]+’'
+  - '^[^“\n]*„[^“\n]+“'

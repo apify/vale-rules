@@ -146,4 +146,11 @@
     "input": "I like Actors such as, Web Scraper and Instagram Scraper.",
     "contains": "Apify.SuchAsComma"
   }
+,
+  {
+    "name": "content enables US quote-mark guidance",
+    "format": "md",
+    "input": "The author calls it ‘the clearest option’.",
+    "contains": "ApifyContent.USQuoteMarks"
+  }
 ]

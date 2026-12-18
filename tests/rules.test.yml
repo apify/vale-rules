@@ -10178,4 +10178,26 @@
     "want": "",
     "rule": "../styles/ApifyContent/WeakFeatureBullet.yml"
   }
+,
+  {
+    "name": "USQuoteMarks: flag British curly single quotes",
+    "format": "md",
+    "input": "The author calls it ‘the clearest option’.",
+    "want": "1:1:ApifyContent.USQuoteMarks:Use US double quotation marks for primary quotes.\n",
+    "rule": "../styles/ApifyContent/USQuoteMarks.yml"
+  },
+  {
+    "name": "USQuoteMarks: flag Slovak low-high quotes",
+    "format": "md",
+    "input": "In Slovak, the phrase is „najlepšia možnosť“.",
+    "want": "1:1:ApifyContent.USQuoteMarks:Use US double quotation marks for primary quotes.\n",
+    "rule": "../styles/ApifyContent/USQuoteMarks.yml"
+  },
+  {
+    "name": "USQuoteMarks: allow US nested quotes and code",
+    "format": "md",
+    "input": "The author says “It was ‘the clearest option,’ by far.” The literal is `‘the clearest option’`.",
+    "want": "",
+    "rule": "../styles/ApifyContent/USQuoteMarks.yml"
+  }
 ]
