@@ -8124,13 +8124,27 @@
     "name": "Microcopy 1: flag an unnecessary anyway CTA",
     "format": "md",
     "input": "Continue anyway",
-    "want": "1:1:ApifyUI.CTADisapproval:CTA disapproval language: 'Continue' instead of 'Continue anyway'. Don't signal system disapproval or add redundant preambles.\n",
+    "want": "1:1:ApifyUI.CTADisapproval:CTA wording: 'Continue' instead of 'Continue anyway'. Remove the redundant 'Yes' preamble or unnecessary 'anyway' wording.\n",
     "rule": "../styles/ApifyUI/CTADisapproval.yml"
   },
   {
     "name": "Microcopy 1: allow a direct CTA",
     "format": "md",
     "input": "Continue",
+    "want": "",
+    "rule": "../styles/ApifyUI/CTADisapproval.yml"
+  },
+  {
+    "name": "Microcopy 1: remove Yes preambles from confirmation buttons",
+    "format": "md",
+    "input": "Yes, revoke access. Yes, change tenancy. Yes, enable. Yes, I agree.",
+    "want": "1:1:ApifyUI.CTADisapproval:CTA wording: 'Revoke access' instead of 'Yes, revoke access'. Remove the redundant 'Yes' preamble or unnecessary 'anyway' wording.\n1:21:ApifyUI.CTADisapproval:CTA wording: 'Change tenancy' instead of 'Yes, change tenancy'. Remove the redundant 'Yes' preamble or unnecessary 'anyway' wording.\n1:42:ApifyUI.CTADisapproval:CTA wording: 'Enable' instead of 'Yes, enable'. Remove the redundant 'Yes' preamble or unnecessary 'anyway' wording.\n1:55:ApifyUI.CTADisapproval:CTA wording: 'Agree' instead of 'Yes, I agree'. Remove the redundant 'Yes' preamble or unnecessary 'anyway' wording.\n",
+    "rule": "../styles/ApifyUI/CTADisapproval.yml"
+  },
+  {
+    "name": "Microcopy 1: leave conviction labels for dialog review",
+    "format": "md",
+    "input": "Yes, I'm sure",
     "want": "",
     "rule": "../styles/ApifyUI/CTADisapproval.yml"
   },

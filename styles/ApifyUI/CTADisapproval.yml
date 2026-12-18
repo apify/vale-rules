@@ -1,6 +1,6 @@
 extends: substitution
 level: suggestion
-message: "CTA disapproval language: '%s' instead of '%s'. Don't signal system disapproval or add redundant preambles."
+message: "CTA wording: '%s' instead of '%s'. Remove the redundant 'Yes' preamble or unnecessary 'anyway' wording."
 
 swap:
   'Proceed anyway': 'Proceed'
@@ -22,5 +22,9 @@ swap:
   'Yes, cancel': 'Cancel'
   'Yes, disable': 'Disable'
   'Yes, disconnect': 'Disconnect'
+  'Yes, revoke access': 'Revoke access'
+  'Yes, change tenancy': 'Change tenancy'
+  'Yes, enable': 'Enable'
+  'Yes, I agree': 'Agree'
   'Yes, proceed': 'Proceed'
   'Yes, continue': 'Continue'
