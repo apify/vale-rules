@@ -1,0 +1,14 @@
+extends: existence
+level: suggestion
+message: "Ambiguous numeric date: '%s'. Write the month in prose, or use YYYY-MM-DD in Console."
+# Leaves four-digit-year ISO dates such as YYYY-MM-DD outside the patterns.
+scope: text & ~frontmatter & ~code & ~link & ~alt
+nonword: true
+exceptions:
+  - 'https?://\S+'
+  # A date followed by its written equivalent is an explanation, not a date to edit.
+  - '\b\d{1,2}\.\d{1,2}\.\s+is\s+[A-Z][a-z]+\s+\d{1,2}\b'
+tokens:
+  - '\b\d{1,2}/\d{1,2}/\d{2,4}\b'
+  - '\b\d{1,2}-\d{1,2}-\d{2,4}\b'
+  - '\b\d{1,2}\.\d{1,2}\.(?=\s|$)'

@@ -1,6 +1,8 @@
 
 extends: existence
 level: suggestion
+scope: raw
+nonword: true
 message: "Single-item introducer: '%s': not a list, so remove 'like'/'such as' and use parentheses instead. Example: costs, like compute units => costs (compute units)."
 ignorecase: true
 

@@ -1,7 +1,8 @@
-# Any audience. The style guide writes times as "5 pm", "5 PM" or "11:30 AM":
-# a space before am or pm, and no periods.
+# General prose uses lowercase am/pm; docs.apify.com uses uppercase AM/PM.
+# This rule accepts both because it can't infer the audience. Both use a space
+# before am/pm and no periods.
 extends: existence
-message: "Time format: '%s'. Put a space before am or pm, and no periods: '5 pm' or '11:30 AM'."
+message: "Time format: '%s'. Put a space before am or pm, and no periods: '5 pm' or '11:30 pm'. Docs may use uppercase AM/PM."
 level: warning
 nonword: true
 tokens:

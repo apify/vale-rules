@@ -1,0 +1,19 @@
+# Verify concrete completion times against product behavior before publication.
+extends: existence
+level: suggestion
+scope: text & ~frontmatter & ~code
+ignorecase: true
+message: "Numeric time promise: '%s'. Verify the duration against system behavior; if it is unverified, use an honest range or omit it."
+
+exceptions:
+  # Retry timing tells the reader when to act, not when an operation completes.
+  - 'try again in \d'
+  # A wait duration can be an enforced rate limit or prerequisite.
+  - 'wait (?:at least )?\d+\s*(?:seconds?|minutes?|hours?)'
+  # Retention windows and billing cycles are rules, not completion promises.
+  - '(?:deleted?|removed?|expires?|purged?|kept)\s+(?:after|for|in)\s+\d+\s*(?:days?|hours?|minutes?)'
+  - '(?:every|per|each)\s+\d+\s*(?:seconds?|minutes?|hours?|days?|months?)'
+
+tokens:
+  - '\b(?:within|up to)\s+\d+\s*(?:seconds?|minutes?|hours?)\b'
+  - '\btakes?\s+(?:up to\s+)?\d+\s*(?:seconds?|minutes?|hours?)\b'

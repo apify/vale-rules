@@ -30,11 +30,11 @@ swap:
   'You need to build the Actor first\.': 'Build the Actor first.'
   'Apify will not build your Actor automatically\. You have to trigger new build in UI, CLI or in API\.': "Apify won't build your Actor automatically. Trigger a new build in the UI, CLI, or API."
   'Apify won''t build your Actor automatically\. You have to trigger new build in UI, CLI or in API\.': "Apify won't build your Actor automatically. Trigger a new build in the UI, CLI, or API."
-  'To use this Actor, you have to pay a monthly rental fee to the developer\. The rent is subtracted from your prepaid usage every month after the free trial period\.': "To use this Actor, you pay a monthly rental fee. It's subtracted from your prepaid usage every month after the free trial period."
-  'To use this Actor, you have to pay a monthly rental fee to the developer\. The rent is subtracted from your prepaid usage every month\.': "To use this Actor, you pay a monthly rental fee. It's subtracted from your prepaid usage every month."
-  'To rent this Actor you have to first subscribe to a paid Apify plan\. Please upgrade your plan to continue\.': 'Renting this Actor requires a paid Apify plan. Upgrade your plan to continue.'
-  'To rent this Actor you have to first subscribe to a paid Apify plan\. Upgrade your plan to continue\.': 'Renting this Actor requires a paid Apify plan. Upgrade your plan to continue.'
-  'To start this run you need to rent the Actor\.': 'Rent the Actor to start this run.'
+  'To use this Actor, you have to pay a monthly rental fee to the developer\. The rent is subtracted from your prepaid usage every month after the free trial period\.': "To use this Actor, you pay a monthly fee to the developer. The fee is subtracted from your prepaid usage each month after the free trial."
+  'To use this Actor, you have to pay a monthly rental fee to the developer\. The rent is subtracted from your prepaid usage every month\.': "To use this Actor, you pay a monthly fee to the developer. The fee is subtracted from your prepaid usage each month."
+  'To rent this Actor you have to first subscribe to a paid Apify plan\. Please upgrade your plan to continue\.': 'Using this Actor requires a paid Apify plan. Upgrade your plan to continue.'
+  'To rent this Actor you have to first subscribe to a paid Apify plan\. Upgrade your plan to continue\.': 'Using this Actor requires a paid Apify plan. Upgrade your plan to continue.'
+  'To start this run you need to rent the Actor\.': 'Subscribe to the Actor to start this run.'
   'Note that everything will be started at the same time\.': 'All items start at the same time.'
   'Note that some builds were already deleted and they are not shown here\.': "Some older builds were deleted and aren't shown here."
 

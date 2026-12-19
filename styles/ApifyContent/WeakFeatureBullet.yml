@@ -1,6 +1,7 @@
 extends: existence
 message: "Feature bullet starts with weak subject '%s'. Lead with the action: 'Extract...' not 'This extracts...'"
 level: suggestion
-scope: sentence
+scope: raw
+nonword: true
 tokens:
   - '^\*\*[^*]+\*\*:?\s+(?:This|It|The tool|The Actor|You can use)'

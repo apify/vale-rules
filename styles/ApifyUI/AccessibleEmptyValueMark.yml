@@ -1,0 +1,6 @@
+extends: existence
+level: suggestion
+message: "At the render site, if this dash has no accessible equivalent, add screen-reader text such as 'No value' or the specific reason, and hide the visual dash from assistive technology."
+scope: empty_value_mark
+tokens:
+  - '—'

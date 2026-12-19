@@ -5,4 +5,5 @@ message: "Redundant: '%s': 'such as' already implies the list is non-exhaustive.
 ignorecase: true
 
 tokens:
-  - 'such as\b[^.]{0,80}\betc\.?'
+  # Allow periods inside dotted names such as Node.js, but not a sentence-ending period.
+  - 'such as\b(?:(?:\.[A-Za-z0-9])|[^.]){0,80}\betc\.?'

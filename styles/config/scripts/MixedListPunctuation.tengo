@@ -1,0 +1,112 @@
+text := import("text")
+matches := []
+lines := text.split(scope, "\n")
+inside_fence := false
+offset := 0
+active := false
+item_text := ""
+item_indent := 0
+item_begin := 0
+last_style := {}
+reported := {}
+item_pattern := "^([ ]{0,3})(?:[-*+]|[0-9]+[.)])[ \t]+(.*)$"
+
+style_of := func(value) {
+    tail := text.trim_space(value)
+    tail = text.re_replace("[*_]+$", tail, "")
+    if text.re_match("[.!?][\"'”’)]*$", tail) {
+        return "sentence"
+    }
+    return "fragment"
+}
+
+for i, line in lines {
+    trimmed := text.trim_space(line)
+    fence := text.has_prefix(trimmed, "\x60\x60\x60") || text.has_prefix(trimmed, "~~~")
+    if fence {
+        if active {
+            style := style_of(item_text)
+            key := string(item_indent)
+            if !is_undefined(last_style[key]) && last_style[key] != style && is_undefined(reported[key]) {
+                matches = append(matches, {begin: item_begin, end: item_begin + 1})
+                reported[key] = true
+            }
+            last_style[key] = style
+            active = false
+            item_text = ""
+        }
+        last_style = {}
+        reported = {}
+        inside_fence = !inside_fence
+        offset += len(line) + 1
+        continue
+    }
+    if inside_fence {
+        offset += len(line) + 1
+        continue
+    }
+
+    if text.re_match(item_pattern, line) {
+        item := text.re_find(item_pattern, line, 1)
+        if active {
+            style := style_of(item_text)
+            key := string(item_indent)
+            if !is_undefined(last_style[key]) && last_style[key] != style && is_undefined(reported[key]) {
+                matches = append(matches, {begin: item_begin, end: item_begin + 1})
+                reported[key] = true
+            }
+            last_style[key] = style
+        }
+        item_indent = len(item[0][1].text)
+        item_begin = offset + item[0][0].begin
+        item_text = item[0][2].text
+        active = true
+    } else if trimmed == "" {
+        if active {
+            style := style_of(item_text)
+            key := string(item_indent)
+            if !is_undefined(last_style[key]) && last_style[key] != style && is_undefined(reported[key]) {
+                matches = append(matches, {begin: item_begin, end: item_begin + 1})
+                reported[key] = true
+            }
+            last_style[key] = style
+            active = false
+            item_text = ""
+        }
+        keep_list := false
+        if i + 1 < len(lines) {
+            keep_list = text.re_match(item_pattern, lines[i + 1])
+        }
+        if !keep_list {
+            last_style = {}
+            reported = {}
+        }
+    } else if active && text.re_match("^(?: {2,}|\t+)", line) {
+        item_text += " " + trimmed
+    } else {
+        if active {
+            style := style_of(item_text)
+            key := string(item_indent)
+            if !is_undefined(last_style[key]) && last_style[key] != style && is_undefined(reported[key]) {
+                matches = append(matches, {begin: item_begin, end: item_begin + 1})
+                reported[key] = true
+            }
+            last_style[key] = style
+            active = false
+            item_text = ""
+        }
+        last_style = {}
+        reported = {}
+    }
+    offset += len(line) + 1
+}
+
+if active {
+    style := style_of(item_text)
+    key := string(item_indent)
+    if !is_undefined(last_style[key]) && last_style[key] != style && is_undefined(reported[key]) {
+        matches = append(matches, {begin: item_begin, end: item_begin + 1})
+        reported[key] = true
+    }
+    last_style[key] = style
+}

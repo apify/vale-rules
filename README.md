@@ -8,10 +8,10 @@ guide. All rules ship in one package. Each team selects the styles it needs in
 
 | Style | Rules | Intended scope |
 |---|---:|---|
-| `Apify` | 99 | Shared brand, terminology, US English, accessibility, grammar, punctuation, and voice |
+| `Apify` | 128 | Shared brand, terminology, US English, accessibility, grammar, punctuation, readability, sentence length, and voice |
 | `ApifyDocs` | 12 | Documentation conventions: generated H1s, titled admonitions, heading form, and factual language |
-| `ApifyUI` | 83 | Console and product microcopy: controls, errors, dialogs, empty states, notifications, and recovery paths |
-| `ApifyContent` | 56 | Blog, marketing, Store, and Actor editorial copy: positioning, claims, feature language, and content structure |
+| `ApifyUI` | 89 | Console and product microcopy: controls, errors, dialogs, sentence length, empty states, notifications, and recovery paths |
+| `ApifyContent` | 60 | Blog, marketing, Store, and Actor editorial copy: positioning, claims, feature language, and content structure |
 
 Each rule exists in exactly one style. Team configurations compose the shared
 `Apify` style with an audience style, so common rules remain single-sourced.
@@ -148,6 +148,22 @@ For JSON, TypeScript, or TSX, use a Vale View or an extraction step to isolate
 user-facing strings. Do not map the entire source-code format to Markdown. Vale
 would also lint keys and implementation code.
 
+To check standalone em-dash empty-value markers in TSX, the package includes a
+View and a suggestion that asks authors to provide accessible text where the
+marker is rendered. Add this to the consumer configuration:
+
+```ini
+Grammars = tsx
+
+[*.tsx]
+BasedOnStyles = ApifyUI
+View = ApifyUIEmptyValue
+```
+
+This source-code View requires Vale 3.30 or later. It flags the marker for
+review; it does not verify the rendered accessibility tree. Run `vale sync` to
+install the TSX grammar.
+
 ### Blog, marketing, Store, and Actor content
 
 ```ini
@@ -237,17 +253,14 @@ Run the test suites from the repository root with Vale 3.24.0 or later and
 Node.js 18 or later:
 
 ```bash
-vale --no-global --config=tests/.vale.ini test tests/rules.test.yml
-for audience in docs ui content; do
-  vale --no-global --config="tests/audiences/$audience/.vale.ini" test "tests/audiences/$audience/scope.test.yml"
-done
-node --test tests/compatibility.test.mjs tests/actions.test.mjs tests/package.test.mjs
+node tools/test.mjs
 ```
 
-The native Vale suites check diagnostics, false positives, and audience scopes.
-The Node suites check compatibility, replacement actions, and package installation
-using the same rule sources. Package tests also require `bash`, `zip`, and `unzip`.
-See [Validation](./CONTRIBUTING.md#validation) for how to add tests and validate
+Native cases verify diagnostics and false positives across the audience scopes.
+Node tests check compatibility, replacements, and package installation.
+
+Package tests require `bash`, `zip`, and `unzip`. See
+[Validation](./CONTRIBUTING.md#validation) for how to add tests and validate
 changes in consumer repositories.
 
 ## License

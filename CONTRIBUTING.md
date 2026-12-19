@@ -113,14 +113,14 @@ Node.js 18 or later. The package integration test also needs `bash`, `zip`, and
 `unzip`. No npm dependencies are required:
 
 ```bash
-node tools/build-generic-terms.mjs --check
-vale --no-global --config=tests/.vale.ini test tests/rules.test.yml
-for audience in docs ui content; do
-  vale --no-global --config="tests/audiences/$audience/.vale.ini" test "tests/audiences/$audience/scope.test.yml"
-done
-node --test tests/compatibility.test.mjs tests/actions.test.mjs tests/package.test.mjs tests/consumer-overrides.test.mjs
-node tools/report-test-coverage.mjs
+node tools/test.mjs
 ```
+
+The runner checks generated terms, native rule and audience cases, Node
+integration, and rule coverage.
+
+Native tests need Vale `3.24.0` or later. The matrix also runs the Node suite
+with Vale `3.22.0` and skips native suites there.
 
 The native Vale suite checks exact diagnostic output, including false positives,
 alert counts, messages, and locations. Rule cases run in isolation; project cases
@@ -178,12 +178,13 @@ metadata files with their sources, and lints with the installed package. It does
 not contact GitHub or publish anything. A sandbox that prohibits local listening
 sockets needs permission to run this test.
 
-Dedicated positive and valid-text cases cover only some rules. Run
-`node tools/report-test-coverage.mjs` for the current totals. The coverage
-report requires both kinds for every tested rule and counts the rules that lack
-them. It is not a complete rule-coverage claim. Consumer Views, JSON or
-TypeScript extraction, and real consumer repository corpora still need their
-own integration tests.
+Dedicated positive and valid-text cases cover all 287 style rules. Run
+`node tools/report-test-coverage.mjs` for the current totals. Vale's native
+fixtures cover 286 rules; `ApifyUI.HTMLEntities` uses a supplemental source-code
+test because Vale's JavaScript format reads comments rather than string literals.
+This case checks the rule's swap table against JavaScript strings outside Vale's
+markup parser. Consumer Views, JSON or TypeScript extraction, and real consumer
+repository corpora still need their own integration tests.
 
 Validate changes in each affected consumer repository, starting with
 `apify-docs`:

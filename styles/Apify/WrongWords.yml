@@ -10,6 +10,9 @@ swap:
   '\bthee\b': the
   '\bmorn\b': more
   '\bwithing\b': within
+  # The style guide closes these un- verbs; keep the check specific so valid
+  # hyphenated forms used to prevent ambiguity remain untouched.
+  '\bun-(publish|deprecate)\b': 'un$1'
 
   # Confused pairs.
   # A following comparison anchors "than"; "The service was faster then"

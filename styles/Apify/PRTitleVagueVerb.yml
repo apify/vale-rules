@@ -1,0 +1,7 @@
+extends: existence
+message: "Vague PR title verb. Name the concrete change instead."
+level: suggestion
+scope: raw
+ignorecase: true
+tokens:
+  - '\A(?:feat|fix|docs|chore|ci|refactor)(?:\([^)]+\))?!?:[^\n]*\bimprov(?:e|es|ed|ing)\b'

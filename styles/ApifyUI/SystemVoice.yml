@@ -4,6 +4,12 @@ level: suggestion
 message: "System voice: '%s' instead of '%s': sounds like a system, not a person."
 ignorecase: true
 
+exceptions:
+  # "Showing the first {shown} of {size}" - partial-view status line. "Showing" is what
+  # tells the user the view is truncated; "The first {shown} of {size}" drops that.
+  # Trailing space included so Vale's containment check also applies.
+  - "[Ss]howing the (?:first|last) "
+
 swap:
   'the following (\w+)': 'these $1'
   'The following (\w+)': 'These $1'

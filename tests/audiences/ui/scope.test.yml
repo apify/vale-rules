@@ -52,5 +52,122 @@
     "format": "txt",
     "input": "Request failed. Upgrade your plan.",
     "absent": "ApifyUI.MissingRecoveryPath"
+  },
+  {
+    "name": "UI uses shared and shorter sentence-length rules",
+    "format": "txt",
+    "input": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a.",
+    "contains": [
+      "Apify.SentenceLength",
+      "ApifyUI.SentenceLength"
+    ]
+  },
+  {
+    "name": "UI uses the shared comma-splice rule",
+    "format": "txt",
+    "input": "The task failed, it stopped processing.",
+    "contains": "Apify.CommaSplice"
+  },
+  {
+    "name": "UI uses shared acronym first-use review",
+    "format": "txt",
+    "input": "RQ stores requests.",
+    "contains": "Apify.AcronymFirstUse"
+  },
+  {
+    "name": "UI uses shared user-first framing review",
+    "format": "txt",
+    "input": "We let you run Actors on a schedule.",
+    "contains": "Apify.SubjectCenteringWe"
+  },
+  {
+    "name": "UI flags limit messages without a next step",
+    "format": "txt",
+    "input": "You've reached the daily limit.",
+    "contains": "ApifyUI.LimitWithoutNextStep"
+  },
+  {
+    "name": "UI reviews concrete completion-time promises",
+    "format": "txt",
+    "input": "The change will appear within 1 hour.",
+    "contains": "Apify.NumericTimePromise"
+  },
+  {
+    "name": "UI flags generic mailto link labels",
+    "format": "html",
+    "input": "<a href=\"mailto:help@example.com\">Contact support</a>",
+    "contains": "Apify.HiddenEmailAddress"
+  },
+  {
+    "name": "UI reviews large numbers in prose",
+    "format": "txt",
+    "input": "The run processed 1,500,000 records.",
+    "contains": "Apify.LargeNumberAbbreviation"
+  },
+  {
+    "name": "UI flags a list with a dotted product name",
+    "format": "txt",
+    "input": "Use Node.js, Python and JavaScript.",
+    "contains": "Apify.DottedSerialComma"
+  },
+  {
+    "name": "UI reviews one-on-one meeting terminology",
+    "format": "txt",
+    "input": "Book a one-on-one with your manager.",
+    "contains": "Apify.OneOnOneUsage"
+  },
+  {
+    "name": "ui enables shared DateFormat check",
+    "format": "md",
+    "input": "Launch on August 5th, 2024.",
+    "contains": "Apify.DateFormat"
+  },
+  {
+    "name": "ui enables shared SentenceCaseLists check",
+    "format": "md",
+    "input": "- Configure The proxy settings page.",
+    "contains": "Apify.SentenceCaseLists"
+  },
+  {
+    "name": "ui enables shared UiElementFormatting check",
+    "format": "md",
+    "input": "Click the Save button.",
+    "contains": "Apify.UiElementFormatting"
+  },
+  {
+    "name": "ui enables shared ItalicUiLabel check",
+    "format": "md",
+    "input": "Click *Save* button.",
+    "contains": "Apify.ItalicUiLabel"
+  },
+  {
+    "name": "ui enables shared CodeFormatting check",
+    "format": "md",
+    "input": "Set maxRequestRetries to 5.",
+    "contains": "Apify.CodeFormatting"
+  },
+  {
+    "name": "ui enables shared MixedListPunctuation check",
+    "format": "md",
+    "input": "- Profile data.\n- Follower counts",
+    "contains": "Apify.MixedListPunctuation"
+  },
+  {
+    "name": "ui does not enable editorial first-person review",
+    "format": "md",
+    "input": "I use some of our Actors.",
+    "absent": "ApifyContent.FirstPersonVoice"
+  },
+  {
+    "name": "ui enables shared SentenceCaseText check",
+    "format": "md",
+    "input": "Store And Manage Data In The Cloud.",
+    "contains": "Apify.SentenceCaseText"
+  },
+  {
+    "name": "ui enables shared SuchAsComma check",
+    "format": "md",
+    "input": "I like Actors such as, Web Scraper and Instagram Scraper.",
+    "contains": "Apify.SuchAsComma"
   }
 ]

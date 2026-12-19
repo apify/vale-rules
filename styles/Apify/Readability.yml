@@ -1,19 +1,17 @@
-# Readability — flags content that's too complex for its audience.
+# Readability — flags content that may be too complex for its audience.
 #
-# Uses the Automated Readability Index (ARI), which correlates with
-# US grade level. A score of 8 means an 8th-grader should understand it.
-#
-# Thresholds:
-#   UI microcopy: aim for ≤ 8 (clear to most adults)
-#   Docs/README: aim for ≤ 10 (technical but accessible)
-#   Internal/admin: no limit (audience is engineers)
+# Uses the Automated Readability Index (ARI), a rough estimate based on
+# average word and sentence length. The shared baseline flags scores above 10;
+# the guide's target for user-facing copy is 8 or below. Treat either score as
+# a review signal, not a rewrite target; preserve precise terms and detail.
 #
 # ARI formula: 4.71 * (chars/words) + 0.5 * (words/sentences) - 21.43
 #
-# This fires at document/page level for .md files, or per-string when
-# Vale processes .ts files through a tree-sitter View.
+# This is a document-level signal, not a word-by-word score or a rewrite target.
+# Use Apify.SentenceLength to locate long sentences. Keep technical terms when
+# a simpler word would change their meaning.
 extends: metric
-message: "Readability: ARI score is %s (aim for 8 or below for user-facing copy)."
+message: "Readability: ARI score is %s. Review long sentences and complex wording; keep technical terms readers need."
 level: suggestion
 
 formula: |

@@ -1,11 +1,11 @@
 extends: existence
 level: warning
 message: "Don't start a sentence with '%s': use 'For example' or 'That is' instead."
-ignorecase: false
+ignorecase: true
 nonword: true
-scope: sentence
+scope: paragraph
 tokens:
-  - 'E\.g\. '
-  - '\. E\.g\.'
-  - 'I\.e\. '
-  - '\. I\.e\.'
+  - '^E\.g\.,?[ \t]'
+  - '^I\.e\.,?[ \t]'
+  - '(?<=[.!?] )E\.g\.,?[ \t]'
+  - '(?<=[.!?] )I\.e\.,?[ \t]'

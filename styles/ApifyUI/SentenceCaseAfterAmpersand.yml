@@ -1,0 +1,17 @@
+extends: existence
+level: suggestion
+message: "Possible title case after an ampersand: '%s'. Use sentence case unless the capitalized word is a proper noun or an official title."
+# Check the sentence-case convention for labels that use an ampersand.
+# This is a suggestion because Vale can't reliably distinguish a common noun
+# from a new brand or product name.
+scope: text & ~frontmatter & ~heading & ~code & ~link & ~alt
+nonword: true
+
+exceptions:
+  # Canonical proper-name and legal-title examples from the style guide.
+  - '\bTasks & Actors\b'
+  - '\bTerms & Conditions\b'
+  - '\bPython & Node\.js\b'
+
+tokens:
+  - '&[ \t]+[A-Z][a-z]+(?:-[A-Z][a-z]+)*\b'

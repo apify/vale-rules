@@ -1,0 +1,5 @@
+extends: script
+level: suggestion
+message: "Use end punctuation consistently within each list. Use periods on full sentences and no end punctuation on fragments."
+scope: raw
+script: MixedListPunctuation.tengo

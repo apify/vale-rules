@@ -1,0 +1,7 @@
+extends: existence
+level: suggestion
+message: "Possible title case in list item: '%s'. Use sentence case unless this is a proper name."
+scope: list
+ignorecase: false
+tokens:
+  - '(?<=\s)(?:A|An|And|As|At|But|By|For|From|In|Into|Of|On|Or|The|To|With|Your|Our|Is|Are|Can|Could|Do|Does|Will|What|How|When|Where|Which|Who|Why|Getting|Started|Using|Building|Creating|Configuring|Managing|Installing|Running|Up)\b'
