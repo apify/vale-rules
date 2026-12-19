@@ -1,6 +1,6 @@
 extends: substitution
 level: suggestion
-message: "Use direct address: '%s' instead of '%s'."
+message: "Use 'you' if this refers to the reader. Keep third person if it refers to someone else."
 ignorecase: true
 
 exceptions:

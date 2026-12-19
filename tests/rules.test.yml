@@ -8033,7 +8033,7 @@
     "name": "Microcopy 4: flag distant third-person instructions",
     "format": "md",
     "input": "Users can run Actors from the Console.",
-    "want": "1:1:ApifyUI.ThirdPersonShift:Use direct address: 'You can ' instead of 'Users can '.\n",
+    "want": "1:1:ApifyUI.ThirdPersonShift:Use 'you' if this refers to the reader. Keep third person if it refers to someone else.\n",
     "rule": "../styles/ApifyUI/ThirdPersonShift.yml"
   },
   {
@@ -10199,5 +10199,12 @@
     "input": "The author says “It was ‘the clearest option,’ by far.” The literal is `‘the clearest option’`.",
     "want": "",
     "rule": "../styles/ApifyContent/USQuoteMarks.yml"
+  },
+  {
+    "name": "ThirdPersonShift: ask reviewers to check the audience of standalone admin copy",
+    "format": "md",
+    "input": "Users can try connecting again.",
+    "want": "1:1:ApifyUI.ThirdPersonShift:Use 'you' if this refers to the reader. Keep third person if it refers to someone else.\n",
+    "rule": "../styles/ApifyUI/ThirdPersonShift.yml"
   }
 ]
