@@ -2197,6 +2197,83 @@
     "rule": "../styles/ApifyUI/ButtonNarration.yml"
   },
   {
+    "name": "ButtonNarration: allow a concise action label",
+    "format": "md",
+    "input": "Authorize Actor",
+    "want": "",
+    "rule": "../styles/ApifyUI/ButtonNarration.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: suggest when the named entity is distant",
+    "format": "md",
+    "input": "The Actor is publicly visible and anyone can run it.",
+    "want": "1:5:ApifyUI.AmbiguousFinalIt:Check whether the final 'it' clearly refers to the earlier product entity. Name the entity closer to the action if readers may need to backtrack.\n",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a short purpose phrase",
+    "format": "md",
+    "input": "Build the Actor first to run it.",
+    "want": "1:11:ApifyUI.AmbiguousFinalIt:Check whether the final 'it' clearly refers to the earlier product entity. Name the entity closer to the action if readers may need to backtrack.\n",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a short entity-to-action gap",
+    "format": "md",
+    "input": "Build the Actor to run it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a clear entity-first clause",
+    "format": "md",
+    "input": "Before you run the Actor, check that you trust it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a clear referent in a separate sentence",
+    "format": "md",
+    "input": "The Actor was created by its owner. Before running it, check the input.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a clear direct referent",
+    "format": "md",
+    "input": "The Actor has a tag. Run it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: don't flag distance without a competing noun phrase",
+    "format": "md",
+    "input": "Make sure you trust the Actor before running it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: recognize an unlisted action verb",
+    "format": "md",
+    "input": "The webhook is ready for administrators to frobnicate it.",
+    "want": "1:5:ApifyUI.AmbiguousFinalIt:Check whether the final 'it' clearly refers to the earlier product entity. Name the entity closer to the action if readers may need to backtrack.\n",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: ignore a prepositional ending",
+    "format": "md",
+    "input": "The Actor is listed in the menu for users to work with it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: ignore a different prepositional ending",
+    "format": "md",
+    "input": "The Actor remains a requirement for features that depend on it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
     "name": "ButtonNarration: retain a complete Select GitHub instruction",
     "format": "md",
     "input": "Apify wasn't authorized to access GitHub. Select GitHub again to retry.",
