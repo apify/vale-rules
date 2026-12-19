@@ -9,30 +9,30 @@
     "name": "Actor README bans an em dash",
     "format": "md",
     "input": "The run failed — check the log.",
-    "contains": "ApifyActorReadme.EmDash"
+    "contains": "ApifyActorReadme.ActorReadmeEmDash"
   },
   {
     "name": "Actor README flags a paired aside",
     "format": "md",
     "input": "The export formats — JSON and CSV — work on all plans.",
-    "contains": "ApifyActorReadme.EmDash"
+    "contains": "ApifyActorReadme.ActorReadmeEmDash"
   },
   {
     "name": "Actor README leaves inline code examples alone",
     "format": "md",
     "input": "Use `value — empty` as a syntax example.",
-    "absent": "ApifyActorReadme.EmDash"
+    "absent": "ApifyActorReadme.ActorReadmeEmDash"
   },
   {
     "name": "Actor README leaves fenced code examples alone",
     "format": "md",
     "input": "```text\nvalue — empty\n```",
-    "absent": "ApifyActorReadme.EmDash"
+    "absent": "ApifyActorReadme.ActorReadmeEmDash"
   },
   {
     "name": "Actor README flags a lone em dash glyph",
     "format": "md",
     "input": "—",
-    "contains": "ApifyActorReadme.EmDash"
+    "contains": "ApifyActorReadme.ActorReadmeEmDash"
   }
 ]

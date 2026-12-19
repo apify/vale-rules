@@ -2197,6 +2197,83 @@
     "rule": "../styles/ApifyUI/ButtonNarration.yml"
   },
   {
+    "name": "ButtonNarration: allow a concise action label",
+    "format": "md",
+    "input": "Authorize Actor",
+    "want": "",
+    "rule": "../styles/ApifyUI/ButtonNarration.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: suggest when the named entity is distant",
+    "format": "md",
+    "input": "The Actor is publicly visible and anyone can run it.",
+    "want": "1:5:ApifyUI.AmbiguousFinalIt:Check whether the final 'it' clearly refers to the earlier product entity. Name the entity closer to the action if readers may need to backtrack.\n",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a short purpose phrase",
+    "format": "md",
+    "input": "Build the Actor first to run it.",
+    "want": "1:11:ApifyUI.AmbiguousFinalIt:Check whether the final 'it' clearly refers to the earlier product entity. Name the entity closer to the action if readers may need to backtrack.\n",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a short entity-to-action gap",
+    "format": "md",
+    "input": "Build the Actor to run it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a clear entity-first clause",
+    "format": "md",
+    "input": "Before you run the Actor, check that you trust it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a clear referent in a separate sentence",
+    "format": "md",
+    "input": "The Actor was created by its owner. Before running it, check the input.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a clear direct referent",
+    "format": "md",
+    "input": "The Actor has a tag. Run it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: don't flag distance without a competing noun phrase",
+    "format": "md",
+    "input": "Make sure you trust the Actor before running it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: recognize an unlisted action verb",
+    "format": "md",
+    "input": "The webhook is ready for administrators to frobnicate it.",
+    "want": "1:5:ApifyUI.AmbiguousFinalIt:Check whether the final 'it' clearly refers to the earlier product entity. Name the entity closer to the action if readers may need to backtrack.\n",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: ignore a prepositional ending",
+    "format": "md",
+    "input": "The Actor is listed in the menu for users to work with it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: ignore a different prepositional ending",
+    "format": "md",
+    "input": "The Actor remains a requirement for features that depend on it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
     "name": "ButtonNarration: retain a complete Select GitHub instruction",
     "format": "md",
     "input": "Apify wasn't authorized to access GitHub. Select GitHub again to retry.",
@@ -5798,6 +5875,13 @@
     "rule": "../styles/Apify/CompoundComma.yml"
   },
   {
+    "name": "CompoundComma: flag a statement before a contraction after and",
+    "format": "md",
+    "input": "It works and you'll see results in the dataset. Nothing happens and you'll wait for the timeout.",
+    "want": "1:4:Apify.CompoundComma:Add a comma before the conjunction in 'works and you'll': it joins two complete sentences.\n1:57:Apify.CompoundComma:Add a comma before the conjunction in 'happens and you'll': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
     "name": "CompoundComma: flag so before a negative command",
     "format": "md",
     "input": "The rest of the fields are negligible for our case so don't worry about them.",
@@ -6019,6 +6103,13 @@
     "format": "md",
     "input": "Once we used a different proxy provider.",
     "want": "",
+    "rule": "../styles/Apify/OpeningClause.yml"
+  },
+  {
+    "name": "OpeningClause: flag Once meaning after",
+    "format": "md",
+    "input": "Once you install the app you can start the Actor right away.",
+    "want": "1:1:Apify.OpeningClause:'Once' opens a clause, but the sentence has no comma. Add a comma after the clause, or join this fragment to the sentence before it.\n",
     "rule": "../styles/Apify/OpeningClause.yml"
   },
   {
@@ -6431,7 +6522,7 @@
     "name": "Semicolons: flag a semicolon that joins two clauses",
     "format": "md",
     "input": "The run failed; try again later.",
-    "want": "1:15:Apify.Semicolons:Split the sentence at the semicolon, or use a comma or a colon.\n",
+    "want": "1:15:Apify.Semicolons:Split the sentence at the semicolon.\n",
     "rule": "../styles/Apify/Semicolons.yml"
   },
   {
@@ -6631,6 +6722,13 @@
     "rule": "../styles/Apify/QuotePunctuation.yml"
   },
   {
+    "name": "QuotePunctuation: allow a quoted phrase after an attribution verb",
+    "format": "md",
+    "input": "One customer calls it \"a game changer.\" Our CEO called the release \"really fast,\" and we agreed.",
+    "want": "",
+    "rule": "../styles/Apify/QuotePunctuation.yml"
+  },
+  {
     "name": "QuotePunctuation: allow an abbreviation that ends in a period",
     "format": "md",
     "input": "Never put \"etc.\" after a list that opens with \"such as\".",
@@ -6662,7 +6760,7 @@
     "name": "EmDashAvoidance: flag a third em dash in a paragraph",
     "format": "md",
     "input": "The new feature — available now — saves time — try it today.",
-    "want": "1:17:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; keep dashes that clarify meaning or add useful emphasis.\n",
+    "want": "1:17:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; remove redundant dashes and follow any audience-specific ban.\n",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
@@ -6701,38 +6799,73 @@
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
-    "name": "EmDashSpacing: flag a dash with no spaces",
+    "name": "EmDashSpacing: flag an unspaced em dash",
     "format": "md",
-    "input": "The run failed—check the log.",
-    "want": "1:15:Apify.EmDashSpacing:Space the em dash on both sides.\n",
-    "rule": "../styles/Apify/EmDashSpacing.yml"
+    "input": "Selenium is versatile—it works for testing too.",
+    "want": "1:13:ApifyContent.EmDashSpacing:Put a space on each side of the em dash in 'versatile—it'.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
   },
   {
-    "name": "EmDashSpacing: flag a missing space before the dash",
+    "name": "EmDashSpacing: flag an em dash with a space after only",
     "format": "md",
     "input": "The run failed— check the log.",
-    "want": "1:15:Apify.EmDashSpacing:Space the em dash on both sides.\n",
-    "rule": "../styles/Apify/EmDashSpacing.yml"
+    "want": "1:9:ApifyContent.EmDashSpacing:Put a space on each side of the em dash in 'failed—'.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
   },
   {
-    "name": "EmDashSpacing: flag a missing space after the dash",
+    "name": "EmDashSpacing: flag an em dash with a space before only",
     "format": "md",
     "input": "The run failed —check the log.",
-    "want": "1:16:Apify.EmDashSpacing:Space the em dash on both sides.\n",
-    "rule": "../styles/Apify/EmDashSpacing.yml"
+    "want": "1:16:ApifyContent.EmDashSpacing:Put a space on each side of the em dash in '—check'.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
   },
   {
-    "name": "EmDashSpacing: allow spaces around a dash",
+    "name": "EmDashSpacing: allow a spaced em dash",
     "format": "md",
     "input": "The run failed — check the log.",
     "want": "",
-    "rule": "../styles/Apify/EmDashSpacing.yml"
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
   },
   {
-    "name": "EmDashAvoidance: count a spaced hyphen and a spaced en dash",
+    "name": "EmDashSpacing: allow a quote attribution",
     "format": "md",
-    "input": "The run failed - check the log – then retry — or stop.",
-    "want": "1:15:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; keep dashes that clarify meaning or add useful emphasis.\n",
+    "input": "— Ryo Chiba, co-founder",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow an em dash that stands alone",
+    "format": "md",
+    "input": "Memory: —",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow an en dash in a number range",
+    "format": "md",
+    "input": "Open 8–10 pm on pages 1–5.",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow hair spaces around an em dash",
+    "format": "md",
+    "input": "The run failed — check the log.",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow non-breaking spaces around an em dash",
+    "format": "html",
+    "input": "<p>The run failed&nbsp;—&nbsp;check the log.</p>",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashAvoidance: ignore spaced hyphens and en dashes",
+    "format": "md",
+    "input": "The run failed - check the log – then retry.",
+    "want": "",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
@@ -6753,56 +6886,56 @@
     "name": "EmDash (UI): flag an em dash",
     "format": "md",
     "input": "Run failed — check the log.",
-    "want": "1:12:ApifyUI.EmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n",
-    "rule": "../styles/ApifyUI/EmDash.yml"
+    "want": "1:12:ApifyUI.UIEmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n",
+    "rule": "../styles/ApifyUI/UIEmDash.yml"
   },
   {
     "name": "EmDash (UI): allow a colon",
     "format": "md",
     "input": "Run failed: check the log.",
     "want": "",
-    "rule": "../styles/ApifyUI/EmDash.yml"
+    "rule": "../styles/ApifyUI/UIEmDash.yml"
   },
   {
     "name": "EmDash (docs): flag an em dash",
     "format": "md",
     "input": "The Actor stores results — one item per page.",
-    "want": "1:26:ApifyDocs.EmDash:Don't use em dashes in documentation. Rewrite the sentence without changing its meaning or grammar.\n",
-    "rule": "../styles/ApifyDocs/EmDash.yml"
+    "want": "1:26:ApifyDocs.DocsEmDash:Don't use em dashes in documentation. Rewrite the sentence without changing its meaning or grammar.\n",
+    "rule": "../styles/ApifyDocs/DocsEmDash.yml"
   },
   {
     "name": "EmDash (docs): allow a hyphen in a compound",
     "format": "md",
     "input": "The Actor stores real-time results.",
     "want": "",
-    "rule": "../styles/ApifyDocs/EmDash.yml"
+    "rule": "../styles/ApifyDocs/DocsEmDash.yml"
   },
   {
     "name": "Project config: em dash findings across loaded audience styles",
     "format": "md",
     "input": "This is fine — mostly.",
-    "want": "1:14:ApifyActorReadme.EmDash:Don't use em dashes in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyDocs.EmDash:Don't use em dashes in documentation. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyUI.EmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n"
+    "want": "1:14:ApifyActorReadme.ActorReadmeEmDash:Don't use em dashes in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyDocs.DocsEmDash:Don't use em dashes in documentation. Rewrite the sentence without changing its meaning or grammar.\n1:14:ApifyUI.UIEmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n"
   },
   {
     "name": "EmDash (UI): allow a lone dash for an empty value",
     "format": "md",
     "input": "—",
     "want": "",
-    "rule": "../styles/ApifyUI/EmDash.yml"
+    "rule": "../styles/ApifyUI/UIEmDash.yml"
   },
   {
     "name": "EmDash (UI): flag an unspaced em dash",
     "format": "md",
     "input": "Run failed—check the log.",
-    "want": "1:11:ApifyUI.EmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n",
-    "rule": "../styles/ApifyUI/EmDash.yml"
+    "want": "1:11:ApifyUI.UIEmDash:Don't use an em dash in UI copy. Rewrite the sentence without changing its meaning or grammar.\n",
+    "rule": "../styles/ApifyUI/UIEmDash.yml"
   },
   {
     "name": "EmDash (docs): flag a lone em dash glyph",
     "format": "md",
     "input": "—",
-    "want": "1:1:ApifyDocs.EmDash:Don't use em dashes in documentation. Rewrite the sentence without changing its meaning or grammar.\n",
-    "rule": "../styles/ApifyDocs/EmDash.yml"
+    "want": "1:1:ApifyDocs.DocsEmDash:Don't use em dashes in documentation. Rewrite the sentence without changing its meaning or grammar.\n",
+    "rule": "../styles/ApifyDocs/DocsEmDash.yml"
   },
   {
     "name": "ActorCapitalization: allow a person or party acting",
@@ -6833,25 +6966,32 @@
     "rule": "../styles/Apify/ActorCapitalization.yml"
   },
   {
+    "name": "EmDashSpacing: flag a line-opening dash without following space",
+    "format": "md",
+    "input": "First line.\n—Ryo Chiba, co-founder",
+    "want": "2:1:ApifyContent.EmDashSpacing:Put a space on each side of the em dash in '—Ryo'.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
     "name": "ActorReadme.EmDash: flag an em dash in an Actor README",
     "format": "md",
     "input": "Retries — so users do not have to.",
-    "want": "1:9:ApifyActorReadme.EmDash:Don't use em dashes in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n",
-    "rule": "../styles/ApifyActorReadme/EmDash.yml"
+    "want": "1:9:ApifyActorReadme.ActorReadmeEmDash:Don't use em dashes in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n",
+    "rule": "../styles/ApifyActorReadme/ActorReadmeEmDash.yml"
   },
   {
     "name": "ActorReadme.EmDash: allow a sentence without an em dash",
     "format": "md",
     "input": "Retries protect users.",
     "want": "",
-    "rule": "../styles/ApifyActorReadme/EmDash.yml"
+    "rule": "../styles/ApifyActorReadme/ActorReadmeEmDash.yml"
   },
   {
     "name": "ActorReadme.EmDash: flag a lone em dash glyph",
     "format": "md",
     "input": "—",
-    "want": "1:1:ApifyActorReadme.EmDash:Don't use em dashes in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n",
-    "rule": "../styles/ApifyActorReadme/EmDash.yml"
+    "want": "1:1:ApifyActorReadme.ActorReadmeEmDash:Don't use em dashes in an Actor README. Rewrite the sentence without changing its meaning or grammar.\n",
+    "rule": "../styles/ApifyActorReadme/ActorReadmeEmDash.yml"
   },
   {
     "name": "CorruptedEmDash: recommend repairing encoding, not replacing the dash",

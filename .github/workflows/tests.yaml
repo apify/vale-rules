@@ -42,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           vale --no-global --config=tests/.vale.ini test tests/rules.test.yml
-          for audience in docs ui content; do
+          for audience in docs ui content actor-readme; do
             vale --no-global --config="tests/audiences/$audience/.vale.ini" test "tests/audiences/$audience/scope.test.yml"
           done
       - name: Consumer compatibility, replacement actions, and release archive

@@ -4,6 +4,7 @@ message: "Button narration: '%s' tells users what a visible button does. The but
 # Flags a verb that narrates a button when a capitalized label follows: "Click Continue".
 # Apify product names such as Actor, Apify, Server URL, and Gmail are objects, not labels.
 # Short, unpunctuated strings such as "Select Git provider" are standalone field labels.
+# Concise action labels such as "Authorize Actor" are fine; this rule targets prose that narrates a visible control.
 # A complete instruction such as "Select GitHub again." remains a finding.
 nonword: true
 tokens:

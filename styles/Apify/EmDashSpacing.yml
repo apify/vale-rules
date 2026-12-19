@@ -1,7 +1,0 @@
-extends: existence
-level: warning
-message: "Space the em dash on both sides."
-link: https://github.com/apify/writing-style-guide/blob/main/grammar-and-mechanics/em-and-en-dashes.md
-nonword: true
-tokens:
-  - '(?<=\S)—|—(?=\S)'

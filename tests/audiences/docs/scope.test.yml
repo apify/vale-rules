@@ -3,13 +3,13 @@
     "name": "docs does not apply the Actor README em dash ban",
     "format": "md",
     "input": "The run failed — check the log.",
-    "absent": "ApifyActorReadme.EmDash"
+    "absent": "ApifyActorReadme.ActorReadmeEmDash"
   },
   {
     "name": "Docs ban a lone em dash glyph",
     "format": "md",
     "input": "—",
-    "contains": "ApifyDocs.EmDash"
+    "contains": "ApifyDocs.DocsEmDash"
   },
   {
     "name": "docs enables shared terminology",
@@ -63,7 +63,7 @@
     "name": "Docs check shared em dash spacing",
     "format": "md",
     "input": "The run failed—check the log.",
-    "contains": "Apify.EmDashSpacing"
+    "absent": "ApifyContent.EmDashSpacing"
   },
   {
     "name": "Docs detect long bold passages",

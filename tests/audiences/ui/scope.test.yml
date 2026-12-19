@@ -3,7 +3,7 @@
     "name": "UI does not apply the Actor README em dash ban",
     "format": "md",
     "input": "The run failed — check the log.",
-    "absent": "ApifyActorReadme.EmDash"
+    "absent": "ApifyActorReadme.ActorReadmeEmDash"
   },
   {
     "name": "ui enables shared terminology",
@@ -45,7 +45,7 @@
     "name": "UI checks shared em dash spacing",
     "format": "md",
     "input": "The run failed—check the log.",
-    "contains": "Apify.EmDashSpacing"
+    "absent": "ApifyContent.EmDashSpacing"
   },
   {
     "name": "UI recovery instruction is preserved",

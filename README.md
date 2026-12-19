@@ -8,10 +8,10 @@ guide. All rules ship in one package. Each team selects the styles it needs in
 
 | Style | Rules | Intended scope |
 |---|---:|---|
-| `Apify` | 104 | Shared brand, terminology, US English, accessibility, grammar, punctuation, and voice |
+| `Apify` | 103 | Shared brand, terminology, US English, accessibility, grammar, punctuation, and voice |
 | `ApifyDocs` | 13 | Documentation conventions: generated H1s, titled admonitions, heading form, and factual language |
-| `ApifyUI` | 85 | Console and product microcopy: controls, errors, dialogs, empty states, notifications, and recovery paths |
-| `ApifyContent` | 56 | Blog, marketing, Store, and Actor editorial copy: positioning, claims, feature language, and content structure |
+| `ApifyUI` | 86 | Console and product microcopy: controls, errors, dialogs, empty states, notifications, and recovery paths |
+| `ApifyContent` | 57 | Blog, marketing, Store, and Actor editorial copy: positioning, claims, feature language, and content structure |
 | `ApifyActorReadme` | 1 | Actor README conventions, including the no-em-dash rule |
 
 Each rule exists in exactly one style. Team configurations compose the shared
@@ -252,7 +252,7 @@ Node.js 18 or later:
 
 ```bash
 vale --no-global --config=tests/.vale.ini test tests/rules.test.yml
-for audience in docs ui content; do
+for audience in docs ui content actor-readme; do
   vale --no-global --config="tests/audiences/$audience/.vale.ini" test "tests/audiences/$audience/scope.test.yml"
 done
 node --test tests/compatibility.test.mjs tests/actions.test.mjs tests/package.test.mjs

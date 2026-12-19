@@ -116,7 +116,7 @@ Node.js 18 or later. The package integration test also needs `bash`, `zip`, and
 ```bash
 node tools/build-generic-terms.mjs --check
 vale --no-global --config=tests/.vale.ini test tests/rules.test.yml
-for audience in docs ui content; do
+for audience in docs ui content actor-readme; do
   vale --no-global --config="tests/audiences/$audience/.vale.ini" test "tests/audiences/$audience/scope.test.yml"
 done
 node --test tests/compatibility.test.mjs tests/actions.test.mjs tests/package.test.mjs tests/consumer-overrides.test.mjs
