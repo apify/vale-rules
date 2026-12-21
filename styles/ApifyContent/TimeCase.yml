@@ -1,0 +1,11 @@
+# Blog, marketing, Store, and Actor copy write times in lowercase: "5 pm".
+# docs.apify.com uses uppercase AM/PM and doesn't load ApifyContent, so this
+# rule stays out of Apify. Apify.TimeFormat checks spacing and periods.
+extends: existence
+message: "Use lowercase am or pm in prose: '%s'."
+level: suggestion
+nonword: true
+ignorecase: false
+scope: text & ~frontmatter & ~code & ~link & ~alt
+tokens:
+  - '(?<![\d.,:-])\b(?:1[0-2]|0?[1-9])(?::[0-5]\d)?[ \t](?:AM|PM)\b'

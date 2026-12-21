@@ -152,5 +152,11 @@
     "format": "md",
     "input": "The author calls it ‘the clearest option’.",
     "contains": "ApifyContent.USQuoteMarks"
+  },
+  {
+    "name": "content enables lowercase time guidance",
+    "format": "md",
+    "input": "The call starts at 5 PM.",
+    "contains": "ApifyContent.TimeCase"
   }
 ]

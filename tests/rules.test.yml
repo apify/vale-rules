@@ -10206,5 +10206,19 @@
     "input": "Users can try connecting again.",
     "want": "1:1:ApifyUI.ThirdPersonShift:Use 'you' if this refers to the reader. Keep third person if it refers to someone else.\n",
     "rule": "../styles/ApifyUI/ThirdPersonShift.yml"
+  },
+  {
+    "name": "TimeCase: flag uppercase AM and PM in content",
+    "format": "md",
+    "input": "The webinar starts at 5 PM and ends at 6:30 PM.",
+    "want": "1:23:ApifyContent.TimeCase:Use lowercase am or pm in prose: '5 PM'.\n1:40:ApifyContent.TimeCase:Use lowercase am or pm in prose: '6:30 PM'.\n",
+    "rule": "../styles/ApifyContent/TimeCase.yml"
+  },
+  {
+    "name": "TimeCase: allow lowercase, 24-hour time, code, and words",
+    "format": "md",
+    "input": "It starts at 5 pm and 11:30 am, runs until 17:00, logs `9 PM`, and the PM team joins.",
+    "want": "",
+    "rule": "../styles/ApifyContent/TimeCase.yml"
   }
 ]
