@@ -1,0 +1,8 @@
+# Shared across Docs, UI, and Content. Treat long sentences as review prompts;
+# don't split conditions or technical explanations just to meet a word count.
+extends: occurrence
+level: suggestion
+message: "Long sentence (%d words). Consider splitting it if it holds more than one idea; keep the conditions and limits readers need."
+scope: sentence & ~heading & ~frontmatter
+token: '[\p{L}\p{N}]+(?:[''’][\p{L}\p{N}]+)*'
+max: 30

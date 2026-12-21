@@ -11,12 +11,13 @@ swap:
   'apify dashboard': Apify Console
   'apify console': Apify Console
   'apify store': Apify Store
-  'the apify console': Apify Console
-  'the apify store': Apify Store
+  # The article is correct when the product name modifies a following noun.
+  'the apify console(?!\s+homepage)': Apify Console
+  'the apify store(?!\s+search results)': Apify Store
   'apify freelancers': Apify freelancers
   'apify platform': Apify platform
   'apify proxy': Apify Proxy
-  'the apify proxy': Apify Proxy
+  'the apify proxy(?!\s+trial)': Apify Proxy
   'apify sdk': Apify SDK
   'apify cli': Apify CLI
   'apify api': Apify API

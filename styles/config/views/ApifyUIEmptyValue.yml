@@ -1,0 +1,10 @@
+engine: tree-sitter
+scopes:
+  - name: empty_value_mark
+    expr: |
+      ((jsx_text) @mark
+        (#match? @mark "^\\s*—\\s*$"))
+      ((string) @mark
+        (#match? @mark "^[\"']—[\"']$"))
+      ((template_string) @mark
+        (#match? @mark "^`—`$"))

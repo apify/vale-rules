@@ -1,0 +1,17 @@
+extends: existence
+level: suggestion
+message: "Possible number format issue in '%s'. Use commas for thousands and periods for decimals; check years, IDs, ports, versions, and code values."
+# Suggest rather than auto-fix: long digit strings may be IDs or code values.
+scope: text & ~frontmatter & ~code & ~link & ~alt
+nonword: true
+ignorecase: true
+exceptions:
+  # Years
+  - '\b[12]\d{3}\b'
+  # Labeled technical values
+  - '\b(?:port|ID|version|build|commit|run)\s*[:#-]?\s*\d{4,}\b'
+tokens:
+  - '(?<![\w,])\d{4,}(?![\w,])'
+  # European thousands/decimal separators, including currency and abbreviated values.
+  - '(?<![\w.])\d{1,3}(?:\.\d{3})+(?:,\d+)?(?![\w.])'
+  - '(?<![\w.])\d+,\d+(?:[ \t]*[kKMB]\b|[ \t]*%)'

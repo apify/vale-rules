@@ -1,4 +1,5 @@
 extends: existence
+scope: paragraph
 level: suggestion
 message: "Missing consequence marker: '%s': destructive actions should state what will be lost or that the action can't be undone."
 ignorecase: true
@@ -6,16 +7,9 @@ ignorecase: true
 exceptions:
   # Already has consequence language
   - "(?:can.t be undone|cannot be undone|irreversible|permanently|will be lost|will no longer|won.t be able)"
-  # Multi-sentence (likely has consequence in next sentence)
-  - '\.\s+\S'
-  # Has "including" scope marker
-  - "including (?:all|the|any|your)"
-  # Tier 3 confirmations: "Delete this [noun]?" - demonstrative signals the user
-  # sees the specific thing and the action is recreatable/low-stakes (skill § Buttons).
-  # The demonstrative "this/that" = engagement with something present, not abstract.
-  - '(?:Delete|Remove|Disconnect|Revoke|Cancel) this \w+\?'
 
 tokens:
-  - '^(?:Delete|Remove|Disconnect|Revoke|Cancel) [\w ]+\?$'
+  # Complete confirmation prompts are unambiguously dialog copy; titles and
+  # buttons are separate UI components and are outside this rule's scope.
   - 'Are you sure you want to (?:delete|remove|disconnect|revoke|cancel|discard|erase)'
   - 'Do you want to (?:delete|remove|disconnect|revoke|cancel|discard|erase)'

@@ -1,0 +1,10 @@
+extends: existence
+level: suggestion
+message: "If '%s' is a code identifier or CLI flag, format it with backticks."
+scope: text & ~frontmatter & ~code & ~link & ~alt
+nonword: true
+exceptions:
+  - '\b(?:iPhone|iPad|iPod|iMac|MacBook|macOS|iOS|iPadOS|watchOS|tvOS|eBay)\b'
+tokens:
+  - '\b[a-z][a-z0-9]+[A-Z][A-Za-z0-9]*\b'
+  - '--[A-Za-z][A-Za-z0-9-]*'

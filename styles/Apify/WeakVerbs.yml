@@ -2,6 +2,10 @@ extends: substitution
 level: suggestion
 message: "Use a stronger verb: '%s' instead of '%s'."
 exceptions:
+  # "request cancellation of ... the requests are approved" - the later reference
+  # needs the noun "request" to stay. Starts at the swap match so Vale's
+  # containment check also applies.
+  - 'request cancellation of[\s\S]*\brequests?\b'
   # "may...might not" - avoid double "may" when "may" already appears earlier.
   - '\bmay\b[\s\S]{0,60}\bmight not\b'
   # "complete the creation of" - "complete" takes a noun, not a gerund.

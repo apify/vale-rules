@@ -1,0 +1,12 @@
+# Raw scope is needed to inspect mailto destinations. Literal markup examples
+# can also match, so review the context before changing a finding.
+extends: existence
+level: suggestion
+scope: raw
+ignorecase: true
+nonword: true
+message: "This email link hides its address. Consider showing the full address so readers can copy it without opening a mail app."
+
+tokens:
+  - '\[(?:contact (?:us|support)|email (?:us|support)|get in touch)\]\(\s*mailto:[^\s)]+(?:\s+"[^"\r\n]*")?\s*\)'
+  - '<a\b[^>]*\s+href\s*=\s*["\x27]mailto:[^"\x27>]+["\x27][^>]*>\s*(?:contact (?:us|support)|email (?:us|support)|get in touch)\s*</a\s*>'

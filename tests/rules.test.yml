@@ -212,7 +212,7 @@
   {
     "name": "preserve fence location after Unicode text",
     "format": "md",
-    "input": "R\u00e9sum\u00e9\n\n```\nx\n```",
+    "input": "Résumé\n\n```\nx\n```",
     "want": "3:1:Apify.CodeFenceLanguage:Code fence without language: '```': add a language tag (json, javascript, bash, python, etc.).\n",
     "rule": "../styles/Apify/CodeFenceLanguage.yml"
   },
@@ -310,7 +310,7 @@
   {
     "name": "allow paired em dashes",
     "format": "md",
-    "input": "Use this \u2014 parenthetical aside \u2014 and continue.",
+    "input": "Use this — parenthetical aside — and continue.",
     "want": "",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
@@ -331,7 +331,7 @@
   {
     "name": "allow en dash numeric ranges",
     "format": "md",
-    "input": "Use values 10\u201320.",
+    "input": "Use values 10–20.",
     "want": "",
     "rule": "../styles/Apify/DashAsAside.yml"
   },
@@ -353,6 +353,13 @@
     "name": "allow established UI labels",
     "format": "md",
     "input": "Import & Export\n\nPublication & monetization",
+    "want": "",
+    "rule": "../styles/Apify/SpellOutAnd.yml"
+  },
+  {
+    "name": "SpellOutAnd: allow labels named in sentence case guidance",
+    "format": "md",
+    "input": "Sentence case labels include Login & privacy and Tasks & Actors.",
     "want": "",
     "rule": "../styles/Apify/SpellOutAnd.yml"
   },
@@ -497,10 +504,10 @@
     "rule": "../styles/Apify/ActorNameArticle.yml"
   },
   {
-    "name": "allow an Actor name modifying Actor",
+    "name": "flag article before an Actor name with Actor suffix",
     "format": "md",
     "input": "Use the Website Content Crawler Actor for this.",
-    "want": "",
+    "want": "1:5:Apify.ActorNameArticle:Drop 'the' before an Actor name: 'the Website Content Crawler'. Treat Actor names as proper nouns.\n",
     "rule": "../styles/Apify/ActorNameArticle.yml"
   },
   {
@@ -623,9 +630,9 @@
     "rule": "../styles/Apify/DashAsAside.yml"
   },
   {
-    "name": "DashAsAside: Returns 10\u201320 results per page.",
+    "name": "DashAsAside: Returns 10–20 results per page.",
     "format": "md",
-    "input": "Returns 10\u201320 results per page.",
+    "input": "Returns 10–20 results per page.",
     "want": "",
     "rule": "../styles/Apify/DashAsAside.yml"
   },
@@ -672,9 +679,9 @@
     "rule": "../styles/Apify/DashAsAside.yml"
   },
   {
-    "name": "DashAsAside: - _Apify API token_ \u2013 Get your token.",
+    "name": "DashAsAside: - _Apify API token_ – Get your token.",
     "format": "md",
-    "input": "- _Apify API token_ \u2013 Get your token.",
+    "input": "- _Apify API token_ – Get your token.",
     "want": "",
     "rule": "../styles/Apify/DashAsAside.yml"
   },
@@ -756,30 +763,30 @@
     "rule": "../styles/Apify/DashAsAside.yml"
   },
   {
-    "name": "EmDashAvoidance: review a trailing fragment",
+    "name": "EmDashAvoidance: allow one dash in an afterthought",
     "format": "md",
-    "input": "This is fine \u2014 mostly.",
-    "want": "1:14:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
+    "input": "This is fine — mostly.",
+    "want": "",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
-    "name": "EmDashAvoidance: review independent clauses",
+    "name": "EmDashAvoidance: allow one dash between clauses",
     "format": "md",
-    "input": "The run finished \u2014 the dataset is ready.",
-    "want": "1:18:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
+    "input": "The run finished — the dataset is ready.",
+    "want": "",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
-    "name": "EmDashAvoidance: review a participial aside",
+    "name": "EmDashAvoidance: allow a one-dash aside",
     "format": "md",
-    "input": "The tool is useful \u2014 designed for developers.",
-    "want": "1:20:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
+    "input": "The tool is useful — designed for developers.",
+    "want": "",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
     "name": "EmDashAvoidance: preserve paired asides",
     "format": "md",
-    "input": "Use this \u2014 parenthetical aside \u2014 and continue.",
+    "input": "Use this — parenthetical aside — and continue.",
     "want": "",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
@@ -793,7 +800,7 @@
   {
     "name": "EmDashAvoidance: skip inline code",
     "format": "md",
-    "input": "Use `word \u2014 fragment` as a syntax example.",
+    "input": "Use `word — fragment` as a syntax example.",
     "want": "",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
@@ -1060,13 +1067,6 @@
     "name": "ActorNameArticle: Website Content Crawler performs deep crawls.",
     "format": "md",
     "input": "Website Content Crawler performs deep crawls.",
-    "want": "",
-    "rule": "../styles/Apify/ActorNameArticle.yml"
-  },
-  {
-    "name": "ActorNameArticle: Use the Website Content Crawler Actor for this.",
-    "format": "md",
-    "input": "Use the Website Content Crawler Actor for this.",
     "want": "",
     "rule": "../styles/Apify/ActorNameArticle.yml"
   },
@@ -2047,7 +2047,7 @@
     "name": "Issue 3: acronym first use",
     "format": "md",
     "input": "Use RQ before defining it.",
-    "want": ""
+    "want": "1:5:Apify.AcronymFirstUse:Review whether 'RQ' needs expansion before first use. Define it if your readers may not know it.\n"
   },
   {
     "name": "Project config: flag Apify SDK without an article",
@@ -2086,10 +2086,10 @@
     "want": ""
   },
   {
-    "name": "Project config: EmDashAvoidance: review a trailing fragment",
+    "name": "Project config: EmDashAvoidance: flag a third dash in a paragraph",
     "format": "md",
-    "input": "This is fine \u2014 mostly.",
-    "want": "1:14:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n"
+    "input": "The new feature — available now — saves time — try it today.",
+    "want": "1:17:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; keep dashes that clarify meaning or add useful emphasis.\n"
   },
   {
     "name": "Project config: EmDashAvoidance: allow prose without a dash",
@@ -2217,11 +2217,60 @@
     "want": "1:9:ApifyUI.SentenceCaseLabels:Sentence case: 'Save changes' instead of 'Save Changes'. Only capitalize proper nouns.\n"
   },
   {
+    "name": "SentenceCaseAfterAmpersand: flag a title-case label word",
+    "rule": "../styles/ApifyUI/SentenceCaseAfterAmpersand.yml",
+    "format": "md",
+    "input": "Marketing & Growth",
+    "want": "1:11:ApifyUI.SentenceCaseAfterAmpersand:Possible title case after an ampersand: '& Growth'. Use sentence case unless the capitalized word is a proper noun or an official title.\n"
+  },
+  {
+    "name": "SentenceCaseAfterAmpersand: catch unseen label wording",
+    "rule": "../styles/ApifyUI/SentenceCaseAfterAmpersand.yml",
+    "format": "md",
+    "input": "Support & Recruiting",
+    "want": "1:9:ApifyUI.SentenceCaseAfterAmpersand:Possible title case after an ampersand: '& Recruiting'. Use sentence case unless the capitalized word is a proper noun or an official title.\n"
+  },
+  {
+    "name": "SentenceCaseAfterAmpersand: allow sentence case",
+    "rule": "../styles/ApifyUI/SentenceCaseAfterAmpersand.yml",
+    "format": "md",
+    "input": "Login & privacy",
+    "want": ""
+  },
+  {
+    "name": "SentenceCaseAfterAmpersand: allow proper product names",
+    "rule": "../styles/ApifyUI/SentenceCaseAfterAmpersand.yml",
+    "format": "md",
+    "input": "Tasks & Actors; Python & Node.js",
+    "want": ""
+  },
+  {
+    "name": "SentenceCaseAfterAmpersand: allow the official legal title",
+    "rule": "../styles/ApifyUI/SentenceCaseAfterAmpersand.yml",
+    "format": "md",
+    "input": "Terms & Conditions",
+    "want": ""
+  },
+  {
+    "name": "SentenceCaseAfterAmpersand: allow compact brand names",
+    "rule": "../styles/ApifyUI/SentenceCaseAfterAmpersand.yml",
+    "format": "md",
+    "input": "AT&T and R&D",
+    "want": ""
+  },
+  {
     "name": "UI revised empty state is allowed",
     "rule": "../styles/ApifyUI/EmptyStates.yml",
     "format": "md",
     "input": "No Actors yet.",
     "want": ""
+  },
+  {
+    "name": "UI empty-state rule flags the guide's first-run example",
+    "rule": "../styles/ApifyUI/EmptyStates.yml",
+    "format": "md",
+    "input": "No saved tasks.",
+    "want": "1:1:ApifyUI.EmptyStates:Replace robotic phrase: 'Save your first task.' instead of 'No saved tasks.'.\n"
   },
   {
     "name": "UI empty-state rule preserves negation",
@@ -2710,15 +2759,15 @@
     "name": "OverBolding Unicode boundary 79",
     "rule": "../styles/Apify/OverBolding.yml",
     "format": "md",
-    "input": "**\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9**",
+    "input": "**ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé**",
     "want": ""
   },
   {
     "name": "OverBolding Unicode boundary 80",
     "rule": "../styles/Apify/OverBolding.yml",
     "format": "md",
-    "input": "**\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9**",
-    "want": "1:3:Apify.OverBolding:Long bold passage '\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9'. Use bold for single words or short phrases.\n"
+    "input": "**éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé**",
+    "want": "1:3:Apify.OverBolding:Long bold passage 'éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé'. Use bold for single words or short phrases.\n"
   },
   {
     "name": "OverBolding leaves nested code alone",
@@ -2852,6 +2901,27 @@
     "format": "md",
     "input": "Request failed, retry the upload.",
     "want": ""
+  },
+  {
+    "name": "ApifyProductNames: allow the product name modifying a noun",
+    "format": "md",
+    "input": "The Apify Console homepage needs a redesign.",
+    "want": "",
+    "rule": "../styles/Apify/ApifyProductNames.yml"
+  },
+  {
+    "name": "ApifyProductNames: allow the Store modifying a following noun",
+    "format": "md",
+    "input": "Review the Apify Store search results.",
+    "want": "",
+    "rule": "../styles/Apify/ApifyProductNames.yml"
+  },
+  {
+    "name": "ApifyProductNames: allow the Proxy modifying a following noun",
+    "format": "md",
+    "input": "Check the Apify Proxy trial.",
+    "want": "",
+    "rule": "../styles/Apify/ApifyProductNames.yml"
   },
   {
     "name": "Edge review: replacement product real prose",
@@ -3011,7 +3081,7 @@
     "name": "Review acronym removal: Connect to MCP server",
     "format": "md",
     "input": "Connect to MCP server",
-    "want": ""
+    "want": "1:12:Apify.AcronymFirstUse:Review whether 'MCP' needs expansion before first use. Define it if your readers may not know it.\n"
   },
   {
     "name": "Review acronym removal: Export as CSV",
@@ -3244,15 +3314,15 @@
   {
     "name": "Feedback audit: possessive Actor name",
     "format": "md",
-    "input": "The Website Content Crawler\u2019s output contains results.",
+    "input": "The Website Content Crawler’s output contains results.",
     "want": "1:1:Apify.ActorNameArticle:Drop 'the' before an Actor name: 'The Website Content Crawler'. Treat Actor names as proper nouns.\n",
     "rule": "../styles/Apify/ActorNameArticle.yml"
   },
   {
-    "name": "Feedback audit: one dash in each sentence",
+    "name": "Feedback audit: flag a three-dash cluster",
     "format": "md",
-    "input": "This is fine \u2014 mostly. This is useful \u2014 usually.",
-    "want": "1:14:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n1:39:Apify.EmDashAvoidance:Replace the em dash with punctuation appropriate to the sentence, or rewrite the sentence.\n",
+    "input": "The new feature — available now — saves time — try it today.",
+    "want": "1:17:Apify.EmDashAvoidance:More than two dashes in this paragraph. Review the cluster; keep dashes that clarify meaning or add useful emphasis.\n",
     "rule": "../styles/Apify/EmDashAvoidance.yml"
   },
   {
@@ -3477,14 +3547,21 @@
     "rule": "../styles/Apify/TwentyFourHourTime.yml"
   },
   {
+    "name": "TwentyFourHourTime: allow the Europe exception",
+    "format": "md",
+    "input": "Recommended (European recipients): 17:00.",
+    "want": "",
+    "rule": "../styles/Apify/TwentyFourHourTime.yml"
+  },
+  {
     "name": "TimeFormat: flag a missing space and periods in am and pm",
     "format": "md",
     "input": "The schedule runs at 5pm and at 9 a.m.",
-    "want": "1:22:Apify.TimeFormat:Time format: '5pm'. Put a space before am or pm, and no periods: '5 pm' or '11:30 AM'.\n1:33:Apify.TimeFormat:Time format: '9 a.m.'. Put a space before am or pm, and no periods: '5 pm' or '11:30 AM'.\n",
+    "want": "1:22:Apify.TimeFormat:Time format: '5pm'. Put a space before am or pm, and no periods: '5 pm' or '11:30 pm'. Docs may use uppercase AM/PM.\n1:33:Apify.TimeFormat:Time format: '9 a.m.'. Put a space before am or pm, and no periods: '5 pm' or '11:30 pm'. Docs may use uppercase AM/PM.\n",
     "rule": "../styles/Apify/TimeFormat.yml"
   },
   {
-    "name": "TimeFormat: allow 5 pm, 11:30 AM, and a slug",
+    "name": "TimeFormat: allow lower-case prose, the Docs uppercase exception, and a slug",
     "format": "md",
     "input": "The schedule runs at 5 pm and at 11:30 AM. The slug is daily-9am.",
     "want": "",
@@ -3967,8 +4044,8 @@
   {
     "name": "ErrorFiller: flag curly-apostrophe bad news opener",
     "format": "md",
-    "input": "We\u2019ve got bad news about your build.",
-    "want": "1:1:ApifyUI.ErrorFiller:'We\u2019ve got bad news' delays the fact or asks instead of telling. State what happened and the next step.\n",
+    "input": "We’ve got bad news about your build.",
+    "want": "1:1:ApifyUI.ErrorFiller:'We’ve got bad news' delays the fact or asks instead of telling. State what happened and the next step.\n",
     "rule": "../styles/ApifyUI/ErrorFiller.yml"
   },
   {
@@ -4030,8 +4107,8 @@
   {
     "name": "PraiseOpener: flag curly-apostrophe usage praise",
     "format": "md",
-    "input": "We\u2019re glad you\u2019re getting so much value from Apify.",
-    "want": "1:7:ApifyUI.PraiseOpener:Usage praise: 'glad you\u2019re getting so much value'. Check whether this delays useful information, especially before a limit or billing notice.\n",
+    "input": "We’re glad you’re getting so much value from Apify.",
+    "want": "1:7:ApifyUI.PraiseOpener:Usage praise: 'glad you’re getting so much value'. Check whether this delays useful information, especially before a limit or billing notice.\n",
     "rule": "../styles/ApifyUI/PraiseOpener.yml"
   },
   {
@@ -4387,8 +4464,8 @@
   {
     "name": "LLMCallingCard: flag In today's with a curly apostrophe and three modifiers",
     "format": "md",
-    "input": "In today\u2019s rapidly evolving digital landscape, data matters.",
-    "want": "1:1:ApifyContent.LLMCallingCard:LLM calling card 'In today\u2019s rapidly evolving digital landscape'. This phrase signals AI authorship. Rewrite or cut.\n",
+    "input": "In today’s rapidly evolving digital landscape, data matters.",
+    "want": "1:1:ApifyContent.LLMCallingCard:LLM calling card 'In today’s rapidly evolving digital landscape'. This phrase signals AI authorship. Rewrite or cut.\n",
     "rule": "../styles/ApifyContent/LLMCallingCard.yml"
   },
   {
@@ -4485,8 +4562,8 @@
   {
     "name": "RoboticPhrases: flag don't hesitate to with a curly apostrophe",
     "format": "md",
-    "input": "Please don\u2019t hesitate to ask.",
-    "want": "1:8:ApifyUI.RoboticPhrases:Replace robotic phrase: '' instead of 'don\u2019t hesitate to'.\n",
+    "input": "Please don’t hesitate to ask.",
+    "want": "1:8:ApifyUI.RoboticPhrases:Replace robotic phrase: '' instead of 'don’t hesitate to'.\n",
     "rule": "../styles/ApifyUI/RoboticPhrases.yml"
   },
   {
@@ -4579,6 +4656,20 @@
     "format": "md",
     "input": "You need to login to your Apify account.",
     "want": "1:10:Apify.WrongWords:Use 'to log in to' instead of 'to login to'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: close hyphenated un verbs",
+    "format": "md",
+    "input": "Please un-publish and un-deprecate the Actor.",
+    "want": "1:8:Apify.WrongWords:Use 'unpublish' instead of 'un-publish'.\n1:23:Apify.WrongWords:Use 'undeprecate' instead of 'un-deprecate'.\n",
+    "rule": "../styles/Apify/WrongWords.yml"
+  },
+  {
+    "name": "WrongWords: allow closed un verbs and ambiguity hyphens",
+    "format": "md",
+    "input": "You can unpublish or undeprecate it; do not un-ionize the material.",
+    "want": "",
     "rule": "../styles/Apify/WrongWords.yml"
   },
   {
@@ -6105,6 +6196,27 @@
     "rule": "../styles/Apify/SerialComma.yml"
   },
   {
+    "name": "DottedSerialComma: flag a list with a dotted product name",
+    "format": "md",
+    "input": "Apify supports Node.js, Python and JavaScript.",
+    "want": "1:16:Apify.DottedSerialComma:Add a comma before the conjunction in 'Node.js, Python and JavaScript': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/DottedSerialComma.yml"
+  },
+  {
+    "name": "DottedSerialComma: allow a comma with a dotted product name",
+    "format": "md",
+    "input": "Apify supports Node.js, Python, and JavaScript.",
+    "want": "",
+    "rule": "../styles/Apify/DottedSerialComma.yml"
+  },
+  {
+    "name": "SerialComma: do not join a list across sentence boundaries",
+    "format": "md",
+    "input": "Use Node.js. Python and JavaScript are also available.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
     "name": "SerialComma: allow a serial comma",
     "format": "md",
     "input": "Apify makes it easy to develop, run, and publish cloud programs.",
@@ -6215,5 +6327,3898 @@
     "input": "Open dataset in the sidebar.",
     "want": "1:1:Apify.MissingArticles:Add an article before the noun in 'Open dataset'.\n",
     "rule": "../styles/Apify/MissingArticles.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: flag renting an Actor",
+    "format": "md",
+    "input": "Rent the Actor for $20 per month.",
+    "want": "1:1:Apify.ActorRentalLanguage:Retired Actor pricing term: 'Rent the Actor'. Name the current model; keep rental wording for historical records.\n",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: flag Actor available for rent",
+    "format": "md",
+    "input": "This Actor is available for rent.",
+    "want": "1:6:Apify.ActorRentalLanguage:Retired Actor pricing term: 'Actor is available for rent'. Name the current model; keep rental wording for historical records.\n",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: allow pricing explanation",
+    "format": "md",
+    "input": "Apify no longer offers rental pricing for Actors.",
+    "want": "",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: allow documented example",
+    "format": "md",
+    "input": "Not recommended: Rent the Actor for $20 per month.",
+    "want": "",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: flags the rental pricing comparison from a copy review",
+    "format": "md",
+    "input": "Migrate to PPE pricing. It makes your Actor more appealing to users and improves your Store ranking compared with rental or pay-per-result pricing.",
+    "want": "1:39:Apify.ActorRentalLanguage:Retired Actor pricing term: 'Actor more appealing to users and improves your Store ranking compared with rental or pay-per-result pricing'. Name the current model; keep rental wording for historical records.\n",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: flags an unqualified rental model",
+    "format": "md",
+    "input": "This Actor costs less than rental pricing.",
+    "want": "1:6:Apify.ActorRentalLanguage:Retired Actor pricing term: 'Actor costs less than rental pricing'. Name the current model; keep rental wording for historical records.\n",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: flags a stale claim that legacy Actors still use rental pricing",
+    "format": "md",
+    "input": "Legacy Actors may still use rental pricing.",
+    "want": "1:1:Apify.ActorRentalLanguage:Retired Actor pricing term: 'Legacy Actors may still use rental'. Name the current model; keep rental wording for historical records.\n",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: allows an explicit pricing-history reference",
+    "format": "md",
+    "input": "An Actor's pricing history lists its former rental fee.",
+    "want": "",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: allows a run from before the pricing migration",
+    "format": "md",
+    "input": "Runs started before rented Actors moved to another model may show the old price.",
+    "want": "",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: allows a clear past-tense reference",
+    "format": "md",
+    "input": "Actors used to have rental pricing.",
+    "want": "",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ActorRentalLanguage: allows unrelated rental language",
+    "format": "md",
+    "input": "The Actor took a rental car to the office.",
+    "want": "",
+    "rule": "../styles/Apify/ActorRentalLanguage.yml"
+  },
+  {
+    "name": "ServerActorTerminology: flag retired name",
+    "format": "md",
+    "input": "Use Actor Standby for HTTP requests.",
+    "want": "1:5:Apify.ServerActorTerminology:Use 'Server Actor' for the current term. Keep historical or API names when the context requires them.\n",
+    "rule": "../styles/Apify/ServerActorTerminology.yml"
+  },
+  {
+    "name": "ServerActorTerminology: allow current term",
+    "format": "md",
+    "input": "Server Actors respond to HTTP requests.",
+    "want": "",
+    "rule": "../styles/Apify/ServerActorTerminology.yml"
+  },
+  {
+    "name": "ServerActorTerminology: allow retired-term explanation",
+    "format": "md",
+    "input": "Write Server Actor for what used to be called Actor Standby.",
+    "want": "",
+    "rule": "../styles/Apify/ServerActorTerminology.yml"
+  },
+  {
+    "name": "ServerActorTerminology: allow documented example list",
+    "format": "md",
+    "input": "Not recommended: Standby Actors, Actor Standby, Server mode, Actor server",
+    "want": "",
+    "rule": "../styles/Apify/ServerActorTerminology.yml"
+  },
+  {
+    "name": "AgentSkills: flag title case for Apify's generic capability",
+    "format": "md",
+    "input": "Add Apify Agent Skills to your coding agent.",
+    "want": "1:11:Apify.AgentSkills:Use 'Agent Skills' only for the standard. Use 'agent skills' for Apify's capability, or 'Agent skills' at the start of a sentence or in a sentence-case label.\n",
+    "rule": "../styles/Apify/AgentSkills.yml"
+  },
+  {
+    "name": "AgentSkills: allow the standard's official name",
+    "format": "md",
+    "input": "Apify supports Agent Skills, the open standard.",
+    "want": "",
+    "rule": "../styles/Apify/AgentSkills.yml"
+  },
+  {
+    "name": "AgentSkills: recognize the standard mentioned later in a sentence",
+    "format": "md",
+    "input": "The open standard is called Agent Skills.",
+    "want": "",
+    "rule": "../styles/Apify/AgentSkills.yml"
+  },
+  {
+    "name": "AmbiguousDates: flag a regional numeric date",
+    "format": "md",
+    "input": "The event is on 5/8/2026.",
+    "want": "1:17:Apify.AmbiguousDates:Ambiguous numeric date: '5/8/2026'. Write the month in prose, or use YYYY-MM-DD in Console.\n",
+    "rule": "../styles/Apify/AmbiguousDates.yml"
+  },
+  {
+    "name": "AmbiguousDates: allow an ISO date",
+    "format": "md",
+    "input": "The event is on 2026-08-05.",
+    "want": "",
+    "rule": "../styles/Apify/AmbiguousDates.yml"
+  },
+  {
+    "name": "AmbiguousDates: allow a numeric date explained in prose",
+    "format": "md",
+    "input": "In Prague, 12.4. is December 4, but date order differs by region.",
+    "want": "",
+    "rule": "../styles/Apify/AmbiguousDates.yml"
+  },
+  {
+    "name": "AmbiguousDates: allow a date inside a URL",
+    "format": "md",
+    "input": "https://example.com/5/8/2026",
+    "want": "",
+    "rule": "../styles/Apify/AmbiguousDates.yml"
+  },
+  {
+    "name": "CurrencyNotation: flag a non-USD symbol",
+    "format": "md",
+    "input": "Tickets cost €20.",
+    "want": "1:14:Apify.CurrencyNotation:Currency format: '€20'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: allow a currency code without a symbol",
+    "format": "md",
+    "input": "Tickets cost EUR 20.",
+    "want": "",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: flag a currency code combined with a symbol",
+    "format": "md",
+    "input": "Tickets cost USD $20.",
+    "want": "1:14:Apify.CurrencyNotation:Currency format: 'USD $20'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: catch a currency symbol outside the original examples",
+    "format": "md",
+    "input": "The amount is ¥20.",
+    "want": "1:15:Apify.CurrencyNotation:Currency format: '¥20'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: flag a symbol after an amount",
+    "format": "md",
+    "input": "The amount is 20€.",
+    "want": "1:15:Apify.CurrencyNotation:Currency format: '20€'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: flag a code after an amount",
+    "format": "md",
+    "input": "The amount is 49 USD.",
+    "want": "1:15:Apify.CurrencyNotation:Currency format: '49 USD'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: allow a correctly placed USD symbol",
+    "format": "md",
+    "input": "Tickets cost $20.",
+    "want": "",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: require no space after a dollar symbol",
+    "format": "md",
+    "input": "Tickets cost $ 20.",
+    "want": "1:14:Apify.CurrencyNotation:Currency format: '$ 20'. Put the symbol or code before the amount, use no space after symbols, and don't combine a code with a symbol.\n",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: allow a correctly placed currency code",
+    "format": "md",
+    "input": "Tickets cost EUR 1,000.",
+    "want": "",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "CurrencyNotation: allow examples in a rule explanation",
+    "format": "md",
+    "input": "Not recommended: 49 USD, 1,000 EUR, $39USD.",
+    "want": "",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "NumberRangePreposition: flag from with a dash range",
+    "format": "md",
+    "input": "Collect from 10-100 results.",
+    "want": "1:9:Apify.NumberRangePreposition:Don't pair 'from 10-100 results' with a dash. Use 'from 10 to 100' or 'between 10 and 100'.\n",
+    "rule": "../styles/Apify/NumberRangePreposition.yml"
+  },
+  {
+    "name": "NumberRangePreposition: allow from-to range wording",
+    "format": "md",
+    "input": "Collect from 10 to 100 results.",
+    "want": "",
+    "rule": "../styles/Apify/NumberRangePreposition.yml"
+  },
+  {
+    "name": "NumberRangePreposition: catch an unlisted measurement unit",
+    "format": "md",
+    "input": "Collect between 2.5 GB–3 TB.",
+    "want": "1:9:Apify.NumberRangePreposition:Don't pair 'between 2.5 GB–3 TB' with a dash. Use 'from 10 to 100' or 'between 10 and 100'.\n",
+    "rule": "../styles/Apify/NumberRangePreposition.yml"
+  },
+  {
+    "name": "NumberSeparators: flag a four-digit quantity without grouping",
+    "format": "md",
+    "input": "The limit is 10000 records.",
+    "want": "1:14:Apify.NumberSeparators:Possible number format issue in '10000'. Use commas for thousands and periods for decimals; check years, IDs, ports, versions, and code values.\n",
+    "rule": "../styles/Apify/NumberSeparators.yml"
+  },
+  {
+    "name": "NumberSeparators: allow a grouped quantity",
+    "format": "md",
+    "input": "The limit is 10,000 records.",
+    "want": "",
+    "rule": "../styles/Apify/NumberSeparators.yml"
+  },
+  {
+    "name": "NumberSeparators: allow a year without a thousands separator",
+    "format": "md",
+    "input": "The Actor launched in 2024.",
+    "want": "",
+    "rule": "../styles/Apify/NumberSeparators.yml"
+  },
+  {
+    "name": "PercentSpacing: flag a space before a percent sign",
+    "format": "md",
+    "input": "The rate is 5 %.",
+    "want": "1:13:Apify.PercentSpacing:Don't put a space before the percent sign: '5 %'.\n",
+    "rule": "../styles/Apify/PercentSpacing.yml"
+  },
+  {
+    "name": "Numbers: remove a plural from a storage unit in prose",
+    "format": "md",
+    "input": "The archive holds 5 GBs.",
+    "want": "1:21:Apify.Numbers:Number format: 'GB' instead of 'GBs'.\n",
+    "rule": "../styles/Apify/Numbers.yml"
+  },
+  {
+    "name": "Numbers: allow a singular storage unit in prose",
+    "format": "md",
+    "input": "The archive holds 5 GB.",
+    "want": "",
+    "rule": "../styles/Apify/Numbers.yml"
+  },
+  {
+    "name": "Numbers: remove a plural from an unlisted byte-unit prefix",
+    "format": "md",
+    "input": "The archive holds 5 PiBs.",
+    "want": "1:21:Apify.Numbers:Number format: 'PiB' instead of 'PiBs'.\n",
+    "rule": "../styles/Apify/Numbers.yml"
+  },
+  {
+    "name": "Numbers: remove a plural from a binary byte unit",
+    "format": "md",
+    "input": "The archive holds 5 GiBs.",
+    "want": "1:21:Apify.Numbers:Number format: 'GiB' instead of 'GiBs'.\n",
+    "rule": "../styles/Apify/Numbers.yml"
+  },
+  {
+    "name": "PercentSpacing: allow a correctly formatted percentage",
+    "format": "md",
+    "input": "The rate is 5%.",
+    "want": "",
+    "rule": "../styles/Apify/PercentSpacing.yml"
+  },
+  {
+    "name": "SentenceCaseHeadings: flag title case in a heading",
+    "format": "md",
+    "input": "## Getting Started",
+    "want": "1:12:Apify.SentenceCaseHeadings:Possible title case in heading: 'Started'. Use sentence case unless this is a proper or published title.\n",
+    "rule": "../styles/Apify/SentenceCaseHeadings.yml"
+  },
+  {
+    "name": "SentenceCaseHeadings: allow sentence case",
+    "format": "md",
+    "input": "## Getting started",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseHeadings.yml"
+  },
+  {
+    "name": "TrailingQuestionEllipsis: flag a suspenseful question",
+    "format": "md",
+    "input": "Want more data...?",
+    "want": "1:15:ApifyUI.TrailingQuestionEllipsis:Don't trail a question with an ellipsis: '...?'. Ask it directly.\n",
+    "rule": "../styles/ApifyUI/TrailingQuestionEllipsis.yml"
+  },
+  {
+    "name": "TrailingQuestionEllipsis: allow an in-progress status",
+    "format": "md",
+    "input": "Loading…",
+    "want": "",
+    "rule": "../styles/ApifyUI/TrailingQuestionEllipsis.yml"
+  },
+  {
+    "name": "RequestCancellation: flag a nominalized cancellation request",
+    "format": "md",
+    "input": "You can request cancellation of skipped tests.",
+    "want": "1:9:ApifyUI.RequestCancellation:Nominalization: 'request cancellation of'. Rephrase with a direct verb that preserves the subject and tense.\n",
+    "rule": "../styles/ApifyUI/RequestCancellation.yml"
+  },
+  {
+    "name": "RequestCancellation: catch an article before the nominalization",
+    "format": "md",
+    "input": "You can request the cancellation of skipped tests.",
+    "want": "1:9:ApifyUI.RequestCancellation:Nominalization: 'request the cancellation of'. Rephrase with a direct verb that preserves the subject and tense.\n",
+    "rule": "../styles/ApifyUI/RequestCancellation.yml"
+  },
+  {
+    "name": "RequestCancellation: flag the past-tense form",
+    "format": "md",
+    "input": "The customer requested the cancellation of the subscription.",
+    "want": "1:14:ApifyUI.RequestCancellation:Nominalization: 'requested the cancellation of'. Rephrase with a direct verb that preserves the subject and tense.\n",
+    "rule": "../styles/ApifyUI/RequestCancellation.yml"
+  },
+  {
+    "name": "RequestCancellation: flag the third-person present form",
+    "format": "md",
+    "input": "The customer requests the cancellation of the subscription.",
+    "want": "1:14:ApifyUI.RequestCancellation:Nominalization: 'requests the cancellation of'. Rephrase with a direct verb that preserves the subject and tense.\n",
+    "rule": "../styles/ApifyUI/RequestCancellation.yml"
+  },
+  {
+    "name": "RequestCancellation: allow the verb form",
+    "format": "md",
+    "input": "You can ask to cancel skipped tests.",
+    "want": "",
+    "rule": "../styles/ApifyUI/RequestCancellation.yml"
+  },
+  {
+    "name": "ActorAsAITool: flag the marketplace positioning from the guide",
+    "format": "md",
+    "input": "Apify is a marketplace of AI tools.",
+    "want": "1:1:ApifyContent.ActorAsAITool:Product terminology: 'Apify is a marketplace of AI tools'. If this describes Apify Actors, call them tools for AI; 'AI tools' implies that the Actors use AI.\n",
+    "rule": "../styles/ApifyContent/ActorAsAITool.yml"
+  },
+  {
+    "name": "ActorAsAITool: flag a direct definition",
+    "format": "md",
+    "input": "Actors are AI tools.",
+    "want": "1:1:ApifyContent.ActorAsAITool:Product terminology: 'Actors are AI tools'. If this describes Apify Actors, call them tools for AI; 'AI tools' implies that the Actors use AI.\n",
+    "rule": "../styles/ApifyContent/ActorAsAITool.yml"
+  },
+  {
+    "name": "ActorAsAITool: flag a qualified definition",
+    "format": "md",
+    "input": "Apify's Actors are useful AI tools.",
+    "want": "1:1:ApifyContent.ActorAsAITool:Product terminology: 'Apify's Actors are useful AI tools'. If this describes Apify Actors, call them tools for AI; 'AI tools' implies that the Actors use AI.\n",
+    "rule": "../styles/ApifyContent/ActorAsAITool.yml"
+  },
+  {
+    "name": "ActorAsAITool: allow AI tools that use Actors",
+    "format": "md",
+    "input": "AI tools can use Apify Actors.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ActorAsAITool.yml"
+  },
+  {
+    "name": "ActorAsAITool: allow Actors that help AI tools",
+    "format": "md",
+    "input": "Actors help AI tools collect web data.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ActorAsAITool.yml"
+  },
+  {
+    "name": "ActorAsAITool: allow a platform for AI tools",
+    "format": "md",
+    "input": "Apify is a platform for AI tools.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ActorAsAITool.yml"
+  },
+  {
+    "name": "AgentSkills: a standard in the next sentence does not qualify",
+    "format": "md",
+    "input": "Agent Skills are available. The open standard applies.",
+    "want": "1:1:Apify.AgentSkills:Use 'Agent Skills' only for the standard. Use 'agent skills' for Apify's capability, or 'Agent skills' at the start of a sentence or in a sentence-case label.\n",
+    "rule": "../styles/Apify/AgentSkills.yml"
+  },
+  {
+    "name": "CurrencyNotation: allow adjacent correctly formatted amounts",
+    "format": "md",
+    "input": "Prices start at $49, then $0.25 per result, EUR 1,000, and CZK 500.",
+    "want": "",
+    "rule": "../styles/Apify/CurrencyNotation.yml"
+  },
+  {
+    "name": "PRTitleVagueVerb: flag improve after a conventional prefix",
+    "format": "md",
+    "input": "fix: improve currency matching",
+    "want": "1:1:Apify.PRTitleVagueVerb:Vague PR title verb. Name the concrete change instead.\n",
+    "rule": "../styles/Apify/PRTitleVagueVerb.yml"
+  },
+  {
+    "name": "PRTitleVagueVerb: allow a concrete title",
+    "format": "md",
+    "input": "fix: reject incomplete currency amounts",
+    "want": "",
+    "rule": "../styles/Apify/PRTitleVagueVerb.yml"
+  },
+  {
+    "name": "PRTitleVagueVerb: flag improve later in a title",
+    "format": "md",
+    "input": "fix: prevent false matches by improving currency parsing",
+    "want": "1:1:Apify.PRTitleVagueVerb:Vague PR title verb. Name the concrete change instead.\n",
+    "rule": "../styles/Apify/PRTitleVagueVerb.yml"
+  },
+  {
+    "name": "PRTitleVagueVerb: allow improve in ordinary prose",
+    "format": "md",
+    "input": "Please improve the description before shipping.",
+    "want": "",
+    "rule": "../styles/Apify/PRTitleVagueVerb.yml"
+  },
+  {
+    "name": "PRTitleVagueVerb: allow tighten with a concrete outcome",
+    "format": "md",
+    "input": "fix: tighten validation to reject invalid input",
+    "want": "",
+    "rule": "../styles/Apify/PRTitleVagueVerb.yml"
+  },
+  {
+    "name": "PRTitleVagueVerb: ignore body text after a concrete title",
+    "format": "md",
+    "input": "fix: reject incomplete currency amounts\nThe next step is to improve currency matching.",
+    "want": "",
+    "rule": "../styles/Apify/PRTitleVagueVerb.yml"
+  },
+  {
+    "name": "PricingDecimalPrecision: flag both prices in a range",
+    "format": "md",
+    "input": "$9.8–$14.7",
+    "want": "1:1:ApifyContent.PricingDecimalPrecision:Price '$9.8' uses one decimal place. Use two decimals for currency, for example '$0.50'.\n1:6:ApifyContent.PricingDecimalPrecision:Price '$14.7' uses one decimal place. Use two decimals for currency, for example '$0.50'.\n",
+    "rule": "../styles/ApifyContent/PricingDecimalPrecision.yml"
+  },
+  {
+    "name": "PricingDecimalPrecision: allow two-decimal prices in a range",
+    "format": "md",
+    "input": "$9.80–$14.70",
+    "want": "",
+    "rule": "../styles/ApifyContent/PricingDecimalPrecision.yml"
+  },
+  {
+    "name": "SentenceLength: flag a sentence over 30 words",
+    "format": "md",
+    "input": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a.",
+    "want": "1:1:Apify.SentenceLength:Long sentence (31 words). Consider splitting it if it holds more than one idea; keep the conditions and limits readers need.\n",
+    "rule": "../styles/Apify/SentenceLength.yml"
+  },
+  {
+    "name": "SentenceLength: allow 30 words",
+    "format": "md",
+    "input": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceLength.yml"
+  },
+  {
+    "name": "SentenceLength: UI threshold flags 21 words",
+    "format": "md",
+    "input": "a a a a a a a a a a a a a a a a a a a a a.",
+    "want": "1:1:ApifyUI.SentenceLength:Long UI sentence (21 words). Focus on one purpose; keep necessary conditions, consequences, and next steps.\n",
+    "rule": "../styles/ApifyUI/SentenceLength.yml"
+  },
+  {
+    "name": "SentenceLength: UI threshold allows 20 words",
+    "format": "md",
+    "input": "a a a a a a a a a a a a a a a a a a a a.",
+    "want": "",
+    "rule": "../styles/ApifyUI/SentenceLength.yml"
+  },
+  {
+    "name": "CommaSplice: flag two independent clauses joined by a comma",
+    "format": "md",
+    "input": "The task failed, it stopped processing.",
+    "want": "1:16:Apify.CommaSplice:Possible comma splice: two independent clauses may be joined only by a comma. Use a period, semicolon, or comma plus a conjunction.\n",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a coordinating conjunction",
+    "format": "md",
+    "input": "The task failed, and it stopped processing.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a fronted dependent clause",
+    "format": "md",
+    "input": "Because the task failed, it stopped processing.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a relative clause",
+    "format": "md",
+    "input": "The task failed, which stopped processing.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a trailing dependent clause",
+    "format": "md",
+    "input": "The task completes, if the Actor has data.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a trailing as clause",
+    "format": "md",
+    "input": "The task ended, as it usually does.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: flag an existential clause after a comma",
+    "format": "md",
+    "input": "The task failed, there is no result.",
+    "want": "1:16:Apify.CommaSplice:Possible comma splice: two independent clauses may be joined only by a comma. Use a period, semicolon, or comma plus a conjunction.\n",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow coordinated clauses around a link",
+    "format": "md",
+    "input": "The linter rules in [apify/vale-rules](https://github.com/apify/vale-rules) implement this guide, and CI checks it against their [latest release](https://github.com/apify/vale-rules/releases/latest).",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a three-clause sequence ending in and",
+    "format": "md",
+    "input": "The LLM revises, Vale checks, and a person decides.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a list of dependent clauses",
+    "format": "md",
+    "input": "Then why it matters, how it works, and links.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "CommaSplice: allow a fronted where clause",
+    "format": "md",
+    "input": "Where they differ, this guide wins.",
+    "want": "",
+    "rule": "../styles/Apify/CommaSplice.yml"
+  },
+  {
+    "name": "AcronymFirstUse: flag an undefined acronym",
+    "format": "md",
+    "input": "RQ stores requests.",
+    "want": "1:1:Apify.AcronymFirstUse:Review whether 'RQ' needs expansion before first use. Define it if your readers may not know it.\n",
+    "rule": "../styles/Apify/AcronymFirstUse.yml"
+  },
+  {
+    "name": "LooseSentence: flag a long chain of clauses for review",
+    "format": "md",
+    "input": "The Actor starts with the default options, and you can override them using URL query parameters, but long HTTP connections might break.",
+    "want": "1:1:Apify.LooseSentence:Loose sentence: 'The Actor starts with the default options, and you can override them using URL query parameters, but long HTTP connections might break': consider splitting at the conjunction for clarity (Strunk #14).\n",
+    "rule": "../styles/Apify/LooseSentence.yml"
+  },
+  {
+    "name": "LooseSentence: allow a short compound sentence",
+    "format": "md",
+    "input": "Save it, and continue.",
+    "want": "",
+    "rule": "../styles/Apify/LooseSentence.yml"
+  },
+  {
+    "name": "AcronymFirstUse: allow a definition before use",
+    "format": "md",
+    "input": "Request queue (RQ) stores requests. Use RQ again.",
+    "want": "",
+    "rule": "../styles/Apify/AcronymFirstUse.yml"
+  },
+  {
+    "name": "AcronymFirstUse: flag a use before a later definition",
+    "format": "md",
+    "input": "Use RQ first. Request queue (RQ) stores requests.",
+    "want": "1:5:Apify.AcronymFirstUse:Review whether 'RQ' needs expansion before first use. Define it if your readers may not know it.\n",
+    "rule": "../styles/Apify/AcronymFirstUse.yml"
+  },
+  {
+    "name": "AcronymFirstUse: ignore common terms, formats, and all-caps words",
+    "format": "md",
+    "input": "Use AI, API, SDK, READY, FAILED, ALL CAPS, SKILL, TL;DR, JPG, and USD.",
+    "want": "",
+    "rule": "../styles/Apify/AcronymFirstUse.yml"
+  },
+  {
+    "name": "AcronymFirstUse: ignore acronyms in code",
+    "format": "md",
+    "input": "Use `RQ` in the config.\n\n```text\nRQ\n```",
+    "want": "",
+    "rule": "../styles/Apify/AcronymFirstUse.yml"
+  },
+  {
+    "name": "AcronymFirstUse: flag an acronym from an unfamiliar domain",
+    "format": "md",
+    "input": "WCAG covers accessibility standards.",
+    "want": "1:1:Apify.AcronymFirstUse:Review whether 'WCAG' needs expansion before first use. Define it if your readers may not know it.\n",
+    "rule": "../styles/Apify/AcronymFirstUse.yml"
+  },
+  {
+    "name": "SubjectCenteringWe: flag user-as-object framing",
+    "format": "md",
+    "input": "We let you run Actors on a schedule.",
+    "want": "1:1:Apify.SubjectCenteringWe:User-first framing: review 'We let you' to see whether it can lead with the user's action or benefit.\n",
+    "rule": "../styles/Apify/SubjectCenteringWe.yml"
+  },
+  {
+    "name": "SubjectCenteringWe: flag company-as-subject capability framing",
+    "format": "md",
+    "input": "We make it possible to scrape a site.",
+    "want": "1:1:Apify.SubjectCenteringWe:User-first framing: review 'We make it possible to' to see whether it can lead with the user's action or benefit.\n",
+    "rule": "../styles/Apify/SubjectCenteringWe.yml"
+  },
+  {
+    "name": "SubjectCenteringWe: allow concrete system action",
+    "format": "md",
+    "input": "We'll notify you when the run finishes.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectCenteringWe.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: flag a limit without recovery",
+    "format": "md",
+    "input": "You've reached the daily limit.",
+    "want": "1:8:ApifyUI.LimitWithoutNextStep:Limit without a next step: 'reached the daily limit'. Tell users when the limit resets, how to free up room, or who can help.\n",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: allow a recovery action",
+    "format": "md",
+    "input": "You've reached the daily limit. Upgrade your plan to continue.",
+    "want": "",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: allow a recovery action in the same sentence",
+    "format": "md",
+    "input": "You've reached the daily limit; remove an item to continue.",
+    "want": "",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: allow a reset time",
+    "format": "md",
+    "input": "You've reached the daily limit. Try again tomorrow.",
+    "want": "",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: allow a descriptive cap",
+    "format": "md",
+    "input": "The limit is 100 requests per hour.",
+    "want": "",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: leave API rate-limit errors alone",
+    "format": "md",
+    "input": "You have exceeded the rate limit.",
+    "want": "",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "LimitWithoutNextStep: flag a passive maximum limit",
+    "format": "md",
+    "input": "The maximum number of runs has been reached.",
+    "want": "1:1:ApifyUI.LimitWithoutNextStep:Limit without a next step: 'The maximum number of runs has been reached'. Tell users when the limit resets, how to free up room, or who can help.\n",
+    "rule": "../styles/ApifyUI/LimitWithoutNextStep.yml"
+  },
+  {
+    "name": "NumericTimePromise: flag a concrete completion estimate",
+    "format": "md",
+    "input": "The change will appear within 1 hour.",
+    "want": "1:24:Apify.NumericTimePromise:Numeric time promise: 'within 1 hour'. Verify the duration against system behavior; if it is unverified, use an honest range or omit it.\n",
+    "rule": "../styles/Apify/NumericTimePromise.yml"
+  },
+  {
+    "name": "NumericTimePromise: allow retry timing",
+    "format": "md",
+    "input": "Try again in 30 seconds.",
+    "want": "",
+    "rule": "../styles/Apify/NumericTimePromise.yml"
+  },
+  {
+    "name": "NumericTimePromise: allow a retention period",
+    "format": "md",
+    "input": "Unnamed storages are deleted after 14 days.",
+    "want": "",
+    "rule": "../styles/Apify/NumericTimePromise.yml"
+  },
+  {
+    "name": "NumericTimePromise: allow a billing cycle",
+    "format": "md",
+    "input": "The plan renews every 30 days.",
+    "want": "",
+    "rule": "../styles/Apify/NumericTimePromise.yml"
+  },
+  {
+    "name": "HiddenEmailAddress: flag a generic Markdown mailto label",
+    "format": "md",
+    "input": "[Contact support](mailto:help@example.com)",
+    "want": "1:1:Apify.HiddenEmailAddress:This email link hides its address. Consider showing the full address so readers can copy it without opening a mail app.\n",
+    "rule": "../styles/Apify/HiddenEmailAddress.yml"
+  },
+  {
+    "name": "HiddenEmailAddress: flag a generic HTML mailto label",
+    "format": "html",
+    "input": "<a href=\"mailto:help@example.com\">Contact support</a>",
+    "want": "1:1:Apify.HiddenEmailAddress:This email link hides its address. Consider showing the full address so readers can copy it without opening a mail app.\n",
+    "rule": "../styles/Apify/HiddenEmailAddress.yml"
+  },
+  {
+    "name": "HiddenEmailAddress: allow a visible email address",
+    "format": "md",
+    "input": "[help@example.com](mailto:help@example.com)",
+    "want": "",
+    "rule": "../styles/Apify/HiddenEmailAddress.yml"
+  },
+  {
+    "name": "HiddenEmailAddress: allow a non-email destination",
+    "format": "md",
+    "input": "[Contact support](https://example.com/contact)",
+    "want": "",
+    "rule": "../styles/Apify/HiddenEmailAddress.yml"
+  },
+  {
+    "name": "SuchAsEtc: flag etc. after a list containing Node.js",
+    "format": "md",
+    "input": "Tools such as JavaScript, Python, Node.js, etc. are available.",
+    "want": "1:7:Apify.SuchAsEtc:Redundant: 'such as JavaScript, Python, Node.js, etc': 'such as' already implies the list is non-exhaustive. Remove 'etc.'\n",
+    "rule": "../styles/Apify/SuchAsEtc.yml"
+  },
+  {
+    "name": "OneOnOneUsage: review a one-on-one meeting",
+    "format": "md",
+    "input": "Book a one-on-one with your manager.",
+    "want": "1:8:Apify.OneOnOneUsage:Review 'one-on-one'. If you mean the meeting, use '1on1'.\n",
+    "rule": "../styles/Apify/OneOnOneUsage.yml"
+  },
+  {
+    "name": "OneOnOneUsage: allow the approved meeting term",
+    "format": "md",
+    "input": "Book a 1on1 with your manager.",
+    "want": "",
+    "rule": "../styles/Apify/OneOnOneUsage.yml"
+  },
+  {
+    "name": "LargeNumberAbbreviation: review a grouped seven-digit quantity",
+    "format": "md",
+    "input": "The project had 1,500,000 downloads.",
+    "want": "1:17:Apify.LargeNumberAbbreviation:Review large number '1,500,000'. In prose, a k, M, or B abbreviation may be easier to scan. Keep the full value when precision, pricing, or emphasis calls for it.\n",
+    "rule": "../styles/Apify/LargeNumberAbbreviation.yml"
+  },
+  {
+    "name": "LargeNumberAbbreviation: allow an abbreviated quantity",
+    "format": "md",
+    "input": "The project had 1.5M downloads.",
+    "want": "",
+    "rule": "../styles/Apify/LargeNumberAbbreviation.yml"
+  },
+  {
+    "name": "LargeNumberAbbreviation: allow a full thousand in a price",
+    "format": "md",
+    "input": "The price is $0.30 per 1,000 results.",
+    "want": "",
+    "rule": "../styles/Apify/LargeNumberAbbreviation.yml"
+  },
+  {
+    "name": "LargeNumberAbbreviation: allow an exact number in code",
+    "format": "md",
+    "input": "Use `1,500,000` as the exact identifier.",
+    "want": "",
+    "rule": "../styles/Apify/LargeNumberAbbreviation.yml"
+  },
+  {
+    "name": "DateFormat: flag an ordinal day",
+    "format": "md",
+    "input": "Launch on August 5th, 2024.",
+    "want": "1:11:Apify.DateFormat:In prose, use a full month, day, and year with no ordinal suffix: 'August 5, 2024'. Keep required system formats.\n",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "DateFormat: flag an abbreviated month",
+    "format": "md",
+    "input": "Launch on Aug 5, 2024.",
+    "want": "1:11:Apify.DateFormat:In prose, use a full month, day, and year with no ordinal suffix: 'August 5, 2024'. Keep required system formats.\n",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "DateFormat: flag a missing day-year comma",
+    "format": "md",
+    "input": "Launch on August 5 2024.",
+    "want": "1:11:Apify.DateFormat:In prose, use a full month, day, and year with no ordinal suffix: 'August 5, 2024'. Keep required system formats.\n",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "DateFormat: allow the approved written date",
+    "format": "md",
+    "input": "Launch on August 5, 2024.",
+    "want": "",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "DateFormat: allow an ISO date in code",
+    "format": "md",
+    "input": "Use `2024-08-05` in the API.",
+    "want": "",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "NumberSeparators: flag European thousands",
+    "format": "md",
+    "input": "The cost is $1.000.",
+    "want": "",
+    "rule": "../styles/Apify/NumberSeparators.yml"
+  },
+  {
+    "name": "NumberSeparators: flag European decimal abbreviation",
+    "format": "md",
+    "input": "It costs $9,8M.",
+    "want": "1:11:Apify.NumberSeparators:Possible number format issue in '9,8M'. Use commas for thousands and periods for decimals; check years, IDs, ports, versions, and code values.\n",
+    "rule": "../styles/Apify/NumberSeparators.yml"
+  },
+  {
+    "name": "NumberSeparators: allow US notation",
+    "format": "md",
+    "input": "It costs $9.8M or $1,000.",
+    "want": "",
+    "rule": "../styles/Apify/NumberSeparators.yml"
+  },
+  {
+    "name": "LatinSentenceStart: flag E.g. at sentence start",
+    "format": "md",
+    "input": "E.g., Node.js is popular.",
+    "want": "1:1:Apify.LatinSentenceStart:Don't start a sentence with 'E.g., ': use 'For example' or 'That is' instead.\n",
+    "rule": "../styles/Apify/LatinSentenceStart.yml"
+  },
+  {
+    "name": "LatinSentenceStart: flag I.e. after a sentence break",
+    "format": "md",
+    "input": "Use one option. I.e., the default.",
+    "want": "1:17:Apify.LatinSentenceStart:Don't start a sentence with 'I.e., ': use 'For example' or 'That is' instead.\n",
+    "rule": "../styles/Apify/LatinSentenceStart.yml"
+  },
+  {
+    "name": "LatinSentenceStart: allow e.g. inside a sentence",
+    "format": "md",
+    "input": "Use tools, e.g. Node.js, for this.",
+    "want": "",
+    "rule": "../styles/Apify/LatinSentenceStart.yml"
+  },
+  {
+    "name": "SentenceCaseLists: flag title case in a list item",
+    "format": "md",
+    "input": "- Configure The proxy settings page.",
+    "want": "1:13:Apify.SentenceCaseLists:Possible title case in list item: 'The'. Use sentence case unless this is a proper name.\n",
+    "rule": "../styles/Apify/SentenceCaseLists.yml"
+  },
+  {
+    "name": "SentenceCaseLists: allow sentence case list items",
+    "format": "md",
+    "input": "- Configure the proxy settings page.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseLists.yml"
+  },
+  {
+    "name": "SentenceCaseLists: allow proper names in list items",
+    "format": "md",
+    "input": "- Install Node.js and GitHub CLI.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseLists.yml"
+  },
+  {
+    "name": "UiElementFormatting: flag an unformatted UI label",
+    "format": "md",
+    "input": "Click the Save button.",
+    "want": "1:1:Apify.UiElementFormatting:Use bold for the exact UI label, not its element type: 'Click the Save button'.\n",
+    "rule": "../styles/Apify/UiElementFormatting.yml"
+  },
+  {
+    "name": "UiElementFormatting: flag a quoted UI label",
+    "format": "md",
+    "input": "Select \"Team settings\".",
+    "want": "1:1:Apify.UiElementFormatting:Use bold for the exact UI label, not its element type: 'Select \"Team settings\"'.\n",
+    "rule": "../styles/Apify/UiElementFormatting.yml"
+  },
+  {
+    "name": "UiElementFormatting: allow a bold UI label",
+    "format": "md",
+    "input": "Click **Save** button.",
+    "want": "",
+    "rule": "../styles/Apify/UiElementFormatting.yml"
+  },
+  {
+    "name": "UiElementFormatting: allow code syntax",
+    "format": "md",
+    "input": "Set `maxRequestRetries` to 5.",
+    "want": "",
+    "rule": "../styles/Apify/UiElementFormatting.yml"
+  },
+  {
+    "name": "ItalicUiLabel: flag an italicized UI label",
+    "format": "md",
+    "input": "Click *Save* button.",
+    "want": "1:1:Apify.ItalicUiLabel:Use bold for a UI label, not italics: 'Click *Save* button'.\n",
+    "rule": "../styles/Apify/ItalicUiLabel.yml"
+  },
+  {
+    "name": "ItalicUiLabel: allow a bold UI label",
+    "format": "md",
+    "input": "Click **Save** button.",
+    "want": "",
+    "rule": "../styles/Apify/ItalicUiLabel.yml"
+  },
+  {
+    "name": "CodeFormatting: flag a bare camelCase identifier",
+    "format": "md",
+    "input": "Set maxRequestRetries to 5.",
+    "want": "1:5:Apify.CodeFormatting:If 'maxRequestRetries' is a code identifier or CLI flag, format it with backticks.\n",
+    "rule": "../styles/Apify/CodeFormatting.yml"
+  },
+  {
+    "name": "CodeFormatting: flag a bare CLI flag",
+    "format": "md",
+    "input": "Run --output-format json.",
+    "want": "1:5:Apify.CodeFormatting:If '--output-format' is a code identifier or CLI flag, format it with backticks.\n",
+    "rule": "../styles/Apify/CodeFormatting.yml"
+  },
+  {
+    "name": "CodeFormatting: allow an inline code identifier",
+    "format": "md",
+    "input": "Set `maxRequestRetries` to 5.",
+    "want": "",
+    "rule": "../styles/Apify/CodeFormatting.yml"
+  },
+  {
+    "name": "CodeFormatting: allow mixed-case brands",
+    "format": "md",
+    "input": "Use iPhone and macOS.",
+    "want": "",
+    "rule": "../styles/Apify/CodeFormatting.yml"
+  },
+  {
+    "name": "MixedListPunctuation: flag a mixed list once",
+    "format": "md",
+    "input": "- Profile data.\n- Follower counts",
+    "want": "2:1:Apify.MixedListPunctuation:Use end punctuation consistently within each list. Use periods on full sentences and no end punctuation on fragments.\n",
+    "rule": "../styles/Apify/MixedListPunctuation.yml"
+  },
+  {
+    "name": "MixedListPunctuation: allow full sentence list items",
+    "format": "md",
+    "input": "- Profile data is useful.\n- Follower counts are useful.",
+    "want": "",
+    "rule": "../styles/Apify/MixedListPunctuation.yml"
+  },
+  {
+    "name": "MixedListPunctuation: allow fragment list items",
+    "format": "md",
+    "input": "- Profile data\n- Follower counts",
+    "want": "",
+    "rule": "../styles/Apify/MixedListPunctuation.yml"
+  },
+  {
+    "name": "MixedListPunctuation: ignore fenced list examples",
+    "format": "md",
+    "input": "```md\n- Profile data.\n- Follower counts\n```",
+    "want": "",
+    "rule": "../styles/Apify/MixedListPunctuation.yml"
+  },
+  {
+    "name": "MixedListPunctuation: check nested lists independently",
+    "format": "md",
+    "input": "- Outer item\n  - Inner sentence.\n  - Inner fragment",
+    "want": "3:1:Apify.MixedListPunctuation:Use end punctuation consistently within each list. Use periods on full sentences and no end punctuation on fragments.\n",
+    "rule": "../styles/Apify/MixedListPunctuation.yml"
+  },
+  {
+    "name": "MixedListPunctuation: allow blank lines between list items",
+    "format": "md",
+    "input": "- Profile data.\n\n- Follower counts.",
+    "want": "",
+    "rule": "../styles/Apify/MixedListPunctuation.yml"
+  },
+  {
+    "name": "FirstPersonVoice: flag first-person singular in content",
+    "format": "md",
+    "input": "I use Actors to collect data.",
+    "want": "1:1:ApifyContent.FirstPersonVoice:Review first-person voice: 'I'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value.\n",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "FirstPersonVoice: flag possessive platform claim in content",
+    "format": "md",
+    "input": "Try some of our Actors.",
+    "want": "1:13:ApifyContent.FirstPersonVoice:Review first-person voice: 'our Actors'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value.\n",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "FirstPersonVoice: review self-congratulatory we in content",
+    "format": "md",
+    "input": "We've tested this thoroughly.",
+    "want": "1:1:ApifyContent.FirstPersonVoice:Review first-person voice: 'We've tested'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value.\n",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "FirstPersonVoice: allow concrete team action in content",
+    "format": "md",
+    "input": "We shipped the feature on Tuesday.",
+    "want": "",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "FirstPersonVoice: review capitalized self-congratulatory we in content",
+    "format": "md",
+    "input": "We've tested this thoroughly.",
+    "want": "1:1:ApifyContent.FirstPersonVoice:Review first-person voice: 'We've tested'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value.\n",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "SuchAsEtc: allow such as without etc",
+    "format": "md",
+    "input": "The feature supports use cases such as lead generation and competitor tracking.",
+    "want": "",
+    "rule": "../styles/Apify/SuchAsEtc.yml"
+  },
+  {
+    "name": "SentenceCaseText: flag title case in prose",
+    "format": "md",
+    "input": "Store And Manage Data In The Cloud.",
+    "want": "1:1:Apify.SentenceCaseText:Possible title case in prose: 'Store And Manage Data In The'. Use sentence case unless this is a proper noun or an approved title.\n",
+    "rule": "../styles/Apify/SentenceCaseText.yml"
+  },
+  {
+    "name": "SentenceCaseText: allow sentence case prose",
+    "format": "md",
+    "input": "Store and manage data in the cloud.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseText.yml"
+  },
+  {
+    "name": "SentenceCaseText: allow capitalized proper nouns",
+    "format": "md",
+    "input": "Use Website Content Crawler in Apify Console.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseText.yml"
+  },
+  {
+    "name": "SuchAsComma: flag a comma immediately after such as",
+    "format": "md",
+    "input": "I like Actors such as, Web Scraper and Instagram Scraper.",
+    "want": "1:15:Apify.SuchAsComma:Review the comma after 'such as': 'such as,'. Remove it unless it opens a parenthetical aside.\n",
+    "rule": "../styles/Apify/SuchAsComma.yml"
+  },
+  {
+    "name": "SuchAsComma: allow a parenthetical example",
+    "format": "md",
+    "input": "Use tools such as, for example, Playwright.",
+    "want": "",
+    "rule": "../styles/Apify/SuchAsComma.yml"
+  },
+  {
+    "name": "SuchAsComma: allow such as without a comma",
+    "format": "md",
+    "input": "Use tools such as Playwright.",
+    "want": "",
+    "rule": "../styles/Apify/SuchAsComma.yml"
+  },
+  {
+    "name": "SentenceCaseText: allow a quoted approved title",
+    "format": "md",
+    "input": "\"Store And Manage Data In The Cloud\" is a published title.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseText.yml"
+  },
+  {
+    "name": "SentenceCaseText: allow a linked title",
+    "format": "md",
+    "input": "See [Store And Manage Data In The Cloud](https://example.com).",
+    "want": "",
+    "rule": "../styles/Apify/SentenceCaseText.yml"
+  },
+  {
+    "name": "DateFormat: flag an unambiguous numeric date in prose",
+    "format": "md",
+    "input": "Launch on 2024-08-05.",
+    "want": "1:11:Apify.DateFormat:In prose, use a full month, day, and year with no ordinal suffix: 'August 5, 2024'. Keep required system formats.\n",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "DateFormat: allow an Apify Console system date",
+    "format": "md",
+    "input": "Apify Console uses 2024-08-05.",
+    "want": "",
+    "rule": "../styles/Apify/DateFormat.yml"
+  },
+  {
+    "name": "FirstPersonVoice: flag sentence-initial possessive our",
+    "format": "md",
+    "input": "Our Actors support your workflow.",
+    "want": "1:1:ApifyContent.FirstPersonVoice:Review first-person voice: 'Our Actors'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value.\n",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "FirstPersonVoice: flag company-centered offer",
+    "format": "md",
+    "input": "We offer a package manager for installation.",
+    "want": "1:1:ApifyContent.FirstPersonVoice:Review first-person voice: 'We offer'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value.\n",
+    "rule": "../styles/ApifyContent/FirstPersonVoice.yml"
+  },
+  {
+    "name": "EmDashSpacing: flag an unspaced em dash",
+    "format": "md",
+    "input": "Selenium is versatile—it works for testing too.",
+    "want": "1:13:ApifyContent.EmDashSpacing:Put a space on each side of the em dash in 'versatile—it'.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: flag an em dash with a space after only",
+    "format": "md",
+    "input": "The run failed— check the log.",
+    "want": "1:9:ApifyContent.EmDashSpacing:Put a space on each side of the em dash in 'failed—'.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: flag an em dash with a space before only",
+    "format": "md",
+    "input": "The run failed —check the log.",
+    "want": "1:16:ApifyContent.EmDashSpacing:Put a space on each side of the em dash in '—check'.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow a spaced em dash",
+    "format": "md",
+    "input": "The run failed — check the log.",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow a quote attribution",
+    "format": "md",
+    "input": "— Ryo Chiba, co-founder",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow an em dash that stands alone",
+    "format": "md",
+    "input": "Memory: —",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow an en dash in a number range",
+    "format": "md",
+    "input": "Open 8–10 pm on pages 1–5.",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow hair spaces around an em dash",
+    "format": "md",
+    "input": "The run failed — check the log.",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "EmDashSpacing: allow non-breaking spaces around an em dash",
+    "format": "html",
+    "input": "<p>The run failed&nbsp;—&nbsp;check the log.</p>",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "ActorNameSuffix: flag Actor after an Actor name",
+    "format": "md",
+    "input": "Use the Website Content Crawler Actor to extract text.",
+    "want": "1:5:Apify.ActorNameSuffix:Use the Actor name alone in 'the Website Content Crawler Actor'. Drop 'Actor' after the name and any 'the' before it.\n",
+    "rule": "../styles/Apify/ActorNameSuffix.yml"
+  },
+  {
+    "name": "ActorNameSuffix: flag Actor after a name that opens the sentence",
+    "format": "md",
+    "input": "The Instagram Scraper Actor returns profile data.",
+    "want": "1:1:Apify.ActorNameSuffix:Use the Actor name alone in 'The Instagram Scraper Actor'. Drop 'Actor' after the name and any 'the' before it.\n",
+    "rule": "../styles/Apify/ActorNameSuffix.yml"
+  },
+  {
+    "name": "ActorNameSuffix: flag Actor after a name with no article",
+    "format": "md",
+    "input": "You can run Google Maps Scraper Actor on a schedule.",
+    "want": "1:13:Apify.ActorNameSuffix:Use the Actor name alone in 'Google Maps Scraper Actor'. Drop 'Actor' after the name and any 'the' before it.\n",
+    "rule": "../styles/Apify/ActorNameSuffix.yml"
+  },
+  {
+    "name": "ActorNameSuffix: flag Actor after RAG Web Browser",
+    "format": "md",
+    "input": "Call the RAG Web Browser Actor from your agent.",
+    "want": "1:6:Apify.ActorNameSuffix:Use the Actor name alone in 'the RAG Web Browser Actor'. Drop 'Actor' after the name and any 'the' before it.\n",
+    "rule": "../styles/Apify/ActorNameSuffix.yml"
+  },
+  {
+    "name": "ActorNameSuffix: allow an Actor name alone",
+    "format": "md",
+    "input": "Use Website Content Crawler to extract text.",
+    "want": "",
+    "rule": "../styles/Apify/ActorNameSuffix.yml"
+  },
+  {
+    "name": "ActorNameSuffix: allow an Actor name described as an Actor",
+    "format": "md",
+    "input": "Website Content Crawler is a popular Actor.",
+    "want": "",
+    "rule": "../styles/Apify/ActorNameSuffix.yml"
+  },
+  {
+    "name": "ActorNameSuffix: allow a generic scraper Actor",
+    "format": "md",
+    "input": "The Scraper Actor in this lesson is a template.",
+    "want": "",
+    "rule": "../styles/Apify/ActorNameSuffix.yml"
+  },
+  {
+    "name": "ActorNameSuffix: allow a lowercase scraper Actor",
+    "format": "md",
+    "input": "Build a scraper Actor with the Apify SDK.",
+    "want": "",
+    "rule": "../styles/Apify/ActorNameSuffix.yml"
+  },
+  {
+    "name": "ActorNameSuffix: allow an Actor name modifying another noun",
+    "format": "md",
+    "input": "The Instagram Scraper output includes profile data.",
+    "want": "",
+    "rule": "../styles/Apify/ActorNameSuffix.yml"
+  },
+  {
+    "name": "EmDashSpacing: flag a line-opening dash without following space",
+    "format": "md",
+    "input": "First line.\n—Ryo Chiba, co-founder",
+    "want": "2:1:ApifyContent.EmDashSpacing:Put a space on each side of the em dash in '—Ryo'.\n",
+    "rule": "../styles/ApifyContent/EmDashSpacing.yml"
+  },
+  {
+    "name": "Microcopy 8: flag placeholder that gives an instruction",
+    "format": "md",
+    "input": "Type your email address",
+    "want": "1:1:ApifyUI.PlaceholderAsGuidance:Placeholder-as-guidance: 'Type your': this instruction disappears when the user starts typing.\n",
+    "rule": "../styles/ApifyUI/PlaceholderAsGuidance.yml"
+  },
+  {
+    "name": "Microcopy 8: flag the guide's instructional URL placeholder",
+    "format": "md",
+    "input": "Enter the URL of the page you want to scrape",
+    "want": "1:1:ApifyUI.PlaceholderAsGuidance:Placeholder-as-guidance: 'Enter the': this instruction disappears when the user starts typing.\n",
+    "rule": "../styles/ApifyUI/PlaceholderAsGuidance.yml"
+  },
+  {
+    "name": "Microcopy 8: allow a concrete placeholder example",
+    "format": "md",
+    "input": "alex@example.com",
+    "want": "",
+    "rule": "../styles/ApifyUI/PlaceholderAsGuidance.yml"
+  },
+  {
+    "name": "Microcopy 1 and 5: flag an unspecified default",
+    "format": "md",
+    "input": "Leave empty for the default",
+    "want": "1:1:ApifyUI.VagueDefault:Vague default: 'Leave empty for the default': describe what happens when empty (e.g. 'Leave empty to use the Actor description').\n",
+    "rule": "../styles/ApifyUI/VagueDefault.yml"
+  },
+  {
+    "name": "Microcopy 1 and 5: allow a described default behavior",
+    "format": "md",
+    "input": "Leave empty to use the Actor description",
+    "want": "",
+    "rule": "../styles/ApifyUI/VagueDefault.yml"
+  },
+  {
+    "name": "Microcopy 8: flag step-by-step UI instructions",
+    "format": "md",
+    "input": "Follow these steps to connect your account.",
+    "want": "1:1:ApifyUI.InstructionsBloat:Instructions bloat: 'Follow these steps': if the UI needs instructions, consider whether the design could be clearer.\n",
+    "rule": "../styles/ApifyUI/InstructionsBloat.yml"
+  },
+  {
+    "name": "Microcopy 8: allow a concise direct instruction",
+    "format": "md",
+    "input": "Connect your account.",
+    "want": "",
+    "rule": "../styles/ApifyUI/InstructionsBloat.yml"
+  },
+  {
+    "name": "Microcopy 1: flag a dead-end retry message",
+    "format": "md",
+    "input": "Please try again later.",
+    "want": "1:1:ApifyUI.DeadEndPatterns:Dead-end pattern: 'Please try again later' gives no actionable next step. Add a specific CTA.\n",
+    "rule": "../styles/ApifyUI/DeadEndPatterns.yml"
+  },
+  {
+    "name": "Microcopy 1: allow a retry message with a recovery path",
+    "format": "md",
+    "input": "Try again in 10 minutes.",
+    "want": "",
+    "rule": "../styles/ApifyUI/DeadEndPatterns.yml"
+  },
+  {
+    "name": "Microcopy 1 and 5: flag a mouse action for a semantic control",
+    "format": "md",
+    "input": "Click the toggle to enable automatic updates.",
+    "want": "1:1:ApifyUI.WrongVerbForControl:Verb-element mismatch: 'Click the toggle': the verb describes a mouse action, not the user's intent.\n",
+    "rule": "../styles/ApifyUI/WrongVerbForControl.yml"
+  },
+  {
+    "name": "Microcopy 1 and 5: allow an intent-led control instruction",
+    "format": "md",
+    "input": "Enable automatic updates.",
+    "want": "",
+    "rule": "../styles/ApifyUI/WrongVerbForControl.yml"
+  },
+  {
+    "name": "Microcopy 5: flag a meta-qualifier without an example",
+    "format": "md",
+    "input": "Choose a meaningful name.",
+    "want": "1:10:ApifyUI.MetaQualifiers:Meta-qualifier: 'meaningful'. State the constraint or show an example.\n",
+    "rule": "../styles/ApifyUI/MetaQualifiers.yml"
+  },
+  {
+    "name": "Microcopy 5: allow a specific event determiner",
+    "format": "md",
+    "input": "Run this for specific events.",
+    "want": "",
+    "rule": "../styles/ApifyUI/MetaQualifiers.yml"
+  },
+  {
+    "name": "Microcopy 5: flag future tense for a definite state change",
+    "format": "md",
+    "input": "Your schedule will become active after you save it.",
+    "want": "1:15:ApifyUI.StaleFuture:Consider present tense: 'will become': if this describes a definite state change, 'becomes/remains/stays' may be more direct.\n",
+    "rule": "../styles/ApifyUI/StaleFuture.yml"
+  },
+  {
+    "name": "Microcopy 5: allow future tense for a contingent outcome",
+    "format": "md",
+    "input": "Your schedule becomes active after you save it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/StaleFuture.yml"
+  },
+  {
+    "name": "Microcopy 8: flag a verbose confirmation preamble",
+    "format": "md",
+    "input": "Do you want to save these changes?",
+    "want": "1:1:ApifyUI.VerboseConfirmation:Verbose confirmation: 'Do you want to': lead with the action directly. Drop 'Do you want to.'\n",
+    "rule": "../styles/ApifyUI/VerboseConfirmation.yml"
+  },
+  {
+    "name": "Microcopy 8: allow a consequential confirmation question",
+    "format": "md",
+    "input": "Do you want to delete this account?",
+    "want": "",
+    "rule": "../styles/ApifyUI/VerboseConfirmation.yml"
+  },
+  {
+    "name": "Microcopy 4: flag system-narrated help text",
+    "format": "md",
+    "input": "This is used to limit the number of requests.",
+    "want": "1:1:ApifyUI.HelptextNarrator:Narrator voice: 'This is used to' describes system behavior. Rewrite as a user instruction (e.g. 'Leave empty to use the default').\n",
+    "rule": "../styles/ApifyUI/HelptextNarrator.yml"
+  },
+  {
+    "name": "Microcopy 4: allow direct user instruction in help text",
+    "format": "md",
+    "input": "Set a limit on the number of requests.",
+    "want": "",
+    "rule": "../styles/ApifyUI/HelptextNarrator.yml"
+  },
+  {
+    "name": "Microcopy 5: flag an abstractly broad scope",
+    "format": "md",
+    "input": "This removes everything connected to the account.",
+    "want": "1:14:ApifyUI.VagueScope:Vague scope: 'everything connected': name what's actually affected instead of using abstract amplifiers.\n",
+    "rule": "../styles/ApifyUI/VagueScope.yml"
+  },
+  {
+    "name": "Microcopy 5: allow a named affected resource",
+    "format": "md",
+    "input": "This removes all connected proxy groups.",
+    "want": "",
+    "rule": "../styles/ApifyUI/VagueScope.yml"
+  },
+  {
+    "name": "Microcopy 4: flag impersonal system-first wording",
+    "format": "md",
+    "input": "The system will retry the request.",
+    "want": "1:1:ApifyUI.ImpersonalSystemVoice:Impersonal system voice: 'The system will': could this speak more directly? Nobody says 'the system will...' in conversation.\n",
+    "rule": "../styles/ApifyUI/ImpersonalSystemVoice.yml"
+  },
+  {
+    "name": "Microcopy 4: allow a direct system action",
+    "format": "md",
+    "input": "We'll retry the request.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ImpersonalSystemVoice.yml"
+  },
+  {
+    "name": "Microcopy 1: flag a detached recommendation",
+    "format": "md",
+    "input": "It is recommended to restart the Actor.",
+    "want": "1:1:ApifyUI.ImpersonalRecommendation:Impersonal recommendation: 'It is recommended to'. Use imperative. tell the user what to do.\n",
+    "rule": "../styles/ApifyUI/ImpersonalRecommendation.yml"
+  },
+  {
+    "name": "Microcopy 1: allow a direct recommendation",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ImpersonalRecommendation.yml"
+  },
+  {
+    "name": "Microcopy 4: flag self-referential product wording",
+    "format": "md",
+    "input": "Apify will store your results.",
+    "want": "1:1:ApifyUI.SelfReferential:Self-referential: 'Apify will': the user is already in this product. Name the outcome, not the brand.\n",
+    "rule": "../styles/ApifyUI/SelfReferential.yml"
+  },
+  {
+    "name": "Microcopy 4: allow an external Store destination",
+    "format": "md",
+    "input": "Publish this Actor to Apify Store.",
+    "want": "",
+    "rule": "../styles/ApifyUI/SelfReferential.yml"
+  },
+  {
+    "name": "Microcopy 8: flag a purpose gerund",
+    "format": "md",
+    "input": "Use this for running multiple requests.",
+    "want": "1:1:ApifyUI.PurposeGerund:Purpose gerund: 'Use this to run multiple requests' instead of 'Use this for running multiple requests'. Use the infinitive after 'Use this'.\n",
+    "rule": "../styles/ApifyUI/PurposeGerund.yml"
+  },
+  {
+    "name": "Microcopy 8: allow an infinitive purpose",
+    "format": "md",
+    "input": "Use this to run multiple requests.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PurposeGerund.yml"
+  },
+  {
+    "name": "Microcopy 5: flag entering a person instead of their data",
+    "format": "md",
+    "input": "Enter the user to invite.",
+    "want": "1:1:ApifyUI.EnterHumanNoun:Action-object mismatch: 'Enter the user': you enter data (a name, ID, address), not a person. Consider 'Enter the name of the [person]' instead.\n",
+    "rule": "../styles/ApifyUI/EnterHumanNoun.yml"
+  },
+  {
+    "name": "Microcopy 5: allow entering a person's identifier",
+    "format": "md",
+    "input": "Enter an email address for the user.",
+    "want": "",
+    "rule": "../styles/ApifyUI/EnterHumanNoun.yml"
+  },
+  {
+    "name": "Microcopy 8: flag unnecessary notification preamble",
+    "format": "md",
+    "input": "Alternatively, you can select the Actor.",
+    "want": "1:1:ApifyUI.NotificationPatterns:Notification copy: 'Or' instead of 'Alternatively, you can'.\n",
+    "rule": "../styles/ApifyUI/NotificationPatterns.yml"
+  },
+  {
+    "name": "Microcopy 8: allow direct notification instruction",
+    "format": "md",
+    "input": "Select the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/NotificationPatterns.yml"
+  },
+  {
+    "name": "Microcopy 5: flag a contextless status explanation",
+    "format": "md",
+    "input": "Aborted because the Actor exceeded its limit.",
+    "want": "1:1:ApifyUI.BareParticipleOpener:Bare participle opener: 'Aborted because' has no subject. Consider 'This [noun] was ...' or restructure.\n",
+    "rule": "../styles/ApifyUI/BareParticipleOpener.yml"
+  },
+  {
+    "name": "Microcopy 5: allow a short status badge",
+    "format": "md",
+    "input": "Aborted",
+    "want": "",
+    "rule": "../styles/ApifyUI/BareParticipleOpener.yml"
+  },
+  {
+    "name": "Microcopy 6: flag lowercase text after an emoji",
+    "format": "md",
+    "input": "🚀 launch your Actor",
+    "want": "1:1:ApifyUI.EmojiCapitalization:Emoji capitalization: '🚀 l'. Capitalize after leading emoji.\n",
+    "rule": "../styles/ApifyUI/EmojiCapitalization.yml"
+  },
+  {
+    "name": "Microcopy 6: allow sentence case after an emoji",
+    "format": "md",
+    "input": "🚀 Launch your Actor",
+    "want": "",
+    "rule": "../styles/ApifyUI/EmojiCapitalization.yml"
+  },
+  {
+    "name": "Microcopy 1: allow a short confirmation title whose body is separate",
+    "format": "md",
+    "input": "Delete all builds?",
+    "want": "",
+    "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
+  },
+  {
+    "name": "Microcopy 1: flag a verbose destructive confirmation without consequences",
+    "format": "md",
+    "input": "Are you sure you want to delete all builds?",
+    "want": "1:1:ApifyUI.PrecisionMarkers:Missing consequence marker: 'Are you sure you want to delete': destructive actions should state what will be lost or that the action can't be undone.\n",
+    "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
+  },
+  {
+    "name": "Microcopy 1: allow a destructive confirmation with consequences",
+    "format": "md",
+    "input": "Delete all builds? This can't be undone.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
+  },
+  {
+    "name": "Microcopy 1: allow the recommended short title for this Actor",
+    "format": "md",
+    "input": "Delete this Actor?",
+    "want": "",
+    "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
+  },
+  {
+    "name": "Microcopy 1: allow recommended confirmation buttons",
+    "format": "md",
+    "input": "**Delete task** / **Cancel**",
+    "want": "",
+    "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
+  },
+  {
+    "name": "Microcopy 1: an unrelated second sentence does not supply consequences",
+    "format": "md",
+    "input": "Are you sure you want to delete all builds? This operation takes a few seconds.",
+    "want": "1:1:ApifyUI.PrecisionMarkers:Missing consequence marker: 'Are you sure you want to delete': destructive actions should state what will be lost or that the action can't be undone.\n",
+    "rule": "../styles/ApifyUI/PrecisionMarkers.yml"
+  },
+  {
+    "name": "Microcopy 5: flag privacy language for review",
+    "format": "md",
+    "input": "Personal data must not be shared with third parties.",
+    "want": "1:15:ApifyUI.ComplianceLanguage:Compliance language: 'must not be shared': this string contains legal/privacy restrictions. Verify all restrictions are preserved in any rewrite.\n",
+    "rule": "../styles/ApifyUI/ComplianceLanguage.yml"
+  },
+  {
+    "name": "Microcopy 5: allow copy without a privacy restriction",
+    "format": "md",
+    "input": "Team settings are available in the workspace.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ComplianceLanguage.yml"
+  },
+  {
+    "name": "Microcopy 1: flag UI narration instead of its purpose",
+    "format": "md",
+    "input": "This is the field for your API token.",
+    "want": "1:1:ApifyUI.MetaDescription:Meta-description: 'This is the field': describe what it does or why it matters, not what it's.\n",
+    "rule": "../styles/ApifyUI/MetaDescription.yml"
+  },
+  {
+    "name": "Microcopy 1: allow a direct conditional instruction",
+    "format": "md",
+    "input": "Use this to set a limit when needed.",
+    "want": "",
+    "rule": "../styles/ApifyUI/MetaDescription.yml"
+  },
+  {
+    "name": "Microcopy 10: flag copy that assumes the user's reaction",
+    "format": "md",
+    "input": "You'll love the new dashboard.",
+    "want": "1:1:ApifyUI.AssumedEmotion:Assumed emotion: 'You'll love'. State what happened: let the user decide how they feel about it.\n",
+    "rule": "../styles/ApifyUI/AssumedEmotion.yml"
+  },
+  {
+    "name": "Microcopy 10: allow a neutral welcome",
+    "format": "md",
+    "input": "Welcome to your workspace.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AssumedEmotion.yml"
+  },
+  {
+    "name": "Microcopy 1: flag an apology without context or recovery",
+    "format": "md",
+    "input": "We apologize for the inconvenience.",
+    "want": "1:1:ApifyUI.DeadEndApology:Generic apology: 'We apologize for the inconvenience'. State what happened and what the user can do next; keep an apology only when it adds useful empathy.\n",
+    "rule": "../styles/ApifyUI/DeadEndApology.yml"
+  },
+  {
+    "name": "Microcopy 1: allow an apology paired with impact and recovery",
+    "format": "md",
+    "input": "We apologize for the inconvenience. We couldn't save your changes. Try again.",
+    "want": "",
+    "rule": "../styles/ApifyUI/DeadEndApology.yml"
+  },
+  {
+    "name": "Microcopy 1: flag an overlong confirmation preamble",
+    "format": "md",
+    "input": "Do you wish to proceed with this action?",
+    "want": "1:1:ApifyUI.ConfirmationDialogs:Replace robotic phrase: 'Do you want to proceed?' instead of 'Do you wish to proceed with this action'.\n",
+    "rule": "../styles/ApifyUI/ConfirmationDialogs.yml"
+  },
+  {
+    "name": "Microcopy 1: preserve a consequential confirmation",
+    "format": "md",
+    "input": "Do you want to delete this price override? This can't be undone.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ConfirmationDialogs.yml"
+  },
+  {
+    "name": "Microcopy 8: flag possessive filler",
+    "format": "md",
+    "input": "The Actor will delete all of its runs.",
+    "want": "1:23:ApifyUI.PossessiveFiller:Possessive filler: 'all ' instead of 'all of its '.\n",
+    "rule": "../styles/ApifyUI/PossessiveFiller.yml"
+  },
+  {
+    "name": "Microcopy 8: allow concise possessive wording",
+    "format": "md",
+    "input": "The Actor will delete all runs.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PossessiveFiller.yml"
+  },
+  {
+    "name": "Microcopy 3: flag a noun-phrase settings label",
+    "format": "md",
+    "input": "Advanced Settings",
+    "want": "1:1:ApifyUI.NamingAsExplanation:Label 'Advanced Settings' is a noun phrase. Consider describing what the user can do: 'Configure proxy routing' rather than 'Proxy Configuration'.\n",
+    "rule": "../styles/ApifyUI/NamingAsExplanation.yml"
+  },
+  {
+    "name": "Microcopy 3: allow an action-led settings label",
+    "format": "md",
+    "input": "Configure proxy routing",
+    "want": "",
+    "rule": "../styles/ApifyUI/NamingAsExplanation.yml"
+  },
+  {
+    "name": "Microcopy 5: flag imprecise support wording",
+    "format": "md",
+    "input": "If you think this is wrong, contact support.",
+    "want": "1:1:ApifyUI.PreciseSupportPhrasing:Prefer precise term: 'if you think this is an error' instead of 'If you think this is wrong' when directing to support.\n",
+    "rule": "../styles/ApifyUI/PreciseSupportPhrasing.yml"
+  },
+  {
+    "name": "Microcopy 5: allow precise support wording",
+    "format": "md",
+    "input": "If you think this is an error, contact support.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PreciseSupportPhrasing.yml"
+  },
+  {
+    "name": "Microcopy 4: flag distant third-person instructions",
+    "format": "md",
+    "input": "Users can run Actors from the Console.",
+    "want": "1:1:ApifyUI.ThirdPersonShift:Use 'you' if this refers to the reader. Keep third person if it refers to someone else.\n",
+    "rule": "../styles/ApifyUI/ThirdPersonShift.yml"
+  },
+  {
+    "name": "Microcopy 4: allow direct address",
+    "format": "md",
+    "input": "You can run Actors from the Console.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ThirdPersonShift.yml"
+  },
+  {
+    "name": "Microcopy 4: allow the guide-approved fields-users wording",
+    "format": "md",
+    "input": "Select which fields users need to run your task.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ThirdPersonShift.yml"
+  },
+  {
+    "name": "Microcopy 5: flag a status fragment without a subject",
+    "format": "md",
+    "input": "Aborted because of an unpaid invoice.",
+    "want": "1:1:ApifyUI.StatusMessageSubject:Status message needs subject: 'This run was aborted because of an unpaid invoice.' instead of 'Aborted because of an unpaid invoice'.\n",
+    "rule": "../styles/ApifyUI/StatusMessageSubject.yml"
+  },
+  {
+    "name": "Microcopy 5: allow a complete status message",
+    "format": "md",
+    "input": "This run was aborted because of an unpaid invoice.",
+    "want": "",
+    "rule": "../styles/ApifyUI/StatusMessageSubject.yml"
+  },
+  {
+    "name": "Microcopy 1: flag page narration without useful content",
+    "format": "md",
+    "input": "This page allows you to manage your account.",
+    "want": "1:1:ApifyUI.HappyTalk:Happy talk: 'This page allows you to': this tells the user what they can already see. Consider removing or replacing with useful content.\n",
+    "rule": "../styles/ApifyUI/HappyTalk.yml"
+  },
+  {
+    "name": "Microcopy 1: allow a direct page instruction",
+    "format": "md",
+    "input": "Manage your account.",
+    "want": "",
+    "rule": "../styles/ApifyUI/HappyTalk.yml"
+  },
+  {
+    "name": "Microcopy 5: flag an ambiguous selection model",
+    "format": "md",
+    "input": "Select from the list.",
+    "want": "1:1:ApifyUI.SelectionModelDocs:Selection model: 'Select from the list': clarify whether this is single-select or multi-select (e.g. 'select all that apply' or 'choose one').\n",
+    "rule": "../styles/ApifyUI/SelectionModelDocs.yml"
+  },
+  {
+    "name": "Microcopy 5: allow a clarified selection model",
+    "format": "md",
+    "input": "Select all that apply.",
+    "want": "",
+    "rule": "../styles/ApifyUI/SelectionModelDocs.yml"
+  },
+  {
+    "name": "Microcopy 9: flag possessive branded feature label",
+    "format": "md",
+    "input": "Open My Settings.",
+    "want": "1:6:ApifyUI.ProperNounFeature:Branded feature name: 'My Settings'. Prefer the common noun unless this is an established product name.\n",
+    "rule": "../styles/ApifyUI/ProperNounFeature.yml"
+  },
+  {
+    "name": "Microcopy 9: allow an established navigation label",
+    "format": "md",
+    "input": "Open My Actors.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ProperNounFeature.yml"
+  },
+  {
+    "name": "Microcopy 8: flag a causal filler opener",
+    "format": "md",
+    "input": "So, your run has started.",
+    "want": "1:1:ApifyUI.SoFiller:Causal filler: '': try 'So, ' or split into a new sentence.\n",
+    "rule": "../styles/ApifyUI/SoFiller.yml"
+  },
+  {
+    "name": "Microcopy 8: allow a causal phrase with user value",
+    "format": "md",
+    "input": "The run starts now so you can review its output.",
+    "want": "",
+    "rule": "../styles/ApifyUI/SoFiller.yml"
+  },
+  {
+    "name": "Microcopy 8: flag present-perfect status wording",
+    "format": "md",
+    "input": "Your Actor has been updated.",
+    "want": "1:1:ApifyUI.TenseSimplification:Tense simplification: 'Your Actor has been updated'. Use simple past for completed actions.\n",
+    "rule": "../styles/ApifyUI/TenseSimplification.yml"
+  },
+  {
+    "name": "Microcopy 8: allow simple-past status wording",
+    "format": "md",
+    "input": "Your Actor was updated.",
+    "want": "",
+    "rule": "../styles/ApifyUI/TenseSimplification.yml"
+  },
+  {
+    "name": "Microcopy 1: flag an unnecessary anyway CTA",
+    "format": "md",
+    "input": "Continue anyway",
+    "want": "1:1:ApifyUI.CTADisapproval:CTA wording: 'Continue' instead of 'Continue anyway'. Remove the redundant 'Yes' preamble or unnecessary 'anyway' wording.\n",
+    "rule": "../styles/ApifyUI/CTADisapproval.yml"
+  },
+  {
+    "name": "Microcopy 1: allow a direct CTA",
+    "format": "md",
+    "input": "Continue",
+    "want": "",
+    "rule": "../styles/ApifyUI/CTADisapproval.yml"
+  },
+  {
+    "name": "Microcopy 1: remove Yes preambles from confirmation buttons",
+    "format": "md",
+    "input": "Yes, revoke access. Yes, change tenancy. Yes, enable. Yes, I agree.",
+    "want": "1:1:ApifyUI.CTADisapproval:CTA wording: 'Revoke access' instead of 'Yes, revoke access'. Remove the redundant 'Yes' preamble or unnecessary 'anyway' wording.\n1:21:ApifyUI.CTADisapproval:CTA wording: 'Change tenancy' instead of 'Yes, change tenancy'. Remove the redundant 'Yes' preamble or unnecessary 'anyway' wording.\n1:42:ApifyUI.CTADisapproval:CTA wording: 'Enable' instead of 'Yes, enable'. Remove the redundant 'Yes' preamble or unnecessary 'anyway' wording.\n1:55:ApifyUI.CTADisapproval:CTA wording: 'Agree' instead of 'Yes, I agree'. Remove the redundant 'Yes' preamble or unnecessary 'anyway' wording.\n",
+    "rule": "../styles/ApifyUI/CTADisapproval.yml"
+  },
+  {
+    "name": "Microcopy 1: leave conviction labels for dialog review",
+    "format": "md",
+    "input": "Yes, I'm sure",
+    "want": "",
+    "rule": "../styles/ApifyUI/CTADisapproval.yml"
+  },
+  {
+    "name": "Microcopy 5: flag a technical term that must stay intact",
+    "format": "md",
+    "input": "Set a rate limit for the Actor.",
+    "want": "1:7:ApifyUI.CompoundNounProtection:Compound noun: 'rate limit': this multi-word term has specific meaning. Don't break it across edits.\n",
+    "rule": "../styles/ApifyUI/CompoundNounProtection.yml"
+  },
+  {
+    "name": "Microcopy 5: allow plain wording outside a protected term",
+    "format": "md",
+    "input": "Limit the number of requests per minute.",
+    "want": "",
+    "rule": "../styles/ApifyUI/CompoundNounProtection.yml"
+  },
+  {
+    "name": "Microcopy 5: flag an unclear gerund phrase about users",
+    "format": "md",
+    "input": "Users relying on proxies can run more Actors.",
+    "want": "1:1:ApifyUI.GerundRelativeClause:Gerund relative clause: 'Users relying on': consider 'who [verb]' for clarity.\n",
+    "rule": "../styles/ApifyUI/GerundRelativeClause.yml"
+  },
+  {
+    "name": "Microcopy 5: allow a clear relative clause about users",
+    "format": "md",
+    "input": "Users who rely on proxies can run more Actors.",
+    "want": "",
+    "rule": "../styles/ApifyUI/GerundRelativeClause.yml"
+  },
+  {
+    "name": "Microcopy 5: flag a role possessive that can be simplified",
+    "format": "md",
+    "input": "The owner's account is ready.",
+    "want": "1:5:ApifyUI.RolePossessive:Consider restructuring possessive: 'owner's account': role possessives can often become noun compounds.\n",
+    "rule": "../styles/ApifyUI/RolePossessive.yml"
+  },
+  {
+    "name": "Microcopy 5: preserve an Actor product possessive",
+    "format": "md",
+    "input": "The Actor's runs are ready.",
+    "want": "",
+    "rule": "../styles/ApifyUI/RolePossessive.yml"
+  },
+  {
+    "name": "Microcopy 1: flag a branching conditional",
+    "format": "md",
+    "input": "If you need to restart the Actor, select Restart. If you don't, it will continue running.",
+    "want": "1:1:ApifyUI.BranchingConditional:Branching conditional: 'If you need to restart the Actor, select Restart. If you don't, it will'. Lead with the default action.\n",
+    "rule": "../styles/ApifyUI/BranchingConditional.yml"
+  },
+  {
+    "name": "Microcopy 1: allow a direct default action",
+    "format": "md",
+    "input": "The Actor continues running unless you restart it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/BranchingConditional.yml"
+  },
+  {
+    "name": "Microcopy 1: flag a generic error message",
+    "format": "md",
+    "input": "Something went wrong.",
+    "want": "1:1:ApifyUI.ErrorMessages:Replace robotic phrase: 'That didn't work. Try again.' instead of 'Something went wrong'.\n",
+    "rule": "../styles/ApifyUI/ErrorMessages.yml"
+  },
+  {
+    "name": "Microcopy 1: allow an actionable error message",
+    "format": "md",
+    "input": "The request timed out. Try again or contact support.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ErrorMessages.yml"
+  },
+  {
+    "name": "Microcopy 5: flag an opener that hides the action",
+    "format": "md",
+    "input": "Managing proxies requires a paid plan.",
+    "want": "1:1:ApifyUI.GerundOpener:Gerund opener: 'Managing proxies requires': consider rewriting with 'If you...', an imperative, or the object as subject.\n",
+    "rule": "../styles/ApifyUI/GerundOpener.yml"
+  },
+  {
+    "name": "Microcopy 5: allow a direct action statement",
+    "format": "md",
+    "input": "Manage proxies with a paid plan.",
+    "want": "",
+    "rule": "../styles/ApifyUI/GerundOpener.yml"
+  },
+  {
+    "name": "Microcopy 9: flag possessive wording for an Actor subcomponent",
+    "format": "md",
+    "input": "Use your Actor and update your input schema.",
+    "want": "1:5:ApifyUI.PossessiveSubComponent:Sub-component possessive: 'your Actor and update its input schema' instead of 'your Actor and update your input schema'. The sub-component belongs to the entity, not the user.\n",
+    "rule": "../styles/ApifyUI/PossessiveSubComponent.yml"
+  },
+  {
+    "name": "Microcopy 9: allow a user-owned account detail",
+    "format": "md",
+    "input": "Update your account and email address.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PossessiveSubComponent.yml"
+  },
+  {
+    "name": "Microcopy 8: flag a passive revocation notification",
+    "format": "md",
+    "input": "Your access to the emailing feature has been revoked.",
+    "want": "1:1:ApifyUI.ActorLifecycle:Replace robotic phrase: 'Your access to the emailing feature was revoked' instead of 'Your access to the emailing feature has been revoked'.\n",
+    "rule": "../styles/ApifyUI/ActorLifecycle.yml"
+  },
+  {
+    "name": "Microcopy 8: allow a direct active status",
+    "format": "md",
+    "input": "Your access to the emailing feature remains active.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ActorLifecycle.yml"
+  },
+  {
+    "name": "Microcopy 8: flag unnecessary success wording in a notification",
+    "format": "md",
+    "input": "Integration updated successfully",
+    "want": "1:1:ApifyUI.PassiveConfirmations:Use active confirmation form: 'Integration updated' instead of 'Integration updated successfully'.\n",
+    "rule": "../styles/ApifyUI/PassiveConfirmations.yml"
+  },
+  {
+    "name": "Microcopy 8: allow a concise status notification",
+    "format": "md",
+    "input": "Integration updated",
+    "want": "",
+    "rule": "../styles/ApifyUI/PassiveConfirmations.yml"
+  },
+  {
+    "name": "Microcopy 1: flag an unnecessary error severity prefix",
+    "format": "md",
+    "input": "Error: The run failed.",
+    "want": "1:1:ApifyUI.VisibleSeverityPrefix:Visible severity prefix: 'Error: ': the UI context already signals severity. Remove the label, or use sentence case if keeping as a scanning affordance.\n",
+    "rule": "../styles/ApifyUI/VisibleSeverityPrefix.yml"
+  },
+  {
+    "name": "Microcopy 1: allow a direct error message",
+    "format": "md",
+    "input": "The run failed.",
+    "want": "",
+    "rule": "../styles/ApifyUI/VisibleSeverityPrefix.yml"
+  },
+  {
+    "name": "Microcopy 9: flag a short chunk separated by a line break",
+    "format": "md",
+    "input": "Short intro.<br><br>Next step.",
+    "want": "1:1:ApifyUI.UnnecessaryBreak:Short chunk before/after break: 'Short intro.<br><br>': a period may work better than a paragraph break here.\n",
+    "rule": "../styles/ApifyUI/UnnecessaryBreak.yml"
+  },
+  {
+    "name": "Microcopy 9: allow substantial paragraphs around a break",
+    "format": "md",
+    "input": "This paragraph explains the condition in enough detail for the reader to understand the next step.<br><br>This paragraph explains what happens next and how to recover if the request fails.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UnnecessaryBreak.yml"
+  },
+  {
+    "name": "Coverage Apify.AllCaps: flag all-caps prose",
+    "format": "md",
+    "input": "RESTART THE ACTOR",
+    "want": "1:1:Apify.AllCaps:ALL CAPS 'RESTART' in prose. Use sentence case or bold. Only short acronyms and file names (README, CHANGELOG) are acceptable.\n",
+    "rule": "../styles/Apify/AllCaps.yml"
+  },
+  {
+    "name": "Coverage Apify.AllCaps: allow sentence case",
+    "format": "md",
+    "input": "Restart the Actor",
+    "want": "",
+    "rule": "../styles/Apify/AllCaps.yml"
+  },
+  {
+    "name": "Coverage Apify.ClickHere: flag a vague link label",
+    "format": "md",
+    "input": "[Click here](https://example.com)",
+    "want": "1:1:Apify.ClickHere:Use descriptive link text instead of '[Click here]('. Screen readers read links out of context.\n",
+    "rule": "../styles/Apify/ClickHere.yml"
+  },
+  {
+    "name": "Coverage Apify.ClickHere: allow a descriptive link label",
+    "format": "md",
+    "input": "[View run details](https://example.com)",
+    "want": "",
+    "rule": "../styles/Apify/ClickHere.yml"
+  },
+  {
+    "name": "Coverage Apify.CurrentlyRemoval: flag a redundant state qualifier",
+    "format": "md",
+    "input": "Your run is currently active.",
+    "want": "1:10:Apify.CurrentlyRemoval:Remove redundant 'currently': 'is active' instead of 'is currently active'.\n",
+    "rule": "../styles/Apify/CurrentlyRemoval.yml"
+  },
+  {
+    "name": "Coverage Apify.CurrentlyRemoval: preserve a real ongoing state",
+    "format": "md",
+    "input": "Your Actor is currently processing records.",
+    "want": "",
+    "rule": "../styles/Apify/CurrentlyRemoval.yml"
+  },
+  {
+    "name": "Coverage Apify.DoubleHedge: flag two uncertainty markers",
+    "format": "md",
+    "input": "This may possibly happen.",
+    "want": "1:6:Apify.DoubleHedge:Double hedge: 'may possibly'. One uncertainty modal is enough. simplify.\n",
+    "rule": "../styles/Apify/DoubleHedge.yml"
+  },
+  {
+    "name": "Coverage Apify.DoubleHedge: allow one uncertainty marker",
+    "format": "md",
+    "input": "This may happen.",
+    "want": "",
+    "rule": "../styles/Apify/DoubleHedge.yml"
+  },
+  {
+    "name": "Coverage Apify.DoubleYouCan: flag repeated sentence opener",
+    "format": "md",
+    "input": "You can restart the run. You can also delete it.",
+    "want": "1:1:Apify.DoubleYouCan:Double 'You can': 'You can restart the run. You can also'. Drop the first 'You can' when the second already uses it.\n",
+    "rule": "../styles/Apify/DoubleYouCan.yml"
+  },
+  {
+    "name": "Coverage Apify.DoubleYouCan: allow a single direct instruction",
+    "format": "md",
+    "input": "Restart the run or delete it.",
+    "want": "",
+    "rule": "../styles/Apify/DoubleYouCan.yml"
+  },
+  {
+    "name": "Coverage Apify.JustRemoval: flag filler just",
+    "format": "md",
+    "input": "You can just restart the Actor.",
+    "want": "1:9:Apify.JustRemoval:Remove filler 'just': '' instead of 'just '.\n",
+    "rule": "../styles/Apify/JustRemoval.yml"
+  },
+  {
+    "name": "Coverage Apify.JustRemoval: allow a direct action",
+    "format": "md",
+    "input": "You can restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/JustRemoval.yml"
+  },
+  {
+    "name": "Coverage Apify.Overstatement: flag hyperbolic wording",
+    "format": "md",
+    "input": "This is an incredibly fast method.",
+    "want": "1:12:Apify.Overstatement:Overstatement: 'incredibly fast': state it plainly. Hyperbole erodes trust. (Strunk, Ch. V)\n",
+    "rule": "../styles/Apify/Overstatement.yml"
+  },
+  {
+    "name": "Coverage Apify.Overstatement: allow a factual description",
+    "format": "md",
+    "input": "This method is fast.",
+    "want": "",
+    "rule": "../styles/Apify/Overstatement.yml"
+  },
+  {
+    "name": "Coverage Apify.PositiveForm: flag a negative construction",
+    "format": "md",
+    "input": "The configuration is not uncommon.",
+    "want": "1:22:Apify.PositiveForm:Positive form: 'common' instead of 'not uncommon': express positively for clarity (Strunk #18).\n",
+    "rule": "../styles/Apify/PositiveForm.yml"
+  },
+  {
+    "name": "Coverage Apify.PositiveForm: allow a positive construction",
+    "format": "md",
+    "input": "The configuration is common.",
+    "want": "",
+    "rule": "../styles/Apify/PositiveForm.yml"
+  },
+  {
+    "name": "Coverage Apify.WeakQualifiers: flag a weak qualifier",
+    "format": "md",
+    "input": "The settings are pretty clear.",
+    "want": "1:18:Apify.WeakQualifiers:Weak qualifier: 'clear' instead of 'pretty clear': qualifier dilutes the assertion. (Strunk, Ch. V)\n",
+    "rule": "../styles/Apify/WeakQualifiers.yml"
+  },
+  {
+    "name": "Coverage Apify.WeakQualifiers: allow an unqualified description",
+    "format": "md",
+    "input": "The settings are clear.",
+    "want": "",
+    "rule": "../styles/Apify/WeakQualifiers.yml"
+  },
+  {
+    "name": "Coverage Apify.WeakVerbs: flag a weak verb phrase",
+    "format": "md",
+    "input": "This option allows you to set a limit.",
+    "want": "1:13:Apify.WeakVerbs:Use a stronger verb: 'lets you' instead of 'allows you to'.\n",
+    "rule": "../styles/Apify/WeakVerbs.yml"
+  },
+  {
+    "name": "Coverage Apify.WeakVerbs: allow a direct verb",
+    "format": "md",
+    "input": "Set a limit on requests.",
+    "want": "",
+    "rule": "../styles/Apify/WeakVerbs.yml"
+  },
+  {
+    "name": "Coverage Apify.CustomerUserAmbiguity: flag ambiguous customer audience",
+    "format": "md",
+    "input": "Your customers can run these Actors.",
+    "want": "1:1:Apify.CustomerUserAmbiguity:Terminology check: 'Your customers': verify this means a Publisher's paying users, not people on the Apify platform (use 'users' for platform context).\n",
+    "rule": "../styles/Apify/CustomerUserAmbiguity.yml"
+  },
+  {
+    "name": "Coverage Apify.CustomerUserAmbiguity: allow platform-user terminology",
+    "format": "md",
+    "input": "Your users can run these Actors.",
+    "want": "",
+    "rule": "../styles/Apify/CustomerUserAmbiguity.yml"
+  },
+  {
+    "name": "Coverage Apify.DanglingParticiple: flag a dangling participle",
+    "format": "md",
+    "input": "Running the Actor, the input is validated.",
+    "want": "1:1:Apify.DanglingParticiple:Possible dangling participle: 'Running the Actor, the input is validated': does the subject after the comma match who is doing the action?\n",
+    "rule": "../styles/Apify/DanglingParticiple.yml"
+  },
+  {
+    "name": "Coverage Apify.DanglingParticiple: allow an explicit subject",
+    "format": "md",
+    "input": "The platform validates the input before running the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/DanglingParticiple.yml"
+  },
+  {
+    "name": "Coverage Apify.DomainVerbs: flag a mismatched purchase verb",
+    "format": "md",
+    "input": "You can buy an Actor from the Store.",
+    "want": "1:9:Apify.DomainVerbs:Domain verb mismatch: 'buy an Actor'. Check if this verb matches Apify's product model.\n",
+    "rule": "../styles/Apify/DomainVerbs.yml"
+  },
+  {
+    "name": "Coverage Apify.DomainVerbs: allow the product's subscription verb",
+    "format": "md",
+    "input": "Subscribe to an Actor from the Store.",
+    "want": "",
+    "rule": "../styles/Apify/DomainVerbs.yml"
+  },
+  {
+    "name": "Coverage Apify.GerundSubjects: flag a gerund as the subject",
+    "format": "md",
+    "input": "Deleting your Actor deletes its run data.",
+    "want": "1:1:Apify.GerundSubjects:Gerund subject: consider a noun phrase instead of 'Deleting your'.\n",
+    "rule": "../styles/Apify/GerundSubjects.yml"
+  },
+  {
+    "name": "Coverage Apify.GerundSubjects: allow an imperative action",
+    "format": "md",
+    "input": "Delete your Actor to remove its run data.",
+    "want": "",
+    "rule": "../styles/Apify/GerundSubjects.yml"
+  },
+  {
+    "name": "Coverage Apify.HeadingArticle: flag redundant new in a heading",
+    "format": "md",
+    "input": "## Create a new Actor",
+    "want": "1:4:Apify.HeadingArticle:Redundant 'new' in heading: 'Create a new Actor': creation verbs already imply newness.\n",
+    "rule": "../styles/Apify/HeadingArticle.yml"
+  },
+  {
+    "name": "Coverage Apify.HeadingArticle: allow a version distinction in a heading",
+    "format": "md",
+    "input": "## Create a new version of your Actor",
+    "want": "",
+    "rule": "../styles/Apify/HeadingArticle.yml"
+  },
+  {
+    "name": "Coverage Apify.HeadingDepth: flag a fourth-level heading",
+    "format": "md",
+    "input": "#### Advanced settings",
+    "want": "1:1:Apify.HeadingDepth:Heading level 4+ ('#### A'). Limit to H1-H3. Deeper nesting confuses readers.\n",
+    "rule": "../styles/Apify/HeadingDepth.yml"
+  },
+  {
+    "name": "Coverage Apify.HeadingDepth: allow a third-level heading",
+    "format": "md",
+    "input": "### Advanced settings",
+    "want": "",
+    "rule": "../styles/Apify/HeadingDepth.yml"
+  },
+  {
+    "name": "Coverage Apify.ImageAltText: flag missing image alt text",
+    "format": "md",
+    "input": "![](chart.png)",
+    "want": "1:1:Apify.ImageAltText:Images must include meaningful alt text.\n",
+    "rule": "../styles/Apify/ImageAltText.yml"
+  },
+  {
+    "name": "Coverage Apify.ImageAltText: allow descriptive image alt text",
+    "format": "md",
+    "input": "![A chart comparing monthly runs](chart.png)",
+    "want": "",
+    "rule": "../styles/Apify/ImageAltText.yml"
+  },
+  {
+    "name": "Coverage Apify.IncludingExpansion: flag an included item list",
+    "format": "md",
+    "input": "Connect via integrations, including Zapier, Make, and Slack.",
+    "want": "1:25:Apify.IncludingExpansion:', including Zapier, Make': use a colon instead: 'Connect via integrations: Zapier, Make, Slack' not 'including Zapier, Make, and Slack.'\n",
+    "rule": "../styles/Apify/IncludingExpansion.yml"
+  },
+  {
+    "name": "Coverage Apify.IncludingExpansion: allow a direct list introduction",
+    "format": "md",
+    "input": "Connect via integrations: Zapier, Make, and Slack.",
+    "want": "",
+    "rule": "../styles/Apify/IncludingExpansion.yml"
+  },
+  {
+    "name": "Coverage Apify.InclusiveLanguage: flag an ableist metaphor in a heading",
+    "format": "md",
+    "input": "## An idiot-proof setup",
+    "want": "1:7:Apify.InclusiveLanguage:Use inclusive language: 'error-resistant' instead of 'idiot-proof'.\n",
+    "rule": "../styles/Apify/InclusiveLanguage.yml"
+  },
+  {
+    "name": "Coverage Apify.InclusiveLanguage: allow neutral wording",
+    "format": "md",
+    "input": "## An error-resistant setup",
+    "want": "",
+    "rule": "../styles/Apify/InclusiveLanguage.yml"
+  },
+  {
+    "name": "Coverage Apify.LatinParenStrip: flag a redundant example parenthesis",
+    "format": "md",
+    "input": "Use storage (e.g., datasets) to save results.",
+    "want": "1:13:Apify.LatinParenStrip:Redundant Latin abbreviation in parentheses: '(e.g., '.\n",
+    "rule": "../styles/Apify/LatinParenStrip.yml"
+  },
+  {
+    "name": "Coverage Apify.LatinParenStrip: allow an example without redundant parentheses",
+    "format": "md",
+    "input": "Use storage such as datasets to save results.",
+    "want": "",
+    "rule": "../styles/Apify/LatinParenStrip.yml"
+  },
+  {
+    "name": "Coverage Apify.MixedRegister: flag formal and casual tone together",
+    "format": "md",
+    "input": "You shall restart the Actor if you don't save your changes.",
+    "want": "1:5:Apify.MixedRegister:Mixed register: 'shall restart the Actor if you don't' mixes formal and casual tone in one string. Pick one.\n",
+    "rule": "../styles/Apify/MixedRegister.yml"
+  },
+  {
+    "name": "Coverage Apify.MixedRegister: allow one consistent register",
+    "format": "md",
+    "input": "Restart the Actor if you don't save your changes.",
+    "want": "",
+    "rule": "../styles/Apify/MixedRegister.yml"
+  },
+  {
+    "name": "Coverage Apify.OrphanedConditional: flag an orphaned otherwise",
+    "format": "md",
+    "input": "Otherwise, restart the Actor.",
+    "want": "1:1:Apify.OrphanedConditional:Orphaned conditional: 'Otherwise, ' references a condition not stated in this string. Verify the trigger is visible elsewhere in the UI.\n",
+    "rule": "../styles/Apify/OrphanedConditional.yml"
+  },
+  {
+    "name": "Coverage Apify.OrphanedConditional: allow a stated condition",
+    "format": "md",
+    "input": "If the run fails, restart the Actor. Otherwise, continue.",
+    "want": "",
+    "rule": "../styles/Apify/OrphanedConditional.yml"
+  },
+  {
+    "name": "Coverage Apify.ParallelListForm: flag mismatched list grammar",
+    "format": "md",
+    "input": "Use the tool to crawl, to extract, and exporting data.",
+    "want": "1:14:Apify.ParallelListForm:Mixed list form: 'to crawl, to extract, and exporting': list items should use the same grammatical structure (all gerunds, all nouns, or all imperatives).\n",
+    "rule": "../styles/Apify/ParallelListForm.yml"
+  },
+  {
+    "name": "Coverage Apify.ParallelListForm: allow parallel infinitives",
+    "format": "md",
+    "input": "Use the tool to crawl pages, to extract links, and to export data.",
+    "want": "",
+    "rule": "../styles/Apify/ParallelListForm.yml"
+  },
+  {
+    "name": "Coverage Apify.PassiveToActive: flag passive configuration wording",
+    "format": "md",
+    "input": "This is an option which can be configured in settings.",
+    "want": "1:25:Apify.PassiveToActive:Prefer active voice: 'you can configure' instead of 'can be configured'.\n",
+    "rule": "../styles/Apify/PassiveToActive.yml"
+  },
+  {
+    "name": "Coverage Apify.PassiveToActive: allow an active instruction",
+    "format": "md",
+    "input": "Configure this option in settings.",
+    "want": "",
+    "rule": "../styles/Apify/PassiveToActive.yml"
+  },
+  {
+    "name": "Coverage Apify.PunctuationMarks: flag repeated exclamation marks",
+    "format": "md",
+    "input": "The Actor is ready!!",
+    "want": "1:19:Apify.PunctuationMarks:Fix punctuation: '!' instead of '!!'.\n",
+    "rule": "../styles/Apify/PunctuationMarks.yml"
+  },
+  {
+    "name": "Coverage Apify.PunctuationMarks: allow one exclamation mark",
+    "format": "md",
+    "input": "The Actor is ready!",
+    "want": "",
+    "rule": "../styles/Apify/PunctuationMarks.yml"
+  },
+  {
+    "name": "Coverage Apify.Readability: flag a high-complexity paragraph",
+    "format": "md",
+    "input": "The implementation of comprehensive distributed synchronization mechanisms necessitates the configuration of supplementary interoperability abstractions and asynchronous observability infrastructure.",
+    "want": "1:1:Apify.Readability:Readability: ARI score is 34.93. Review long sentences and complex wording; keep technical terms readers need.\n",
+    "rule": "../styles/Apify/Readability.yml"
+  },
+  {
+    "name": "Coverage Apify.Readability: allow a short plain-language paragraph",
+    "format": "md",
+    "input": "You can save the run and view its results.",
+    "want": "",
+    "rule": "../styles/Apify/Readability.yml"
+  },
+  {
+    "name": "Coverage Apify.SelectionClarity: flag an unspecified selection model",
+    "format": "md",
+    "input": "Select from the options.",
+    "want": "1:1:Apify.SelectionClarity:Selection model: 'Select from the options' - clarify whether this is single-select or multi-select (e.g. 'select all that apply' or 'choose one').\n",
+    "rule": "../styles/Apify/SelectionClarity.yml"
+  },
+  {
+    "name": "Coverage Apify.SelectionClarity: allow explicit multi-select wording",
+    "format": "md",
+    "input": "Select all that apply.",
+    "want": "",
+    "rule": "../styles/Apify/SelectionClarity.yml"
+  },
+  {
+    "name": "Coverage Apify.SelfCongratulatory: flag company-centered praise",
+    "format": "md",
+    "input": "We're proud to introduce this new feature.",
+    "want": "1:1:Apify.SelfCongratulatory:Self-congratulatory copy: 'We're proud to'. Center what the user gets, not what the company is doing or feeling.\n",
+    "rule": "../styles/Apify/SelfCongratulatory.yml"
+  },
+  {
+    "name": "Coverage Apify.SelfCongratulatory: allow a user-centered benefit",
+    "format": "md",
+    "input": "Use the new feature to monitor your runs.",
+    "want": "",
+    "rule": "../styles/Apify/SelfCongratulatory.yml"
+  },
+  {
+    "name": "Coverage Apify.SentenceStarts: flag a formal sentence opener",
+    "format": "md",
+    "input": "Therefore, restart the Actor.",
+    "want": "1:1:Apify.SentenceStarts:Fix sentence-start capitalization: 'So ' instead of 'Therefore, '.\n",
+    "rule": "../styles/Apify/SentenceStarts.yml"
+  },
+  {
+    "name": "Coverage Apify.SentenceStarts: allow a direct sentence opener",
+    "format": "md",
+    "input": "So restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/SentenceStarts.yml"
+  },
+  {
+    "name": "Coverage Apify.Grammar: flag a missing article",
+    "format": "md",
+    "input": "create new Actor from a template.",
+    "want": "1:1:Apify.Grammar:Grammar fix: 'create a new Actor' instead of 'create new Actor'.\n",
+    "rule": "../styles/Apify/Grammar.yml"
+  },
+  {
+    "name": "Coverage Apify.Grammar: allow the corrected article",
+    "format": "md",
+    "input": "Create a new Actor from a template.",
+    "want": "",
+    "rule": "../styles/Apify/Grammar.yml"
+  },
+  {
+    "name": "Coverage Apify.SessionTermInconsistency: flag login terminology",
+    "format": "md",
+    "input": "Log in to your account.",
+    "want": "1:1:Apify.SessionTermInconsistency:Session term inconsistency: 'Log in': Apify uses 'sign in/sign out'.\n",
+    "rule": "../styles/Apify/SessionTermInconsistency.yml"
+  },
+  {
+    "name": "Coverage Apify.SessionTermInconsistency: allow sign-in terminology",
+    "format": "md",
+    "input": "Sign in to your account.",
+    "want": "",
+    "rule": "../styles/Apify/SessionTermInconsistency.yml"
+  },
+  {
+    "name": "Coverage Apify.SignificanceInflation: flag inflated significance",
+    "format": "md",
+    "input": "This release marks a new era for automation.",
+    "want": "1:14:Apify.SignificanceInflation:Significance inflation 'marks a new era'. State the specific fact instead.\n",
+    "rule": "../styles/Apify/SignificanceInflation.yml"
+  },
+  {
+    "name": "Coverage Apify.SignificanceInflation: allow a factual release note",
+    "format": "md",
+    "input": "This release adds automation controls.",
+    "want": "",
+    "rule": "../styles/Apify/SignificanceInflation.yml"
+  },
+  {
+    "name": "Coverage Apify.SpatialReferences: flag position-dependent instruction",
+    "format": "md",
+    "input": "see below for details.",
+    "want": "1:1:Apify.SpatialReferences:Spatial reference: 'see below': name the element instead of pointing to its position.\n",
+    "rule": "../styles/Apify/SpatialReferences.yml"
+  },
+  {
+    "name": "Coverage Apify.SpatialReferences: allow a named destination",
+    "format": "md",
+    "input": "See the setup instructions.",
+    "want": "",
+    "rule": "../styles/Apify/SpatialReferences.yml"
+  },
+  {
+    "name": "Coverage Apify.SubjectlessConsequence: flag an unstated subject",
+    "format": "md",
+    "input": "Will be deleted after 30 days.",
+    "want": "1:1:Apify.SubjectlessConsequence:Subjectless consequence: 'Will be deleted'. Name what's affected and what triggers it.\n",
+    "rule": "../styles/Apify/SubjectlessConsequence.yml"
+  },
+  {
+    "name": "Coverage Apify.SubjectlessConsequence: allow a stated subject",
+    "format": "md",
+    "input": "The run will be deleted after 30 days.",
+    "want": "",
+    "rule": "../styles/Apify/SubjectlessConsequence.yml"
+  },
+  {
+    "name": "Coverage Apify.TooltipInfoHiding: flag essential information hidden on hover",
+    "format": "md",
+    "input": "hover over the icon to see more details.",
+    "want": "1:1:Apify.TooltipInfoHiding:Info described as hover-only: 'hover over the icon to see'. If essential, show inline. tooltips exclude touch, voice, and keyboard users.\n",
+    "rule": "../styles/Apify/TooltipInfoHiding.yml"
+  },
+  {
+    "name": "Coverage Apify.TooltipInfoHiding: allow inline information",
+    "format": "md",
+    "input": "The limit appears next to the field.",
+    "want": "",
+    "rule": "../styles/Apify/TooltipInfoHiding.yml"
+  },
+  {
+    "name": "Coverage Apify.Typos: flag a common heading typo",
+    "format": "md",
+    "input": "## The result is mostly likely ready",
+    "want": "1:18:Apify.Typos:Fix typo: 'most likely' instead of 'mostly likely'.\n",
+    "rule": "../styles/Apify/Typos.yml"
+  },
+  {
+    "name": "Coverage Apify.Typos: allow the corrected heading phrase",
+    "format": "md",
+    "input": "## The result is most likely ready",
+    "want": "",
+    "rule": "../styles/Apify/Typos.yml"
+  },
+  {
+    "name": "Coverage Apify.UnverifiableTimePromise: flag an exact completion promise",
+    "format": "md",
+    "input": "This should take less than a minute.",
+    "want": "1:6:Apify.UnverifiableTimePromise:Unverifiable time promise: 'should take less than a minute'. Use an honest range ('a few seconds', 'a few minutes') or omit.\n",
+    "rule": "../styles/Apify/UnverifiableTimePromise.yml"
+  },
+  {
+    "name": "Coverage Apify.UnverifiableTimePromise: allow an honest time range",
+    "format": "md",
+    "input": "This should take a few minutes.",
+    "want": "",
+    "rule": "../styles/Apify/UnverifiableTimePromise.yml"
+  },
+  {
+    "name": "Coverage Apify.VagueQuantifiers: flag a vague quantity",
+    "format": "md",
+    "input": "various tools are available.",
+    "want": "1:1:Apify.VagueQuantifiers:Vague quantifier: '' instead of 'various ': dropped; adds no information. (Strunk #19)\n",
+    "rule": "../styles/Apify/VagueQuantifiers.yml"
+  },
+  {
+    "name": "Coverage Apify.VagueQuantifiers: allow a specific quantity",
+    "format": "md",
+    "input": "Three settings are available.",
+    "want": "",
+    "rule": "../styles/Apify/VagueQuantifiers.yml"
+  },
+  {
+    "name": "Coverage Apify.AcademicRegister: flag a configured pattern",
+    "format": "md",
+    "input": "thus",
+    "want": "1:1:Apify.AcademicRegister:Academic register: consider a plainer alternative for 'thus'.\n",
+    "rule": "../styles/Apify/AcademicRegister.yml"
+  },
+  {
+    "name": "Coverage Apify.AcademicRegister: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/AcademicRegister.yml"
+  },
+  {
+    "name": "Coverage Apify.AltTextFilename: flag a configured pattern",
+    "format": "md",
+    "input": "![x.jpgx]",
+    "want": "1:1:Apify.AltTextFilename:Alt text looks like a filename. Describe what the image shows, or use empty alt for decorative images.\n",
+    "rule": "../styles/Apify/AltTextFilename.yml"
+  },
+  {
+    "name": "Coverage Apify.AltTextFilename: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/AltTextFilename.yml"
+  },
+  {
+    "name": "Coverage Apify.ApifyBrandCasing: flag a configured pattern",
+    "format": "md",
+    "input": "apify",
+    "want": "1:1:Apify.ApifyBrandCasing:Use 'Apify' (capitalized) in prose. Lowercase 'apify' is only correct in package names, slugs, and URLs.\n",
+    "rule": "../styles/Apify/ApifyBrandCasing.yml"
+  },
+  {
+    "name": "Coverage Apify.ApifyBrandCasing: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/ApifyBrandCasing.yml"
+  },
+  {
+    "name": "Coverage Apify.ArticleSound: flag a configured pattern",
+    "format": "md",
+    "input": "a API",
+    "want": "1:1:Apify.ArticleSound:Article by sound: 'an API' instead of 'a API'.\n",
+    "rule": "../styles/Apify/ArticleSound.yml"
+  },
+  {
+    "name": "Coverage Apify.ArticleSound: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/ArticleSound.yml"
+  },
+  {
+    "name": "Coverage Apify.BrandVoice: flag a configured pattern",
+    "format": "md",
+    "input": "Generate with AI",
+    "want": "1:1:Apify.BrandVoice:Use Apify voice: 'We'll write this' instead of 'Generate with AI'.\n",
+    "rule": "../styles/Apify/BrandVoice.yml"
+  },
+  {
+    "name": "Coverage Apify.BrandVoice: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/BrandVoice.yml"
+  },
+  {
+    "name": "Coverage Apify.BureaucraticVoice: flag a configured pattern",
+    "format": "md",
+    "input": "accordingly",
+    "want": "1:1:Apify.BureaucraticVoice:Bureaucratic voice: 'accordingly': sounds like a form letter, not a person.\n",
+    "rule": "../styles/Apify/BureaucraticVoice.yml"
+  },
+  {
+    "name": "Coverage Apify.BureaucraticVoice: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/BureaucraticVoice.yml"
+  },
+  {
+    "name": "Coverage Apify.ColorOnlyMeaning: flag a configured pattern",
+    "format": "md",
+    "input": "the red text",
+    "want": "1:1:Apify.ColorOnlyMeaning:Color-only meaning: 'the red text': pair with a text label or icon so meaning isn't lost without color.\n",
+    "rule": "../styles/Apify/ColorOnlyMeaning.yml"
+  },
+  {
+    "name": "Coverage Apify.ColorOnlyMeaning: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/ColorOnlyMeaning.yml"
+  },
+  {
+    "name": "Coverage Apify.CorruptedEmDash: flag a configured pattern",
+    "format": "md",
+    "input": "â€x",
+    "want": "1:1:Apify.CorruptedEmDash:Corrupted em dash encoding artifact. Replace with a spaced hyphen ( - ).\n",
+    "rule": "../styles/Apify/CorruptedEmDash.yml"
+  },
+  {
+    "name": "Coverage Apify.CorruptedEmDash: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/CorruptedEmDash.yml"
+  },
+  {
+    "name": "Coverage Apify.CreationRedundantNew: flag a configured pattern",
+    "format": "md",
+    "input": "Create a new",
+    "want": "1:1:Apify.CreationRedundantNew:Redundant 'new': 'Create a new'. Creation already implies newness.\n",
+    "rule": "../styles/Apify/CreationRedundantNew.yml"
+  },
+  {
+    "name": "Coverage Apify.CreationRedundantNew: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/CreationRedundantNew.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AdmonitionTitle: flag a configured pattern",
+    "format": "md",
+    "input": ":::tip \n",
+    "want": "1:1:ApifyDocs.AdmonitionTitle:Admonitions must have titles (e.g. ':::note My title').\n",
+    "rule": "../styles/ApifyDocs/AdmonitionTitle.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AdmonitionTitle: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyDocs/AdmonitionTitle.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AltTextDiagramIntro: flag a configured pattern",
+    "format": "md",
+    "input": "![This chart shows",
+    "want": "1:1:ApifyDocs.AltTextDiagramIntro:Alt text introduces the image instead of describing it. Move the introduction to the body text.\n",
+    "rule": "../styles/ApifyDocs/AltTextDiagramIntro.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AltTextDiagramIntro: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyDocs/AltTextDiagramIntro.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AltTextPhotographerCredit: flag a configured pattern",
+    "format": "md",
+    "input": "![xImage: ",
+    "want": "1:1:ApifyDocs.AltTextPhotographerCredit:Alt text contains a photographer credit. Move credits to a caption; alt text should describe the image.\n",
+    "rule": "../styles/ApifyDocs/AltTextPhotographerCredit.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AltTextPhotographerCredit: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyDocs/AltTextPhotographerCredit.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AltTextRedundantPrefix: flag a configured pattern",
+    "format": "md",
+    "input": "![Icon of ",
+    "want": "1:1:ApifyDocs.AltTextRedundantPrefix:Redundant alt text prefix: screen readers already announce 'image'. Start with the description.\n",
+    "rule": "../styles/ApifyDocs/AltTextRedundantPrefix.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AltTextRedundantPrefix: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyDocs/AltTextRedundantPrefix.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AltTextTooLong: flag a configured pattern",
+    "format": "md",
+    "input": "![xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+    "want": "1:1:ApifyDocs.AltTextTooLong:Alt text is over 125 characters. Summarize in alt text and provide detail in a visible linked description or nearby prose.\n",
+    "rule": "../styles/ApifyDocs/AltTextTooLong.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AltTextTooLong: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyDocs/AltTextTooLong.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AltTextTooShort: flag a configured pattern",
+    "format": "md",
+    "input": "![AA](",
+    "want": "1:1:ApifyDocs.AltTextTooShort:Alt text is a single word: describe what the image shows in context.\n",
+    "rule": "../styles/ApifyDocs/AltTextTooShort.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AltTextTooShort: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyDocs/AltTextTooShort.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.RetentionWithoutAction: flag a configured pattern",
+    "format": "md",
+    "input": "purged after 0 days",
+    "want": "1:1:ApifyDocs.RetentionWithoutAction:Retention: 'purged after 0 days': pair the action with the timeframe, or the warning with the action.\n",
+    "rule": "../styles/ApifyDocs/RetentionWithoutAction.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.RetentionWithoutAction: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyDocs/RetentionWithoutAction.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.SalesLanguage: flag a configured pattern",
+    "format": "md",
+    "input": "ultimate",
+    "want": "1:1:ApifyDocs.SalesLanguage:Avoid sales language. Use factual, specific claims instead.\n",
+    "rule": "../styles/ApifyDocs/SalesLanguage.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.SalesLanguage: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyDocs/SalesLanguage.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.AmbiguousConnectors: flag a configured pattern",
+    "format": "md",
+    "input": "As it is",
+    "want": "1:1:ApifyUI.AmbiguousConnectors:Ambiguous connector: 'As it is': if this means 'because' or 'although', use that word for clarity.\n",
+    "rule": "../styles/ApifyUI/AmbiguousConnectors.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.AmbiguousConnectors: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousConnectors.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.BlameEnteredWrong: flag a configured pattern",
+    "format": "md",
+    "input": "You entered the wrong",
+    "want": "1:1:ApifyUI.BlameEnteredWrong:Blame language: 'You entered the wrong'. Rewrite: 'That [noun] doesn't look right' or 'Wrong [noun]'.\n",
+    "rule": "../styles/ApifyUI/BlameEnteredWrong.yml"
+  },
+  {
+    "name": "BlameEnteredWrong: flag an invalid URL blamed on the user",
+    "format": "md",
+    "input": "You entered an invalid URL.",
+    "want": "1:1:ApifyUI.BlameEnteredWrong:Blame language: 'You entered an invalid'. Rewrite: 'That [noun] doesn't look right' or 'Wrong [noun]'.\n",
+    "rule": "../styles/ApifyUI/BlameEnteredWrong.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.BlameEnteredWrong: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/BlameEnteredWrong.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.CareOpportunities: flag a configured pattern",
+    "format": "md",
+    "input": "will be aed",
+    "want": "1:1:ApifyUI.CareOpportunities:Care opportunity: 'will be aed' may need a clearer next step, reassurance, or user impact.\n",
+    "rule": "../styles/ApifyUI/CareOpportunities.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.CareOpportunities: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/CareOpportunities.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.ConditionalPreamble: flag a configured pattern",
+    "format": "md",
+    "input": "If enabled",
+    "want": "1:1:ApifyUI.ConditionalPreamble:Conditional preamble: 'If enabled': toggle already communicates the condition. State the on-behavior directly: what happens when this is enabled? (NN/G toggle research)\n",
+    "rule": "../styles/ApifyUI/ConditionalPreamble.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.ConditionalPreamble: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ConditionalPreamble.yml"
+  },
+  {
+    "name": "Microcopy toggle: allow a secondary consequence after the direct effect",
+    "format": "md",
+    "input": "Simulate transactions to test checkout. When test mode is on, checkout does not accept real credit cards.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ConditionalPreamble.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.FeatureDefinitionInUI: flag a configured pattern",
+    "format": "md",
+    "input": "lets you",
+    "want": "1:1:ApifyUI.FeatureDefinitionInUI:Feature definition pattern: 'lets you': tell the user what to do, not what the feature is.\n",
+    "rule": "../styles/ApifyUI/FeatureDefinitionInUI.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.FeatureDefinitionInUI: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/FeatureDefinitionInUI.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.HelptextPreamble: flag a configured pattern",
+    "format": "md",
+    "input": "This field allows you to set",
+    "want": "1:1:ApifyUI.HelptextPreamble:Help-text preamble: 'This field allows you to set'. State what it does directly.\n",
+    "rule": "../styles/ApifyUI/HelptextPreamble.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.HelptextPreamble: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/HelptextPreamble.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.HollowPermission: flag a configured pattern",
+    "format": "md",
+    "input": "you may want to",
+    "want": "1:1:ApifyUI.HollowPermission:Hollow permission phrase 'you may want to'. Give the instruction directly.\n",
+    "rule": "../styles/ApifyUI/HollowPermission.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.HollowPermission: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/HollowPermission.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.MetaNarration: flag a configured pattern",
+    "format": "md",
+    "input": "Enter your",
+    "want": "1:1:ApifyUI.MetaNarration:Meta-narration 'Enter your'. Describe what the user gets or does, not what the UI element is.\n",
+    "rule": "../styles/ApifyUI/MetaNarration.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.MetaNarration: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/MetaNarration.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.PlainLanguageUI: flag a configured pattern",
+    "format": "md",
+    "input": "deprecation notice",
+    "want": "1:1:ApifyUI.PlainLanguageUI:Use plain language (UI): 'deprecation message' instead of 'deprecation notice'.\n",
+    "rule": "../styles/ApifyUI/PlainLanguageUI.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.PlainLanguageUI: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PlainLanguageUI.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.RedundantBrandName: flag a configured pattern",
+    "format": "md",
+    "input": "your Apify subscription",
+    "want": "1:1:ApifyUI.RedundantBrandName:Redundant brand name: 'your Apify subscription': if the reader is already on an Apify page, the brand name may be unnecessary after 'your'.\n",
+    "rule": "../styles/ApifyUI/RedundantBrandName.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.RedundantBrandName: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/RedundantBrandName.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.SubjectCentering: flag a configured pattern",
+    "format": "md",
+    "input": "This URL points to",
+    "want": "1:1:ApifyUI.SubjectCentering:Subject-centering: 'This URL points to': could the user be the subject instead of the system object?\n",
+    "rule": "../styles/ApifyUI/SubjectCentering.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.SubjectCentering: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/SubjectCentering.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.UIContextTerms: flag a configured pattern",
+    "format": "md",
+    "input": "your Apify subscription",
+    "want": "1:1:ApifyUI.UIContextTerms:Surface-specific phrasing: 'your subscription' instead of 'your Apify subscription'.\n",
+    "rule": "../styles/ApifyUI/UIContextTerms.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.UIContextTerms: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UIContextTerms.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.UnclearOutcome: flag a configured pattern",
+    "format": "md",
+    "input": "Continue",
+    "want": "1:1:ApifyUI.UnclearOutcome:Hidden outcome: 'Continue': the user may not know what happens after acting.\n",
+    "rule": "../styles/ApifyUI/UnclearOutcome.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.UnclearOutcome: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UnclearOutcome.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.UnexplainedLabel: flag a configured pattern",
+    "format": "md",
+    "input": "Metamorph",
+    "want": "1:1:ApifyUI.UnexplainedLabel:Unexplained label: 'Metamorph': may need clarification for first-time users.\n",
+    "rule": "../styles/ApifyUI/UnexplainedLabel.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.UnexplainedLabel: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/UnexplainedLabel.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.VagueCTAs: flag a configured pattern",
+    "format": "md",
+    "input": "Click here",
+    "want": "1:1:ApifyUI.VagueCTAs:Vague CTA: 'Click here': link/button text should describe the destination or outcome, not prompt action.\n",
+    "rule": "../styles/ApifyUI/VagueCTAs.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.VagueCTAs: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/VagueCTAs.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.AbsoluteLegalClaim: flag a configured pattern",
+    "format": "md",
+    "input": "legal in most jurisdictions",
+    "want": "1:1:ApifyContent.AbsoluteLegalClaim:Legal assertion too strong ('legal in most jurisdictions'). Use 'generally permitted' with user responsibility framing. Don't assert legal conclusions the company doesn't want to own.\n",
+    "rule": "../styles/ApifyContent/AbsoluteLegalClaim.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.AbsoluteLegalClaim: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/AbsoluteLegalClaim.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.BacktickedProductName: flag a configured pattern",
+    "format": "md",
+    "input": "`MCP`",
+    "want": "1:1:ApifyContent.BacktickedProductName:Product name '`MCP`' is styled as code. Use backticks for field names, code values, and commands, not product or integration names.\n",
+    "rule": "../styles/ApifyContent/BacktickedProductName.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.BacktickedProductName: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/BacktickedProductName.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ConcreteNumbers: flag a configured pattern",
+    "format": "md",
+    "input": "many items",
+    "want": "1:1:ApifyContent.ConcreteNumbers:Vague quantity 'many items'. Use a specific number, percentage, or measurable claim.\n",
+    "rule": "../styles/ApifyContent/ConcreteNumbers.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ConcreteNumbers: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ConcreteNumbers.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.DeadEndLimit: flag a configured pattern",
+    "format": "md",
+    "input": "cannot",
+    "want": "1:1:ApifyContent.DeadEndLimit:Limitation without recovery path ('cannot'). Add 'Instead, use...' or 'For X, try...' to avoid a dead-end experience.\n",
+    "rule": "../styles/ApifyContent/DeadEndLimit.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.DeadEndLimit: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/DeadEndLimit.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ExternalSubject: flag a configured pattern",
+    "format": "md",
+    "input": "Google caps",
+    "want": "1:1:ApifyContent.ExternalSubject:External entity as subject for a limit ('Google caps'). Make the constraint the subject: 'Each query returns ~400 results' scores better than 'Google exposes ~400 results.' The user cares about the limit, not who imposes it.\n",
+    "rule": "../styles/ApifyContent/ExternalSubject.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ExternalSubject: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ExternalSubject.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FAQFillerPreposition: flag a configured pattern",
+    "format": "md",
+    "input": "in the the a tab",
+    "want": "1:1:ApifyContent.FAQFillerPreposition:Filler preposition in FAQ answer ('in the the a tab'). Tighten: remove 'in the', 'of your', 'or in the' where the meaning survives without them.\n",
+    "rule": "../styles/ApifyContent/FAQFillerPreposition.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FAQFillerPreposition: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/FAQFillerPreposition.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FeatureDefinitionOpener: flag a configured pattern",
+    "format": "md",
+    "input": "aa lets you x. It",
+    "want": "1:1:ApifyContent.FeatureDefinitionOpener:Feature-definition opener: 'aa lets you x. It'. Lead with what the feature does, not what it's.\n",
+    "rule": "../styles/ApifyContent/FeatureDefinitionOpener.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FeatureDefinitionOpener: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/FeatureDefinitionOpener.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FeatureHedging: flag a configured pattern",
+    "format": "md",
+    "input": "might help",
+    "want": "1:1:ApifyContent.FeatureHedging:Hedged feature claim 'might help'. If the Actor does it, state it confidently. Hedge only in legal or limitations sections.\n",
+    "rule": "../styles/ApifyContent/FeatureHedging.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FeatureHedging: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/FeatureHedging.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FillerBullet: flag a configured pattern",
+    "format": "md",
+    "input": "And more",
+    "want": "1:1:ApifyContent.FillerBullet:Potential filler bullet 'And more'. Every list item must earn its place. Cut or merge with another bullet.\n",
+    "rule": "../styles/ApifyContent/FillerBullet.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FillerBullet: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/FillerBullet.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FrameworkNameInProse: flag a configured pattern",
+    "format": "md",
+    "input": "Cheerio",
+    "want": "1:1:ApifyContent.FrameworkNameInProse:Framework name 'Cheerio' in prose. For data-extraction Actors: reframe as user benefit (what the user can do, not what library does it). Expected in dev-tool Actor READMEs (Cheerio Scraper, Puppeteer Scraper, Playwright Scraper). suppress with Vale comments if needed.\n",
+    "rule": "../styles/ApifyContent/FrameworkNameInProse.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FrameworkNameInProse: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/FrameworkNameInProse.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FrontLoadValue: flag a configured pattern",
+    "format": "md",
+    "input": "In this section",
+    "want": "1:1:ApifyContent.FrontLoadValue:Throat-clearing opener 'In this section'. Start with the most specific claim, not context-setting.\n",
+    "rule": "../styles/ApifyContent/FrontLoadValue.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FrontLoadValue: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/FrontLoadValue.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.GenericPositioning: flag a configured pattern",
+    "format": "md",
+    "input": "helps you to get",
+    "want": "1:1:ApifyContent.GenericPositioning:Generic positioning: 'helps you to get'. Lead with specific data types and source, not what the tool 'helps you' do.\n",
+    "rule": "../styles/ApifyContent/GenericPositioning.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.GenericPositioning: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/GenericPositioning.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.HedgedLimits: flag a configured pattern",
+    "format": "md",
+    "input": "may show",
+    "want": "1:1:ApifyContent.HedgedLimits:Hedged limit 'may show'. State the number directly: 'Max 400 results per query' not 'may return up to approximately 400.'\n",
+    "rule": "../styles/ApifyContent/HedgedLimits.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.HedgedLimits: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/HedgedLimits.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.HookPronoun: flag a configured pattern",
+    "format": "md",
+    "input": "It get",
+    "want": "1:1:ApifyContent.HookPronoun:Pronoun in hook zone ('It get'). LLM agents can't resolve pronouns without reading the full page. Use the Actor name or data type directly.\n",
+    "rule": "../styles/ApifyContent/HookPronoun.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.HookPronoun: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/HookPronoun.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ImplementationDetail: flag a configured pattern",
+    "format": "md",
+    "input": "RequestQueue",
+    "want": "1:1:ApifyContent.ImplementationDetail:Internal class name 'RequestQueue' in README prose. Reframe as what the user gets, not how the code works.\n",
+    "rule": "../styles/ApifyContent/ImplementationDetail.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ImplementationDetail: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ImplementationDetail.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ImpreciseLabel: flag a configured pattern",
+    "format": "md",
+    "input": "Multiple exports",
+    "want": "1:1:ApifyContent.ImpreciseLabel:Imprecise label 'Multiple exports'. Add a qualifier: 'export formats' not 'exports', 'search options' not 'options'.\n",
+    "rule": "../styles/ApifyContent/ImpreciseLabel.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ImpreciseLabel: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ImpreciseLabel.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.InputTabPhrasing: flag a configured pattern",
+    "format": "md",
+    "input": "for details of all the input fields",
+    "want": "1:1:ApifyContent.InputTabPhrasing:Input tab boilerplate: 'for details of all the input fields'. Use a shorter direct pointer only when needed, for example 'See the Input tab in Apify Console.'\n",
+    "rule": "../styles/ApifyContent/InputTabPhrasing.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.InputTabPhrasing: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/InputTabPhrasing.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.LLMPowerWords: flag a configured pattern",
+    "format": "md",
+    "input": "delve",
+    "want": "1:1:ApifyContent.LLMPowerWords:LLM power word 'delve'. Replace with a specific, concrete alternative.\n",
+    "rule": "../styles/ApifyContent/LLMPowerWords.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.LLMPowerWords: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/LLMPowerWords.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.LLMSignposting: flag a configured pattern",
+    "format": "md",
+    "input": "Key takeaway",
+    "want": "1:1:ApifyContent.LLMSignposting:Over-signposting 'Key takeaway'. Trust the reader to follow. cut the announcement.\n",
+    "rule": "../styles/ApifyContent/LLMSignposting.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.LLMSignposting: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/LLMSignposting.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.LegalPlainLanguage: flag a configured pattern",
+    "format": "md",
+    "input": "pursuant to",
+    "want": "1:1:ApifyContent.LegalPlainLanguage:Legalese 'pursuant to'. Use plain language: 'is legal in most jurisdictions' not 'is permitted under applicable regulatory frameworks.'\n",
+    "rule": "../styles/ApifyContent/LegalPlainLanguage.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.LegalPlainLanguage: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/LegalPlainLanguage.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.NounPhraseOpener: flag a configured pattern",
+    "format": "md",
+    "input": "The cost of your",
+    "want": "1:1:ApifyContent.NounPhraseOpener:Abstract noun-phrase opener: 'The cost of your'. Lead with the specific metric or field name instead.\n",
+    "rule": "../styles/ApifyContent/NounPhraseOpener.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.NounPhraseOpener: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/NounPhraseOpener.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.OutdatedAPILimit: flag a configured pattern",
+    "format": "md",
+    "input": "Range: 0–0",
+    "want": "1:1:ApifyContent.OutdatedAPILimit:Specific field constraint 'Range: 0–0': verify against INPUT_SCHEMA.json. Defaults, ranges, and allowed values change between Actor versions. If no schema is available, add a README.issues.md row.\n",
+    "rule": "../styles/ApifyContent/OutdatedAPILimit.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.OutdatedAPILimit: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/OutdatedAPILimit.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.OverloadedOpener: flag a configured pattern",
+    "format": "md",
+    "input": "A a Apify tool for xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "want": "1:1:ApifyContent.OverloadedOpener:Overloaded opener 'A a Apify tool for xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'. Consider splitting: 'Product. Key benefit.' Chunked copy is easier to scan.\n",
+    "rule": "../styles/ApifyContent/OverloadedOpener.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.OverloadedOpener: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/OverloadedOpener.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.PassiveDefinition: flag a configured pattern",
+    "format": "md",
+    "input": "is used to",
+    "want": "1:1:ApifyContent.PassiveDefinition:Passive feature definition: 'is used to'. Rewrite to describe what the user can do, not what the feature is.\n",
+    "rule": "../styles/ApifyContent/PassiveDefinition.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.PassiveDefinition: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/PassiveDefinition.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.PlaceholderOutput: flag a configured pattern",
+    "format": "md",
+    "input": "\"TBD\"",
+    "want": "1:1:ApifyContent.PlaceholderOutput:Placeholder value '\"TBD\"' in code example. Use realistic data from an actual Actor run.\n",
+    "rule": "../styles/ApifyContent/PlaceholderOutput.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.PlaceholderOutput: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/PlaceholderOutput.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.PlatformScalingFiller: flag a configured pattern",
+    "format": "md",
+    "input": "using the Apify platformxs capabilities",
+    "want": "1:1:ApifyContent.PlatformScalingFiller:Platform-scaling filler: 'using the Apify platformxs capabilities'. Name the Actor capability directly, for example 'Crawl from small sites to sites with millions of pages.'\n",
+    "rule": "../styles/ApifyContent/PlatformScalingFiller.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.PlatformScalingFiller: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/PlatformScalingFiller.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.PreambleVerb: flag a configured pattern",
+    "format": "md",
+    "input": "Run it from",
+    "want": "1:1:ApifyContent.PreambleVerb:Preamble verb ('Run it from'). Use direct imperative: 'Start from Console' or 'Trigger via API' instead of 'Run it from the...' Saves words, scores higher.\n",
+    "rule": "../styles/ApifyContent/PreambleVerb.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.PreambleVerb: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/PreambleVerb.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.PublicProcessResidue: flag a configured pattern",
+    "format": "md",
+    "input": "source README",
+    "want": "1:1:ApifyContent.PublicProcessResidue:Public README process residue: 'source README'. Move review notes, source provenance, and issues-file references to the private review file.\n",
+    "rule": "../styles/ApifyContent/PublicProcessResidue.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.PublicProcessResidue: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/PublicProcessResidue.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.RedundantFraming: flag a configured pattern",
+    "format": "md",
+    "input": "Download the results in",
+    "want": "1:1:ApifyContent.RedundantFraming:Redundant framing 'Download the results in'. The reader already knows they're configuring. state the value directly.\n",
+    "rule": "../styles/ApifyContent/RedundantFraming.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.RedundantFraming: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/RedundantFraming.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.SourceCitation: flag a configured pattern",
+    "format": "md",
+    "input": "the API tab says",
+    "want": "1:1:ApifyContent.SourceCitation:Source provenance in public copy: 'the API tab says'. State the fact directly. readers don't need to know where you found it. Keep source evidence in README.issues.md.\n",
+    "rule": "../styles/ApifyContent/SourceCitation.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.SourceCitation: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/SourceCitation.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.SubjectDrop: flag a configured pattern",
+    "format": "md",
+    "input": "This tool is",
+    "want": "1:1:ApifyContent.SubjectDrop:'This tool is': drop the subject. The reader knows what 'this' refers to. Start with the verb or the key noun.\n",
+    "rule": "../styles/ApifyContent/SubjectDrop.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.SubjectDrop: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/SubjectDrop.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.UnhedgedPerformance: flag a configured pattern",
+    "format": "md",
+    "input": "0x more",
+    "want": "1:1:ApifyContent.UnhedgedPerformance:Unhedged performance claim ('0x more'). Use 'up to Nx faster' for best-case numbers. Flat claims without 'up to' assert unconditional performance.\n",
+    "rule": "../styles/ApifyContent/UnhedgedPerformance.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.UnhedgedPerformance: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/UnhedgedPerformance.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.UnsourcedPrecedence: flag a configured pattern",
+    "format": "md",
+    "input": "replaces",
+    "want": "1:1:ApifyContent.UnsourcedPrecedence:Precedence/override claim ('replaces'). Behavioral claims about which field takes priority need verification against the actual implementation. Add a quote-anchored README.issues.md row if not confirmed.\n",
+    "rule": "../styles/ApifyContent/UnsourcedPrecedence.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.UnsourcedPrecedence: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/UnsourcedPrecedence.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.UnverifiedPromise: flag a configured pattern",
+    "format": "md",
+    "input": "instant setup",
+    "want": "1:1:ApifyContent.UnverifiedPromise:Possible claim-mismatch: 'instant setup': verify this matches the actual user experience.\n",
+    "rule": "../styles/ApifyContent/UnverifiedPromise.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.UnverifiedPromise: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/UnverifiedPromise.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.WeakOpener: flag a configured pattern",
+    "format": "md",
+    "input": "This scraper can",
+    "want": "1:1:ApifyContent.WeakOpener:Weak opener 'This scraper can'. Start with a specific action or concrete noun instead.\n",
+    "rule": "../styles/ApifyContent/WeakOpener.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.WeakOpener: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/WeakOpener.yml"
+  },
+  {
+    "name": "Coverage Apify.ConsistentTerminology: flag the configured behavior",
+    "format": "md",
+    "input": "Download the results, then export the CSV.",
+    "want": "1:1:Apify.ConsistentTerminology:Inconsistent terminology 'Download the results, then export'. Pick one term and use it throughout: 'export' or 'download' (not both), 'Google Search' or 'Google SERP' (not both).\n",
+    "rule": "../styles/Apify/ConsistentTerminology.yml"
+  },
+  {
+    "name": "Coverage Apify.ConsistentTerminology: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/ConsistentTerminology.yml"
+  },
+  {
+    "name": "Coverage Apify.NearRepetition: flag the configured behavior",
+    "format": "md",
+    "input": "The run takes a while, and the next step takes longer.",
+    "want": "1:9:Apify.NearRepetition:Near-repetition: 'takes a while, and the next step takes'. Same word/root used twice in close proximity.\n",
+    "rule": "../styles/Apify/NearRepetition.yml"
+  },
+  {
+    "name": "Coverage Apify.NearRepetition: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/Apify/NearRepetition.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AltTextAllCaps: flag the configured behavior",
+    "format": "md",
+    "input": "![ACTOR DETAILS](actor.png)",
+    "want": "1:1:ApifyDocs.AltTextAllCaps:Alt text contains ALL CAPS. Use sentence case. screen readers may read it letter by letter.\n",
+    "rule": "../styles/ApifyDocs/AltTextAllCaps.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.AltTextAllCaps: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyDocs/AltTextAllCaps.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.H1: flag the configured behavior",
+    "format": "md",
+    "input": "# Overview",
+    "want": "1:3:ApifyDocs.H1:Don't use H1 headings (#). The main title is generated automatically. Use H2 (##) or lower.\n",
+    "rule": "../styles/ApifyDocs/H1.yml"
+  },
+  {
+    "name": "Coverage ApifyDocs.H1: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyDocs/H1.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.ButtonNarration: flag the configured behavior",
+    "format": "md",
+    "input": "Click Save to continue.",
+    "want": "1:1:ApifyUI.ButtonNarration:Button narration: 'Click ' tells users what a visible button does. The button label is the instruction.\n",
+    "rule": "../styles/ApifyUI/ButtonNarration.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.ButtonNarration: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/ButtonNarration.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.PronounConsistency: flag the configured behavior",
+    "format": "md",
+    "input": "I use the dashboard and we send you alerts.",
+    "want": "1:1:ApifyUI.PronounConsistency:Pronoun inconsistency: 'I use the dashboard and we'. Mixing I/my and we/our/us in the same string.\n",
+    "rule": "../styles/ApifyUI/PronounConsistency.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.PronounConsistency: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/PronounConsistency.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.AdjectiveHeading: flag the configured behavior",
+    "format": "md",
+    "input": "## Easy setup",
+    "want": "1:4:ApifyContent.AdjectiveHeading:Adjective-first heading 'Easy setup'. Lead with what it does, not how it feels. 'Set up in 3 steps' > 'Easy Setup'. (Ogilvy: all facts, no adjectives.)\n",
+    "rule": "../styles/ApifyContent/AdjectiveHeading.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.AdjectiveHeading: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/AdjectiveHeading.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.EditorialProcessResidue: flag the configured behavior",
+    "format": "md",
+    "input": "We polished the README copy.",
+    "want": "1:4:ApifyContent.EditorialProcessResidue:Editorial-process residue 'polished the README copy'. Don't describe editing work in public README copy; state the user-facing result or remove it.\n",
+    "rule": "../styles/ApifyContent/EditorialProcessResidue.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.EditorialProcessResidue: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/EditorialProcessResidue.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.EmojiDensity: flag the configured behavior",
+    "format": "md",
+    "input": "🚀✨🎉🔥💡 Apify automates data collection.",
+    "want": "1:1:ApifyContent.EmojiDensity:Heavy emoji use. Use emoji sparingly. When everything has one, nothing stands out.\n",
+    "rule": "../styles/ApifyContent/EmojiDensity.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.EmojiDensity: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/EmojiDensity.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ExternalSystemNumber: flag the configured behavior",
+    "format": "md",
+    "input": "Google processes ~400 requests per day.",
+    "want": "1:1:ApifyContent.ExternalSystemNumber:Exact external limit 'Google processes ~400' may become outdated. Use approximate language: 'typically a few hundred' not '~400'.\n",
+    "rule": "../styles/ApifyContent/ExternalSystemNumber.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ExternalSystemNumber: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ExternalSystemNumber.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.MetaLabelWrapping: flag the configured behavior",
+    "format": "md",
+    "input": "Key features: scheduled runs, API access, and webhooks.",
+    "want": "1:1:ApifyContent.MetaLabelWrapping:Meta-label wrapping ('Key features: '). Name data types directly instead of wrapping in a category label. 'Extract organic rankings, paid ads...' scores higher than 'Extract SERP data: organic rankings...'\n",
+    "rule": "../styles/ApifyContent/MetaLabelWrapping.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.MetaLabelWrapping: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/MetaLabelWrapping.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.NumberedListIntro: flag the configured behavior",
+    "format": "md",
+    "input": "Three key benefits of the Actor include faster runs, lower costs, and clean data.",
+    "want": "1:1:ApifyContent.NumberedListIntro:Cataphoric forecasting: 'Three key '. start the list. Readers can count.\n",
+    "rule": "../styles/ApifyContent/NumberedListIntro.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.NumberedListIntro: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/NumberedListIntro.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ParticipialPadding: flag the configured behavior",
+    "format": "md",
+    "input": "The Actor collects business data, highlighting key details.",
+    "want": "1:33:ApifyContent.ParticipialPadding:Participial padding: ', highlighting'. This trailing -ing phrase reads as AI filler. Cut it or make it a separate sentence.\n",
+    "rule": "../styles/ApifyContent/ParticipialPadding.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ParticipialPadding: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ParticipialPadding.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.AmbiguousUserReference: flag configured behavior",
+    "format": "md",
+    "input": "An admin can notify the user about billing settings.",
+    "want": "1:4:ApifyUI.AmbiguousUserReference:Ambiguous reference: 'admin can notify the user': if both an admin and a managed user are in context, clarify which one ('this user' vs 'you').\n",
+    "rule": "../styles/ApifyUI/AmbiguousUserReference.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.AmbiguousUserReference: allow clear text",
+    "format": "md",
+    "input": "The Actor is ready.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousUserReference.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.EmojiLowercase: flag configured behavior",
+    "format": "md",
+    "input": "🚀 launch the Actor",
+    "want": "1:1:ApifyUI.EmojiLowercase:Emoji capitalization: '🚀 l': capitalize the first word after a leading emoji.\n",
+    "rule": "../styles/ApifyUI/EmojiLowercase.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.EmojiLowercase: allow clear text",
+    "format": "md",
+    "input": "🚀 Launch the Actor",
+    "want": "",
+    "rule": "../styles/ApifyUI/EmojiLowercase.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.TooManyJobs: flag configured behavior",
+    "format": "md",
+    "input": "Restart the Actor and open the settings. Then review billing information. To change the schedule, use the settings page.",
+    "want": "1:73:ApifyUI.TooManyJobs:Doing too much: '. To change the schedule, use': this string has more than one job. Can you split it or cut the weaker half?\n",
+    "rule": "../styles/ApifyUI/TooManyJobs.yml"
+  },
+  {
+    "name": "Coverage ApifyUI.TooManyJobs: allow clear text",
+    "format": "md",
+    "input": "Restart the Actor.",
+    "want": "",
+    "rule": "../styles/ApifyUI/TooManyJobs.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.BareRecoveryPath: flag configured behavior",
+    "format": "md",
+    "input": "This option is not supported. For another approach, use the API.",
+    "want": "1:16:ApifyContent.BareRecoveryPath:Bare imperative recovery ('not supported. For'). Use 'If you need X, [action]' conditional framing instead. Scores +0.15 higher on considerate dimension.\n",
+    "rule": "../styles/ApifyContent/BareRecoveryPath.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.BareRecoveryPath: allow clear text",
+    "format": "md",
+    "input": "This option works with the API.",
+    "want": "",
+    "rule": "../styles/ApifyContent/BareRecoveryPath.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.BuyerQuestion: flag configured behavior",
+    "format": "md",
+    "input": "this feature is not supported",
+    "want": "1:17:ApifyContent.BuyerQuestion:Dead-end limitation 'not supported' without workaround. Add an alternative or 'Instead, use...' for better UX.\n",
+    "rule": "../styles/ApifyContent/BuyerQuestion.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.BuyerQuestion: allow clear text",
+    "format": "md",
+    "input": "Use the API instead.",
+    "want": "",
+    "rule": "../styles/ApifyContent/BuyerQuestion.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FeatureAsOutcome: flag configured behavior",
+    "format": "md",
+    "input": "**Track rankings**: Track rankings for your website.",
+    "want": "1:1:ApifyContent.FeatureAsOutcome:Feature bullet '**Track rankings**: Track' reads like a use case (user outcome). Features should describe capabilities ('Supports...', 'Includes...'); use cases describe goals ('Track rankings', 'Monitor competitors').\n",
+    "rule": "../styles/ApifyContent/FeatureAsOutcome.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FeatureAsOutcome: allow clear text",
+    "format": "md",
+    "input": "**Supports exports**: Export results as JSON.",
+    "want": "",
+    "rule": "../styles/ApifyContent/FeatureAsOutcome.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FieldReference: flag configured behavior",
+    "format": "md",
+    "input": "Set the maxItems field to 100.",
+    "want": "1:9:ApifyContent.FieldReference:Field reference 'maxItems': verify this matches the current input or output schema. Stale field names are a common source of congruency drift.\n",
+    "rule": "../styles/ApifyContent/FieldReference.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.FieldReference: allow clear text",
+    "format": "md",
+    "input": "Set the maximum item count to 100.",
+    "want": "",
+    "rule": "../styles/ApifyContent/FieldReference.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.HeadingScrapeCrawl: flag configured behavior",
+    "format": "md",
+    "input": "## Scrape any website",
+    "want": "1:1:ApifyContent.HeadingScrapeCrawl:Brand positioning: '## Scrape any' in a heading: consider broader framing (web data, automation) unless the heading names a specific technical process.\n",
+    "rule": "../styles/ApifyContent/HeadingScrapeCrawl.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.HeadingScrapeCrawl: allow clear text",
+    "format": "md",
+    "input": "## Collect website data",
+    "want": "",
+    "rule": "../styles/ApifyContent/HeadingScrapeCrawl.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ImpersonalCTA: flag configured behavior",
+    "format": "md",
+    "input": "Extract business listings from local directories and return addresses, opening hours, phone numbers, and customer ratings.",
+    "want": "1:1:ApifyContent.ImpersonalCTA:Long impersonal opener ('Extract business listings from local directories and return addresses, opening hours, phone numbers, and customer ratings.'). Consider 'You get [items] from [source]' or split into two shorter sentences. Lifts naturalness for Integrator/Publisher personas.\n",
+    "rule": "../styles/ApifyContent/ImpersonalCTA.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ImpersonalCTA: allow clear text",
+    "format": "md",
+    "input": "Get business listings from local directories.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ImpersonalCTA.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ImpersonalPricing: flag configured behavior",
+    "format": "md",
+    "input": "1,000 results for $0.25.",
+    "want": "1:1:ApifyContent.ImpersonalPricing:Impersonal pricing ('1,000 results for $'). 'You get ~1,000 results for $0.25' scores +0.14 higher than bare '~1,000 results for $0.25.' Add 'You get' as subject.\n",
+    "rule": "../styles/ApifyContent/ImpersonalPricing.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.ImpersonalPricing: allow clear text",
+    "format": "md",
+    "input": "You get 1,000 results for $0.25.",
+    "want": "",
+    "rule": "../styles/ApifyContent/ImpersonalPricing.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.PlatformFeature: flag configured behavior",
+    "format": "md",
+    "input": "- **Scheduled runs**: Automate the Actor.",
+    "want": "1:1:ApifyContent.PlatformFeature:Platform feature in Actor bullets ('- **Scheduled runs**'). Scheduled runs, API access, and export formats are true of every Apify Actor. Replace with Actor-specific capabilities or move to a 'Platform features' note.\n",
+    "rule": "../styles/ApifyContent/PlatformFeature.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.PlatformFeature: allow clear text",
+    "format": "md",
+    "input": "- **Custom extraction**: Collect product details.",
+    "want": "",
+    "rule": "../styles/ApifyContent/PlatformFeature.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.RequiredContradiction: flag configured behavior",
+    "format": "md",
+    "input": "The `maxItems` field is optional.",
+    "want": "1:5:ApifyContent.RequiredContradiction:'Instead of' or 'optional' near a field name ('`maxItems` field is optional'). If this field is marked Required in the Input table, this creates a contradiction. Verify which is correct.\n",
+    "rule": "../styles/ApifyContent/RequiredContradiction.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.RequiredContradiction: allow clear text",
+    "format": "md",
+    "input": "The `maxItems` field controls how many results the Actor returns.",
+    "want": "",
+    "rule": "../styles/ApifyContent/RequiredContradiction.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.SingleItemIntroducer: flag configured behavior",
+    "format": "md",
+    "input": "Costs, such as compute units.",
+    "want": "1:8:ApifyContent.SingleItemIntroducer:Single-item introducer: 'such as compute units.': not a list, so remove 'like'/'such as' and use parentheses instead. Example: costs, like compute units => costs (compute units).\n",
+    "rule": "../styles/ApifyContent/SingleItemIntroducer.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.SingleItemIntroducer: allow clear text",
+    "format": "md",
+    "input": "Compute units are included in the price.",
+    "want": "",
+    "rule": "../styles/ApifyContent/SingleItemIntroducer.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.WeakFeatureBullet: flag configured behavior",
+    "format": "md",
+    "input": "**Data extraction**: This collects results from the website.",
+    "want": "1:1:ApifyContent.WeakFeatureBullet:Feature bullet starts with weak subject '**Data extraction**: This'. Lead with the action: 'Extract...' not 'This extracts...'\n",
+    "rule": "../styles/ApifyContent/WeakFeatureBullet.yml"
+  },
+  {
+    "name": "Coverage ApifyContent.WeakFeatureBullet: allow clear text",
+    "format": "md",
+    "input": "**Data extraction**: Collect results from the website.",
+    "want": "",
+    "rule": "../styles/ApifyContent/WeakFeatureBullet.yml"
+  }
+,
+  {
+    "name": "USQuoteMarks: flag British curly single quotes",
+    "format": "md",
+    "input": "The author calls it ‘the clearest option’.",
+    "want": "1:1:ApifyContent.USQuoteMarks:Use US double quotation marks for primary quotes.\n",
+    "rule": "../styles/ApifyContent/USQuoteMarks.yml"
+  },
+  {
+    "name": "USQuoteMarks: flag Slovak low-high quotes",
+    "format": "md",
+    "input": "In Slovak, the phrase is „najlepšia možnosť“.",
+    "want": "1:1:ApifyContent.USQuoteMarks:Use US double quotation marks for primary quotes.\n",
+    "rule": "../styles/ApifyContent/USQuoteMarks.yml"
+  },
+  {
+    "name": "USQuoteMarks: allow US nested quotes and code",
+    "format": "md",
+    "input": "The author says “It was ‘the clearest option,’ by far.” The literal is `‘the clearest option’`.",
+    "want": "",
+    "rule": "../styles/ApifyContent/USQuoteMarks.yml"
+  },
+  {
+    "name": "ThirdPersonShift: ask reviewers to check the audience of standalone admin copy",
+    "format": "md",
+    "input": "Users can try connecting again.",
+    "want": "1:1:ApifyUI.ThirdPersonShift:Use 'you' if this refers to the reader. Keep third person if it refers to someone else.\n",
+    "rule": "../styles/ApifyUI/ThirdPersonShift.yml"
+  },
+  {
+    "name": "TimeCase: flag uppercase AM and PM in content",
+    "format": "md",
+    "input": "The webinar starts at 5 PM and ends at 6:30 PM.",
+    "want": "1:23:ApifyContent.TimeCase:Use lowercase am or pm in prose: '5 PM'.\n1:40:ApifyContent.TimeCase:Use lowercase am or pm in prose: '6:30 PM'.\n",
+    "rule": "../styles/ApifyContent/TimeCase.yml"
+  },
+  {
+    "name": "TimeCase: allow lowercase, 24-hour time, code, and words",
+    "format": "md",
+    "input": "It starts at 5 pm and 11:30 am, runs until 17:00, logs `9 PM`, and the PM team joins.",
+    "want": "",
+    "rule": "../styles/ApifyContent/TimeCase.yml"
   }
 ]

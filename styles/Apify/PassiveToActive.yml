@@ -29,6 +29,10 @@ exceptions:
   - '(the|a|an|each|every|The|A|An) \w+ can be'
   - "(Data|Actor|Actors|Token|Build|Run|File|Storage|Schedule|Task) can be"
   - '(costs|results|fees|charges|items|records|files|events|runs|builds|requests|changes|updates|errors)\s+that will be'
+  # Multi-word noun subjects: "a whole text file can be downloaded" → "a whole
+  # text file you can download" is wrong. Any word right before "can be" is a
+  # subject; only bare "can be" and relative "that/which can be" may fire.
+  - '\b(?!(?:that|which)\b)[A-Za-z]+ can be \w+'
   # Pronoun subjects - "they/it can be X" → "they/it you can X" is ungrammatical.
   # The pronoun is already the subject; inserting "you can" creates a double subject.
   # Use character classes for first-letter case-insensitivity (guards compile with 'g' flag

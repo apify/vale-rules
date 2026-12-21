@@ -16,15 +16,6 @@ exceptions:
   - "^[A-Z_]{3,}$"
 
 tokens:
-  - 'Compute units'
-  - 'Platform credits'
-  - 'Standby mode'
-  - 'Metamorph'
-  - 'Webhook dispatch'
-  - 'Resurrection'
-  - 'Idempotency key'
-  - 'Webhook payload'
-  - 'Rate limiting'
-  - 'Backoff strategy'
-  - 'Cold start'
-  - 'Dead letter'
+  # Keep the label check conditional: when the term is explained inline, the
+  # user already has the context this suggestion asks them to add.
+  - '(?:Compute units|Platform credits|Standby mode|Metamorph|Webhook dispatch|Resurrection|Idempotency key|Webhook payload|Rate limiting|Backoff strategy|Cold start|Dead letter)(?!\s*(?:[-–—:]\s+\w{4,}|\([^)]{8,}\)))'

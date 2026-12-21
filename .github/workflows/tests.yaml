@@ -33,17 +33,7 @@ jobs:
             --output "$install_dir/vale.tar.gz"
           tar -xzf "$install_dir/vale.tar.gz" -C "$install_dir"
           echo "$install_dir" >> "$GITHUB_PATH"
-      - name: Check generated terminology rule
-        run: node tools/build-generic-terms.mjs --check
-      - name: Report dedicated rule coverage
-        run: node tools/report-test-coverage.mjs
-      - name: Native rule and audience tests
-        if: matrix.vale == '3.24.0'
-        run: |
-          set -euo pipefail
-          vale --no-global --config=tests/.vale.ini test tests/rules.test.yml
-          for audience in docs ui content; do
-            vale --no-global --config="tests/audiences/$audience/.vale.ini" test "tests/audiences/$audience/scope.test.yml"
-          done
-      - name: Consumer compatibility, replacement actions, and release archive
-        run: node --test tests/compatibility.test.mjs tests/actions.test.mjs tests/package.test.mjs tests/consumer-overrides.test.mjs
+      - name: Run test suites
+        env:
+          TEST_STATIC_CHECKS: ${{ matrix.vale == '3.24.0' }}
+        run: node tools/test.mjs

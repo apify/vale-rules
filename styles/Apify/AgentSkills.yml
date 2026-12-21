@@ -1,0 +1,8 @@
+extends: conditional
+level: warning
+message: "Use 'Agent Skills' only for the standard. Use 'agent skills' for Apify's capability, or 'Agent skills' at the start of a sentence or in a sentence-case label."
+# A title-cased name is correct only when it refers to the open standard in the same sentence.
+scope: sentence & ~frontmatter & ~heading & ~code & ~link & ~alt
+ignorecase: false
+first: '\b(Agent Skills)\b'
+second: '\b(?:open\s+)?standard\b'

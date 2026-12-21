@@ -1,0 +1,32 @@
+[
+  {
+    "name": "flag an HTML entity in a JavaScript apostrophe string",
+    "rule": "../styles/ApifyUI/HTMLEntities.yml",
+    "input": "const label = \"&apos;\";",
+    "want": "&apos;",
+    "replacement": "'",
+    "line": 1,
+    "column": 16
+  },
+  {
+    "name": "flag an HTML entity in a JavaScript quote string",
+    "rule": "../styles/ApifyUI/HTMLEntities.yml",
+    "input": "const label = '&quot;';",
+    "want": "&quot;",
+    "replacement": "\"",
+    "line": 1,
+    "column": 16
+  },
+  {
+    "name": "allow a JavaScript string with literal punctuation",
+    "rule": "../styles/ApifyUI/HTMLEntities.yml",
+    "input": "const label = \"Actor's settings\";",
+    "want": ""
+  },
+  {
+    "name": "ignore an entity mentioned only in a JavaScript comment",
+    "rule": "../styles/ApifyUI/HTMLEntities.yml",
+    "input": "// const label = \"&apos;\";",
+    "want": ""
+  }
+]

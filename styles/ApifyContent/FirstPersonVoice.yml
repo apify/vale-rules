@@ -1,0 +1,11 @@
+extends: existence
+level: suggestion
+message: "Review first-person voice: '%s'. Keep it for concrete team actions or intentional personal voice; otherwise center reader value."
+scope: text & ~frontmatter & ~code & ~link & ~alt
+ignorecase: false
+tokens:
+  - '\bI\b'
+  - '(?i:\b(?:me|my|mine|myself)\b)'
+  - '(?i:\bour\s+(?:Actors?|platform|products?|features?|tools?|services?|APIs?|Proxy|Console|Store|SDK)\b)'
+  - '(?i:\bwe\s+(?:offer|provide|give|enable|allow|believe|think)\b)'
+  - '(?i:\bwe(?:''ve| have)\s+(?:tested|worked|built|crafted|designed|created)\b)'

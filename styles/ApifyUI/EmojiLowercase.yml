@@ -3,6 +3,7 @@ level: suggestion
 message: "Emoji capitalization: '%s': capitalize the first word after a leading emoji."
 scope: raw
 ignorecase: false
+nonword: true
 
 tokens:
   - '(?:⏩|🚀|🆕|⚡|⚠️|🔍|💡|🎯|🧠|🤖|📋|📝|📌|🔔|💰|📊|🛠️|✅|❌|🎉|✨|🔒|🔑|📦|🌐|💬|⭐|🏷️) [a-z]'

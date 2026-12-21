@@ -1,0 +1,41 @@
+extends: existence
+level: warning
+message: "Retired Actor pricing term: '%s'. Name the current model; keep rental wording for historical records."
+ignorecase: true
+scope: sentence & ~frontmatter & ~heading & ~link & ~alt & ~strong & ~emphasis
+
+tokens:
+  # Include explicit historic context in the match so exceptions can preserve
+  # accurate API history without allowing "legacy" alone to justify a claim.
+  - '\bActors?\b.{0,120}\b(?:rent|rents|rented|renting|rental|rentals)\b.{0,100}\b(?:pricing|model|fee|price)\b.{0,100}\b(?:history|historical|archive|archived|older|old|previous|prior)\b'
+  - '\b(?:history|historical|archive|archived|older|old|previous|prior)\b.{0,100}\b(?:rent|rents|rented|renting|rental|rentals)\b.{0,120}\bActors?\b'
+  - '\b(?:run|runs)\b.{0,80}\b(?:started|created|began)\b.{0,40}\b(?:before|prior to)\b.{0,80}\b(?:rent|rents|rented|renting|rental|rentals)\b.{0,80}\bActors?\b'
+  # Include explicit legacy/retirement context in the match so exceptions can
+  # distinguish historical explanations from current pricing claims.
+  - '\b(?:legacy|retired|retiring|historical|previously|formerly|used to|no longer|phasing out|phased out|sunset|sunsetting|ending|ended)\b.{0,80}\b(?:rent|rents|rented|renting|rental|rentals)\b.{0,80}\bActors?\b'
+  - '\b(?:legacy|retired|retiring|historical|previously|formerly|used to|no longer|phasing out|phased out|sunset|sunsetting|ending|ended)\b.{0,80}\bActors?\b.{0,80}\b(?:rent|rents|rented|renting|rental|rentals)\b'
+  - '\b(?:rent|rents|rented|renting)\s+(?:an?\s+|the\s+|your\s+|our\s+|their\s+)?Actors?\b'
+  - '\bActors?\s+(?:rental|rentals)\b'
+  - '\brentals?\s+(?:of\s+)?Actors?\b'
+  - '\bActors?\s+(?:are|were|can be|may be)\s+rented\b'
+  - '\bActors?\b.{0,30}\b(?:for rent|to rent)\b'
+  - '\b(?:for rent|to rent)\b.{0,30}\bActors?\b'
+  # Retired pricing comparisons, fees, and models need a current or legacy label.
+  - '\bActors?\b.{0,120}\brental\b.{0,50}\b(?:pricing|model|fee)\b'
+  - '\brental\b.{0,50}\b(?:pricing|model|fee)\b.{0,120}\bActors?\b'
+
+exceptions:
+  # Keep factual statements that rental pricing is no longer available.
+  - '(?i)\b(?:no longer|does not|doesn.t|stopped)\b.{0,40}\b(?:offer(?:s|ed)?|support(?:s|ed)?|provide(?:s|d)?|allow(?:s|ed)?|use|using)\b.{0,80}\b(?:rent|rental|renting)\b'
+  # Keep archived pricing, old-run references, and clear past-tense references.
+  - '(?i)\b(?:pricing|price|model|fee)\b.{0,80}\b(?:history|historical|archive|archived|older|old|previous|prior)\b.{0,80}\b(?:rent|rents|rented|renting|rental|rentals)\b'
+  - '(?i)\b(?:rent|rents|rented|renting|rental|rentals)\b.{0,80}\b(?:pricing|price|model|fee)\b.{0,80}\b(?:history|historical|archive|archived|older|old|previous|prior)\b'
+  - '(?i)\b(?:run|runs)\b.{0,80}\b(?:started|created|began)\b.{0,40}\b(?:before|prior to)\b.{0,80}\b(?:rent|rents|rented|renting|rental|rentals)\b'
+  - '(?i)\bActors?\b.{0,80}\b(?:used to|previously|formerly|once)\b.{0,80}\b(?:rent|rents|rented|renting|rental|rentals)\b'
+  - '(?i)\b(?:used to|previously|formerly|once)\b.{0,80}\bActors?\b.{0,80}\b(?:rent|rents|rented|renting|rental|rentals)\b'
+  - '(?i)\b(?:rental pricing|rental model)\b.{0,40}\b(?:was|were|has been|have been)\b.{0,30}\b(?:retired|removed|sunset|phased out|ended)\b'
+  - '(?i)\b(?:retired|removed|sunset|phased out|ended)\b.{0,30}\b(?:rental pricing|rental model)\b'
+  # Let the guide name wording it tells authors to avoid.
+  - '(?i)\b(?:don.t|do not|never|avoid|prohibit)\b[^.!?]*\b(?:rent|rental|renting)\b'
+  # The style guide quotes this phrase as an example to avoid.
+  - 'Not recommended: Rent the Actor for \$20 per month'

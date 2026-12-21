@@ -1,0 +1,35 @@
+extends: script
+level: suggestion
+scope: text & ~frontmatter & ~code
+message: "Limit without a next step: '%s'. Tell users when the limit resets, how to free up room, or who can help."
+script: |
+  text := import("text")
+  matches := []
+  triggers := [
+    "(?i)\\b(?:reached|hit|exceeded) (?:(?:the|your) )?(?:(?:daily|weekly|monthly|hourly|usage) )?limit\\b",
+    "(?i)\\b(?:reached|hit|exceeded) the maximum number of\\b",
+    "(?i)\\b(?:the )?maximum number of(?: [a-z0-9-]+){0,8} (?:has been |was |is )?(?:reached|hit|exceeded)\\b",
+    "(?i)\\b(?:the )?(?:(?:daily|weekly|monthly|hourly|usage) )?limit (?:has been |was |is )?(?:reached|hit)\\b"
+  ]
+  recovery := "(?i)\\b(?:try(?: again)?|retry|contact|reach out|email|upgrade|delete|remove|wait|check|ask|free up|reduce|lower|change|request|reset|manage|review|clear|tomorrow|later|in \\d+ (?:seconds?|minutes?|hours?|days?)|in a (?:few|couple))\\b"
+  sentences := text.re_find("(?s)[^.!?]+(?:[.!?]+|$)", scope, -1)
+  if !is_undefined(sentences) {
+    index := 0
+    for sentence in sentences {
+      candidate := sentence[0].text
+      if index + 1 < len(sentences) { candidate += sentences[index + 1][0].text }
+      has_recovery := !is_undefined(text.re_find(recovery, candidate, 1))
+      for trigger in triggers {
+        found := text.re_find(trigger, sentence[0].text, -1)
+        if !is_undefined(found) && !has_recovery {
+          for item in found {
+            matches = append(matches, {
+              begin: sentence[0].begin + item[0].begin,
+              end: sentence[0].begin + item[0].end
+            })
+          }
+        }
+      }
+      index += 1
+    }
+  }

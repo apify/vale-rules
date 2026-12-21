@@ -1,0 +1,10 @@
+extends: existence
+level: suggestion
+message: "Review the comma after 'such as': '%s'. Remove it unless it opens a parenthetical aside."
+scope: text & ~frontmatter & ~code & ~link & ~alt
+nonword: true
+exceptions:
+  # A comma can close a parenthetical aside introduced after "such as".
+  - '\bsuch as,\s+(?:for example|in particular|specifically)\b'
+tokens:
+  - '\bsuch as,'

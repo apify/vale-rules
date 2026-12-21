@@ -1,0 +1,9 @@
+extends: existence
+level: suggestion
+message: "Possible title case in prose: '%s'. Use sentence case unless this is a proper noun or an approved title."
+scope: text & ~frontmatter & ~heading & ~code & ~link & ~alt
+ignorecase: false
+tokens:
+  # Capitalized function words after a capitalized word are a strong title-case
+  # signal, while ordinary capitalized proper nouns remain outside the rule.
+  - '^[A-Z][A-Za-z’''-]+(?: [A-Z][A-Za-z’''-]+){0,8} (?:A|An|And|As|At|But|By|For|From|In|Into|Of|On|Or|The|To|With|Your|Our|Is|Are|Can|Could|Do|Does|Will|What|How|When|Where|Which|Who|Why)\b'

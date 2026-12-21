@@ -1,0 +1,8 @@
+extends: existence
+level: suggestion
+message: "Possible title case in heading: '%s'. Use sentence case unless this is a proper or published title."
+# Checks common capitalized function words and gerunds after the first heading word.
+scope: heading
+ignorecase: false
+tokens:
+  - '(?<=\s)(?:A|An|And|As|At|But|By|For|From|In|Into|Of|On|Or|The|To|With|Your|Our|Is|Are|Can|Could|Do|Does|Will|What|How|When|Where|Which|Who|Why|Getting|Started|Using|Building|Creating|Configuring|Managing|Installing|Running|Up)\b'

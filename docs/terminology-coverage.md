@@ -35,6 +35,8 @@ The [Actor-scoped resurrect-run reference](https://docs.apify.com/api/v2/actor-r
 
 | Requirement | Check | Coverage |
 |---|---|---|
+| retired Actor rental language | `Apify.ActorRentalLanguage` | Automated probes |
+| current Server Actor naming | `Apify.ServerActorTerminology` | Automated probes |
 | product casing proxy | `Apify.ApifyProductNames` | Automated probe |
 | product casing console | `Apify.ApifyProductNames` | Automated probe |
 | product casing store | `Apify.ApifyProductNames` | Automated probe |

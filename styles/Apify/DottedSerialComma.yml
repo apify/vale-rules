@@ -1,0 +1,12 @@
+extends: existence
+level: suggestion
+message: "Add a comma before the conjunction in '%s': a list of three or more takes a serial comma."
+scope: paragraph
+nonword: true
+tokens:
+  # Vale can split a sentence at the period in names such as Node.js. Match
+  # capitalized lists containing a dotted name without broadening the main rule
+  # to paragraph scope, where sentence-opening clauses can look like list items.
+  - '\b(?:[A-Z][A-Za-z0-9_-]*(?:\.[A-Za-z][A-Za-z0-9_-]*)+(?: [A-Z][A-Za-z0-9_-]*){0,2}), (?:[A-Z][A-Za-z0-9_-]*(?: [A-Z][A-Za-z0-9_-]*){0,2}) (?:and|or) (?:[A-Z][A-Za-z0-9_-]*(?: [A-Z][A-Za-z0-9_-]*){0,2})\b'
+  - '\b(?:[A-Z][A-Za-z0-9_-]*(?: [A-Z][A-Za-z0-9_-]*){0,2}), (?:[A-Z][A-Za-z0-9_-]*(?:\.[A-Za-z][A-Za-z0-9_-]*)+(?: [A-Z][A-Za-z0-9_-]*){0,2}) (?:and|or) (?:[A-Z][A-Za-z0-9_-]*(?: [A-Z][A-Za-z0-9_-]*){0,2})\b'
+  - '\b(?:[A-Z][A-Za-z0-9_-]*(?: [A-Z][A-Za-z0-9_-]*){0,2}), (?:[A-Z][A-Za-z0-9_-]*(?: [A-Z][A-Za-z0-9_-]*){0,2}) (?:and|or) (?:[A-Z][A-Za-z0-9_-]*(?:\.[A-Za-z][A-Za-z0-9_-]*)+(?: [A-Z][A-Za-z0-9_-]*){0,2})\b'

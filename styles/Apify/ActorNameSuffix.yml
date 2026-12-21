@@ -1,0 +1,12 @@
+extends: existence
+level: suggestion
+ignorecase: false
+message: "Use the Actor name alone in '%s'. Drop 'Actor' after the name and any 'the' before it."
+# An Actor name is a proper noun, so it takes no "Actor" after it: write
+# "Use Website Content Crawler", not "Use the Website Content Crawler Actor".
+# A generic phrase such as "the Scraper Actor" is left alone.
+nonword: true
+vocab: false
+scope: text & ~heading
+tokens:
+  - '\b(?:[Tt]he[ \t]+)?(?:RAG Web Browser|E-commerce Scraping Tool|(?!(?:The|A|An|This|That|These|Those|Your|Our|Each|Every|Any|Another)\b)(?:[A-Z][\w-]*[ \t]+){1,3}(?:Crawler|Scraper))[ \t]+Actors?\b'

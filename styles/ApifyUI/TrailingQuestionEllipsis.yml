@@ -1,0 +1,8 @@
+extends: existence
+level: suggestion
+message: "Don't trail a question with an ellipsis: '%s'. Ask it directly."
+# UI only: an ellipsis before a question mark signals suspense, not an in-progress state or a menu continuation.
+scope: text & ~frontmatter & ~code & ~link & ~alt
+nonword: true
+tokens:
+  - '(?:…|\.{3})[ \t]*\?'

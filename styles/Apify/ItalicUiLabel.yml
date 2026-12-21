@@ -1,0 +1,8 @@
+extends: existence
+level: suggestion
+message: "Use bold for a UI label, not italics: '%s'."
+scope: raw
+nonword: true
+tokens:
+  - '(?i)\b(?:Click|Select|Choose|Open)\s+(?:the\s+)?\*[^*\n]+\*\s+(?:button|tab|toggle|menu|field|link|dialog|page|switch|checkbox|dropdown)\b'
+  - '(?i)\b(?:Click|Select|Choose|Open)\s+(?:the\s+)?_[^_\n]+_\s+(?:button|tab|toggle|menu|field|link|dialog|page|switch|checkbox|dropdown)\b'
