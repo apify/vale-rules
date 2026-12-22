@@ -6,4 +6,5 @@ scope: sentence
 ignorecase: true
 tokens:
   # A competing noun phrase and an action that can apply to either noun are needed.
-  - '\b(Actor|task|schedule|integration|version|webhook|dataset|storage|proxy|API|template|connector|plugin|the build|a build|this build|your build)\b[^.!?\n]{0,120}\b(?:a|an|the|your|its|their|our|this|that|these|those|another|each|every|some|any)\s+\w+(?:\s+\w+){0,3}[^.!?\n]{0,60}\b(?:fix|change|update|edit|delete|remove|rename|replace|review|check|use|open|close)\s+it(?=[.!?]?$)'
+  # "that" is left out of the determiners because it usually opens a clause ("so that you can use it").
+  - '\b(Actor|task|schedule|integration|version|webhook|dataset|storage|proxy|API|template|connector|plugin|the build|a build|this build|your build)\b[^.!?\n]{0,120}\b(?:a|an|the|your|its|their|our|this|these|those|another|each|every|some|any)\s+\w+(?:\s+\w+){0,3}[^.!?\n]{0,60}\b(?:fix|change|update|edit|delete|remove|rename|replace|review|check|use|open|close)\s+it(?=[.!?]?$)'

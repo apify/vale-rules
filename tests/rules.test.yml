@@ -7075,5 +7075,19 @@
     "input": "Publish works and you'll see them in the preview.",
     "want": "",
     "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a that clause with one noun",
+    "format": "md",
+    "input": "Save the Actor so that you can use it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow check that with one noun",
+    "format": "md",
+    "input": "Open the task and check that you can use it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
   }
 ]
