@@ -6,5 +6,6 @@ scope: sentence
 ignorecase: true
 tokens:
   # A competing noun phrase and an action that can apply to either noun are needed.
-  # Exclude "so that" and common noun-subject clauses, but keep determiner phrases after checking verbs.
-  - '\b(Actor|task|schedule|integration|version|webhook|dataset|storage|proxy|API|template|connector|plugin|the build|a build|this build|your build)\b[^.!?\n]{0,120}\b(?:a|an|the|your|its|their|our|this|(?<!\bso )that(?!\s+(?:I|you|he|she|it|we|they|everyone|anyone|someone|users)\s+(?:am|is|are|was|were|be|been|being|do|does|did|have|has|had|can|could|will|would|shall|should|may|might|must)\b)|these|those|another|each|every|some|any)\s+\w+(?:\s+\w+){0,3}[^.!?\n]{0,60}\b(?:fix|change|update|edit|delete|remove|rename|replace|review|check|use|open|close)\s+it(?=[.!?]?$)'
+  # "that" is skipped after "so" and before an auxiliary, with or without a one-word subject,
+  # where it opens a clause. A determiner phrase after a checking verb ("check that version") stays in scope.
+  - '\b(Actor|task|schedule|integration|version|webhook|dataset|storage|proxy|API|template|connector|plugin|the build|a build|this build|your build)\b[^.!?\n]{0,120}\b(?:a|an|the|your|its|their|our|this|(?<!\bso )that(?!\s+(?:\w+\s+)?(?:am|is|are|was|were|be|been|being|do|does|did|have|has|had|can|could|will|would|shall|should|may|might|must)\b)|these|those|another|each|every|some|any)\s+\w+(?:\s+\w+){0,3}[^.!?\n]{0,60}\b(?:fix|change|update|edit|delete|remove|rename|replace|review|check|use|open|close)\s+it(?=[.!?]?$)'

@@ -7166,8 +7166,7 @@
     "input": "Runs are queued, started or aborted.",
     "want": "1:10:Apify.SerialComma:Add a comma before the conjunction in 'queued, started or aborted': a list of three or more takes a serial comma.\n",
     "rule": "../styles/Apify/SerialComma.yml"
-  }
-,
+  },
   {
     "name": "AmbiguousFinalIt: flag that as a determiner after a checking verb",
     "format": "md",
@@ -7194,6 +7193,62 @@
     "format": "md",
     "input": "Choose active, archived or failed.",
     "want": "1:8:Apify.SerialComma:Add a comma before the conjunction in 'active, archived or failed': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow ensure that before an unlisted noun subject",
+    "format": "md",
+    "input": "Publish the Actor to ensure that customers can open it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow confirm that before nobody",
+    "format": "md",
+    "input": "Run the Actor and confirm that nobody can delete it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow make sure that before an unlisted noun subject",
+    "format": "md",
+    "input": "Open the task and make sure that developers can use it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a relative clause opened by that",
+    "format": "md",
+    "input": "Pick the Actor version that is stable, then update it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "SerialComma: allow a trailing pair after a noun that ends like a list verb",
+    "format": "md",
+    "input": "The validator returns this check, cached or live.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a trailing pair after a noun phrase ending in as",
+    "format": "md",
+    "input": "Read the gas reading, cached or live.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag a state list after such as",
+    "format": "md",
+    "input": "Filter runs by status, such as running, finished or failed.",
+    "want": "1:32:Apify.SerialComma:Add a comma before the conjunction in 'running, finished or failed': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag a state list after like",
+    "format": "md",
+    "input": "Pick a mode like running, paused or stopped.",
+    "want": "1:18:Apify.SerialComma:Add a comma before the conjunction in 'running, paused or stopped': a list of three or more takes a serial comma.\n",
     "rule": "../styles/Apify/SerialComma.yml"
   }
 ]
