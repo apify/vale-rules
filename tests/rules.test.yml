@@ -7117,5 +7117,83 @@
     "input": "Review the Actor or that version so that you can update it.",
     "want": "1:12:ApifyUI.AmbiguousFinalIt:Check whether 'it' could refer to more than one noun. Name the intended noun closer to the action.\n",
     "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow so that before a noun subject",
+    "format": "md",
+    "input": "Share the Actor so that users can open it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow so that before a pronoun and an adverb",
+    "format": "md",
+    "input": "Save the Actor so that you never delete it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow ensure that before a noun subject",
+    "format": "md",
+    "input": "Publish the Actor to ensure that everyone can use it.",
+    "want": "",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "SerialComma: allow a trailing participle pair after any noun",
+    "format": "md",
+    "input": "The validator returns the correct kind of price lookup, cached or live.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: allow a trailing participle pair of states",
+    "format": "md",
+    "input": "Each run ends in one state, succeeded or failed.",
+    "want": "",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag a list of nouns joined by or",
+    "format": "md",
+    "input": "You can export JSON, CSV or Excel.",
+    "want": "1:16:Apify.SerialComma:Add a comma before the conjunction in 'JSON, CSV or Excel': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag a list of participles joined by or",
+    "format": "md",
+    "input": "Runs are queued, started or aborted.",
+    "want": "1:10:Apify.SerialComma:Add a comma before the conjunction in 'queued, started or aborted': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  }
+,
+  {
+    "name": "AmbiguousFinalIt: flag that as a determiner after a checking verb",
+    "format": "md",
+    "input": "Review the Actor and check that version, then update it.",
+    "want": "1:12:ApifyUI.AmbiguousFinalIt:Check whether 'it' could refer to more than one noun. Name the intended noun closer to the action.\n",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "SerialComma: flag a three-item state list after a linking verb",
+    "format": "md",
+    "input": "The available states are active, archived or failed.",
+    "want": "1:26:Apify.SerialComma:Add a comma before the conjunction in 'active, archived or failed': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag a three-item state list after a list verb",
+    "format": "md",
+    "input": "The service supports active, archived or failed states.",
+    "want": "1:22:Apify.SerialComma:Add a comma before the conjunction in 'active, archived or failed': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
+  },
+  {
+    "name": "SerialComma: flag state alternatives offered as a choice",
+    "format": "md",
+    "input": "Choose active, archived or failed.",
+    "want": "1:8:Apify.SerialComma:Add a comma before the conjunction in 'active, archived or failed': a list of three or more takes a serial comma.\n",
+    "rule": "../styles/Apify/SerialComma.yml"
   }
 ]
