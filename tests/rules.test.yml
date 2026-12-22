@@ -2204,23 +2204,30 @@
     "rule": "../styles/ApifyUI/ButtonNarration.yml"
   },
   {
-    "name": "AmbiguousFinalIt: suggest when the named entity is distant",
+    "name": "AmbiguousFinalIt: flag a second noun before a final it",
+    "format": "md",
+    "input": "Review your Actor or update its input schema to fix it.",
+    "want": "1:13:ApifyUI.AmbiguousFinalIt:Check whether 'it' could refer to more than one noun. Name the intended noun closer to the action.\n",
+    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
+  },
+  {
+    "name": "AmbiguousFinalIt: allow a distant but unambiguous referent",
     "format": "md",
     "input": "The Actor is publicly visible and anyone can run it.",
-    "want": "1:5:ApifyUI.AmbiguousFinalIt:Check whether the final 'it' clearly refers to the earlier product entity. Name the entity closer to the action if readers may need to backtrack.\n",
+    "want": "",
     "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
   },
   {
     "name": "AmbiguousFinalIt: allow a short purpose phrase",
     "format": "md",
     "input": "Build the Actor first to run it.",
-    "want": "1:11:ApifyUI.AmbiguousFinalIt:Check whether the final 'it' clearly refers to the earlier product entity. Name the entity closer to the action if readers may need to backtrack.\n",
+    "want": "",
     "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
   },
   {
-    "name": "AmbiguousFinalIt: allow a short entity-to-action gap",
+    "name": "AmbiguousFinalIt: allow a noun that cannot be run",
     "format": "md",
-    "input": "Build the Actor to run it.",
+    "input": "The Actor requires a key to run it.",
     "want": "",
     "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
   },
@@ -2232,34 +2239,6 @@
     "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
   },
   {
-    "name": "AmbiguousFinalIt: allow a clear referent in a separate sentence",
-    "format": "md",
-    "input": "The Actor was created by its owner. Before running it, check the input.",
-    "want": "",
-    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
-  },
-  {
-    "name": "AmbiguousFinalIt: allow a clear direct referent",
-    "format": "md",
-    "input": "The Actor has a tag. Run it.",
-    "want": "",
-    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
-  },
-  {
-    "name": "AmbiguousFinalIt: don't flag distance without a competing noun phrase",
-    "format": "md",
-    "input": "Make sure you trust the Actor before running it.",
-    "want": "",
-    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
-  },
-  {
-    "name": "AmbiguousFinalIt: recognize an unlisted action verb",
-    "format": "md",
-    "input": "The webhook is ready for administrators to frobnicate it.",
-    "want": "1:5:ApifyUI.AmbiguousFinalIt:Check whether the final 'it' clearly refers to the earlier product entity. Name the entity closer to the action if readers may need to backtrack.\n",
-    "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
-  },
-  {
     "name": "AmbiguousFinalIt: ignore a prepositional ending",
     "format": "md",
     "input": "The Actor is listed in the menu for users to work with it.",
@@ -2267,10 +2246,10 @@
     "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
   },
   {
-    "name": "AmbiguousFinalIt: ignore a different prepositional ending",
+    "name": "AmbiguousFinalIt: flag a second noun after a semicolon",
     "format": "md",
-    "input": "The Actor remains a requirement for features that depend on it.",
-    "want": "",
+    "input": "The Actor has a tag; change it.",
+    "want": "1:5:ApifyUI.AmbiguousFinalIt:Check whether 'it' could refer to more than one noun. Name the intended noun closer to the action.\n",
     "rule": "../styles/ApifyUI/AmbiguousFinalIt.yml"
   },
   {
