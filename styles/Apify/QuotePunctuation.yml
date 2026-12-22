@@ -9,4 +9,4 @@ message: "Put the period or comma outside the quotes in '%s', unless it is part 
 scope: sentence
 nonword: true
 tokens:
-  - '(?<!^)(?<!\b(?:calls?|called|described as|says?|said|asks?|asked|writes?|wrote|adds?|added|tells?|told) [^"]{0,60})(?<=[a-z,] )["“](?!(?:etc|e\.g|i\.e|vs|approx|Inc|Ltd)\.)[A-Za-z][\w-]*(?: [\w-]+){0,2}[.,]["”](?! (?:says?|said|asks?|asked|writes?|wrote|adds?|added)\b)'
+  - '(?<!^)(?<!\b(?:calls?|called|described (?:[\w-]+ ){0,4}as|says?|said|asks?|asked|writes?|wrote|adds?|added|tells?|told) [^"]{0,60})(?<=[a-z,] )["“](?!(?:etc|e\.g|i\.e|vs|approx|Inc|Ltd)\.)[A-Za-z][\w-]*(?: [\w-]+){0,2}[.,]["”](?! (?:says?|said|asks?|asked|writes?|wrote|adds?|added)\b)'

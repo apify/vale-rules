@@ -7012,5 +7012,40 @@
     "format": "html",
     "input": "<figure><a href=\"https://example.com/\"><div><div>A guide</div><div><span>Apify Blog</span><span>Theo Zzqspan</span></div></div></a></figure>",
     "want": "1:97:Apify.Misspellings:Check the spelling of 'Theo'.\n1:102:Apify.Misspellings:Check the spelling of 'Zzqspan'.\n"
+  },
+  {
+    "name": "CompoundComma: retain an indefinite pronoun subject before and you'll",
+    "format": "md",
+    "input": "Something breaks and you'll get an email.",
+    "want": "1:11:Apify.CompoundComma:Add a comma before the conjunction in 'breaks and you'll': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: retain a personal pronoun subject before and you'll",
+    "format": "md",
+    "input": "Everyone agrees and you'll get approval.",
+    "want": "1:10:Apify.CompoundComma:Add a comma before the conjunction in 'agrees and you'll': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: allow a command with a plural object",
+    "format": "md",
+    "input": "Add items and you'll see them in the list.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "QuotePunctuation: allow a quoted phrase after described it as",
+    "format": "md",
+    "input": "The team described it as \"very reliable.\"",
+    "want": "",
+    "rule": "../styles/Apify/QuotePunctuation.yml"
+  },
+  {
+    "name": "QuotePunctuation: allow a quoted phrase after described the release as",
+    "format": "md",
+    "input": "The team described the release as \"very reliable.\"",
+    "want": "",
+    "rule": "../styles/Apify/QuotePunctuation.yml"
   }
 ]

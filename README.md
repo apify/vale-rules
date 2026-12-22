@@ -159,11 +159,13 @@ BasedOnStyles = Apify, ApifyContent
 ### Actor READMEs
 
 Combine the content style with the Actor README style to keep editorial rules
-while applying the no-em-dash rule:
+while applying the no-em-dash rule. Turn off `ApifyContent.EmDashSpacing`,
+since the README style already flags every em dash:
 
 ```ini
 [actors/**/README.md]
 BasedOnStyles = Apify, ApifyContent, ApifyActorReadme
+ApifyContent.EmDashSpacing = NO
 ```
 
 ### Repositories with several content types
@@ -182,6 +184,7 @@ BasedOnStyles = Apify, ApifyContent
 
 [actors/**/README.md]
 BasedOnStyles = Apify, ApifyContent, ApifyActorReadme
+ApifyContent.EmDashSpacing = NO
 ```
 
 ## Strictness and overrides

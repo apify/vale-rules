@@ -34,5 +34,17 @@
     "format": "md",
     "input": "—",
     "contains": "ApifyActorReadme.ActorReadmeEmDash"
+  },
+  {
+    "name": "Actor README bans an unspaced em dash",
+    "format": "md",
+    "input": "The run failed\u2014check the log.",
+    "contains": "ApifyActorReadme.ActorReadmeEmDash"
+  },
+  {
+    "name": "Actor README reports an unspaced em dash once",
+    "format": "md",
+    "input": "The run failed\u2014check the log.",
+    "absent": "ApifyContent.EmDashSpacing"
   }
 ]
