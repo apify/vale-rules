@@ -1,6 +1,15 @@
 extends: spelling
 level: warning
 message: "Check the spelling of '%s'."
+# Front matter is checked only where it holds prose. Fields such as slug, id, and
+# applies-to hold identifiers, not words.
+# The body scope names "text", so a word inside a link or bold text is checked
+# once, not again as its own inline scope.
+scope:
+  - 'text & ~text.frontmatter'
+  - 'text.frontmatter.title'
+  - 'text.frontmatter.description'
+  - 'text.frontmatter.sidebar_label'
 # Word list, one per line. A lowercase entry also accepts the capitalized form; a capitalized entry does not accept lowercase.
 # Lowercase acronym entries (api, json, url) accept package names and file extensions. They also accept title case (Api).
 # Apify.AcronymCase flags some lowercase forms (api, json, url) but not others (csv, seo, mcp).

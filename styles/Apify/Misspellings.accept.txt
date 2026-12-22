@@ -136,6 +136,7 @@ nosql
 openapi
 outro
 Oxylabs
+Parsel
 Parsera
 pathlib
 paypal
@@ -166,7 +167,7 @@ Shein
 shoutout
 sitelinks
 Skyfire
-Smolagents
+smolagents
 Snowsight
 Solana
 spidering

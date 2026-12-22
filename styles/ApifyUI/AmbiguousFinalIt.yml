@@ -1,0 +1,11 @@
+extends: existence
+level: suggestion
+message: "Check whether 'it' could refer to more than one noun. Name the intended noun closer to the action."
+link: https://github.com/apify/writing-style-guide/blob/main/voice-and-tone/localizable-language.md#details
+scope: sentence
+ignorecase: true
+tokens:
+  # A competing noun phrase and an action that can apply to either noun are needed.
+  # "that" is skipped after "so" and before an auxiliary, with or without a one-word subject,
+  # where it opens a clause. A determiner phrase after a checking verb ("check that version") stays in scope.
+  - '\b(Actor|task|schedule|integration|version|webhook|dataset|storage|proxy|API|template|connector|plugin|the build|a build|this build|your build)\b[^.!?\n]{0,120}\b(?:a|an|the|your|its|their|our|this|(?<!\bso )that(?!\s+(?:\w+\s+)?(?:am|is|are|was|were|be|been|being|do|does|did|have|has|had|can|could|will|would|shall|should|may|might|must)\b)|these|those|another|each|every|some|any)\s+\w+(?:\s+\w+){0,3}[^.!?\n]{0,60}\b(?:fix|change|update|edit|delete|remove|rename|replace|review|check|use|open|close)\s+it(?=[.!?]?$)'

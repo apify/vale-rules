@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Actor README enables editorial content guidance",
+    "format": "md",
+    "input": "You can configure the Actor.",
+    "contains": "ApifyContent.WeakOpener"
+  },
+  {
+    "name": "Actor README bans an em dash",
+    "format": "md",
+    "input": "The run failed — check the log.",
+    "contains": "ApifyActorReadme.ActorReadmeEmDash"
+  },
+  {
+    "name": "Actor README flags a paired aside",
+    "format": "md",
+    "input": "The export formats — JSON and CSV — work on all plans.",
+    "contains": "ApifyActorReadme.ActorReadmeEmDash"
+  },
+  {
+    "name": "Actor README leaves inline code examples alone",
+    "format": "md",
+    "input": "Use `value — empty` as a syntax example.",
+    "absent": "ApifyActorReadme.ActorReadmeEmDash"
+  },
+  {
+    "name": "Actor README leaves fenced code examples alone",
+    "format": "md",
+    "input": "```text\nvalue — empty\n```",
+    "absent": "ApifyActorReadme.ActorReadmeEmDash"
+  },
+  {
+    "name": "Actor README flags a lone em dash glyph",
+    "format": "md",
+    "input": "—",
+    "contains": "ApifyActorReadme.ActorReadmeEmDash"
+  },
+  {
+    "name": "Actor README bans an unspaced em dash",
+    "format": "md",
+    "input": "The run failed\u2014check the log.",
+    "contains": "ApifyActorReadme.ActorReadmeEmDash"
+  },
+  {
+    "name": "Actor README reports an unspaced em dash once",
+    "format": "md",
+    "input": "The run failed\u2014check the log.",
+    "absent": "ApifyContent.EmDashSpacing"
+  },
+  {
+    "name": "Actor README reports a cluster of em dashes only through the ban",
+    "format": "md",
+    "input": "The run — the first one — failed — twice.",
+    "contains": "ApifyActorReadme.ActorReadmeEmDash",
+    "absent": "Apify.EmDashAvoidance"
+  }
+]

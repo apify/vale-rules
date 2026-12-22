@@ -1,5 +1,11 @@
 [
   {
+    "name": "content does not apply the Actor README em dash ban",
+    "format": "md",
+    "input": "The run failed — check the log.",
+    "absent": "ApifyActorReadme.ActorReadmeEmDash"
+  },
+  {
     "name": "content enables shared terminology",
     "format": "md",
     "input": "Use Apify SDK today.",
@@ -24,6 +30,12 @@
     "contains": "ApifyContent.WeakOpener"
   },
   {
+    "name": "content checks shared em dash spacing",
+    "format": "md",
+    "input": "The run failed—check the log.",
+    "contains": "ApifyContent.EmDashSpacing"
+  },
+  {
     "name": "Complete restatements retain meaning while comma style is checked",
     "format": "md",
     "input": "The only allowed colors are the two primary options, i.e., red, blue.",
@@ -31,5 +43,11 @@
       "Apify.IeEgConfusion"
     ],
     "contains": "Apify.NoCommaAfterEg"
+  },
+  {
+    "name": "content flags a third em dash in a paragraph",
+    "format": "md",
+    "input": "The run — the first one — failed — twice.",
+    "contains": "Apify.EmDashAvoidance"
   }
 ]

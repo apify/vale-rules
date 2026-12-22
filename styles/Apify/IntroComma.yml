@@ -8,6 +8,10 @@ scope: sentence
 nonword: true
 tokens:
   - '^(?:And |But )?(?!Alternatively to\b)(?:Unfortunately|Fortunately|Therefore|Additionally|Furthermore|Moreover|Luckily|Nevertheless|Consequently|Alternatively)(?= (?:we|you|the|it|this|that|there|a|an|our|your|if|when|in|to|some|most|many|each|all)\b)'
+  # "However" also means "in whatever way" ("However the run ends, the data
+  # stays"). That use always has a comma later, so flag only a sentence with
+  # no comma. "However you like" and "However many runs" stay out.
+  - '^(?:And |But )?However(?= (?:the|this|that|these|those|there|a|an|our|your|its|it|in|if|when|even|some|most|each|all)\b)(?![^,]*,)'
   # Selected setup actions followed by a clear subject context. A pronoun may
   # instead be an object ("After following you, ..."), or start an embedded
   # clause ("After learning you can export, ..."). Do not flag those forms.

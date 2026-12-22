@@ -14,7 +14,8 @@ swap:
   'this action will': 'this will'
 
   'is displayed': 'appears'
-  'is shown': 'appears'
+  # Keep unit-rate descriptions such as "shown per 1,000"; they describe a value's format.
+  'is shown(?!\s+per\b)': 'appears'
   'is presented': 'appears'
   'are displayed': 'appear'
   'are shown': 'appear'

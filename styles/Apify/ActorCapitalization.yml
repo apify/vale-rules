@@ -9,7 +9,10 @@ scope:
 
 exceptions:
   # Ordinary-language people, not the Apify product concept.
-  - '\b[Hh]uman actors?\b'
+  - '\b(?:[Hh]uman|[Bb]ad|[Mm]alicious|[Tt]hreat|[Rr]ogue|[Hh]ostile|[Ss]tate|[Nn]ation-state|[Ee]conomic|[Pp]olitical|[Vv]oice|[Ff]ilm|[Mm]ovie|[Hh]ighest-paid) actors?\b'
+  # People on screen, named beside actresses or in a list with films.
+  - '\bactors? (?:and|or) actress(?:es)?\b'
+  - '\b(?:films?|movies?|television programs?|TV shows?|genres?|directors?), actors?\b'
   # Literal API route comparison whose Markdown emphasis hides token context.
   - '\bpath from actors? to actor[-_/][A-Za-z0-9_-]*\b'
   # Code contexts where lowercase is correct

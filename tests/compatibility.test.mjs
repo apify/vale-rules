@@ -24,7 +24,7 @@ for (const exception of exceptions) {
   assert.ok(ruleCases.some(c => c.name === exception.name), `unknown exception: ${exception.name}`);
   assert.ok(exception.reason && Object.hasOwn(exception, 'want'));
 }
-for (const directory of ['tests', ...['docs', 'ui', 'content'].map(a => `tests/audiences/${a}`)]) {
+for (const directory of ['tests', ...['docs', 'ui', 'content', 'actor-readme'].map(a => `tests/audiences/${a}`)]) {
   test(`consumer compatibility: ${directory}`, async t => {
     const fixture = directory === 'tests' ? 'rules.test.yml' : 'scope.test.yml';
     const cases = JSON.parse(readFileSync(path.join(root, directory, fixture), 'utf8'));

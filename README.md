@@ -8,13 +8,14 @@ guide. All rules ship in one package. Each team selects the styles it needs in
 
 | Style | Rules | Intended scope |
 |---|---:|---|
-| `Apify` | 99 | Shared brand, terminology, US English, accessibility, grammar, punctuation, and voice |
-| `ApifyDocs` | 12 | Documentation conventions: generated H1s, titled admonitions, heading form, and factual language |
-| `ApifyUI` | 83 | Console and product microcopy: controls, errors, dialogs, empty states, notifications, and recovery paths |
-| `ApifyContent` | 56 | Blog, marketing, Store, and Actor editorial copy: positioning, claims, feature language, and content structure |
+| `Apify` | 103 | Shared brand, terminology, US English, accessibility, grammar, punctuation, and voice |
+| `ApifyDocs` | 13 | Documentation conventions: generated H1s, titled admonitions, heading form, and factual language |
+| `ApifyUI` | 86 | Console and product microcopy: controls, errors, dialogs, empty states, notifications, and recovery paths |
+| `ApifyContent` | 57 | Blog, marketing, Store, and Actor editorial copy: positioning, claims, feature language, and content structure |
+| `ApifyActorReadme` | 1 | Actor README conventions, including the no-em-dash rule |
 
 Each rule exists in exactly one style. Team configurations compose the shared
-`Apify` style with an audience style, so common rules remain single-sourced.
+`Apify` style with one or more audience styles, so common rules remain single-sourced.
 
 ## Requirements
 
@@ -35,6 +36,7 @@ versions are not supported.
 
    [*.{md,mdx}]
    BasedOnStyles = Apify, ApifyDocs
+   Apify.EmDashAvoidance = NO
    ```
 
 2. Download the package:
@@ -46,7 +48,7 @@ versions are not supported.
 3. Add your `StylesPath` directory, `.github/styles` in this example, to
    `.gitignore`.
 
-`vale sync` installs all four styles in `StylesPath`. `BasedOnStyles` selects
+`vale sync` installs all five styles in `StylesPath`. `BasedOnStyles` selects
 which styles run. Run `vale sync` again after changing the package URL or version,
 or to adopt a newer release through `releases/latest`.
 
@@ -130,11 +132,15 @@ may include unreleased changes.
 
 ## Team configurations
 
+Docs, UI copy, and Actor READMEs ban em dashes. Their configurations turn off
+`Apify.EmDashAvoidance`, so each em dash gets one message.
+
 ### Documentation
 
 ```ini
 [*.{md,mdx}]
 BasedOnStyles = Apify, ApifyDocs
+Apify.EmDashAvoidance = NO
 ```
 
 ### Console and product copy
@@ -142,6 +148,7 @@ BasedOnStyles = Apify, ApifyDocs
 ```ini
 [copy/**/*.{md,txt}]
 BasedOnStyles = Apify, ApifyUI
+Apify.EmDashAvoidance = NO
 ```
 
 For JSON, TypeScript, or TSX, use a Vale View or an extraction step to isolate
@@ -155,6 +162,19 @@ would also lint keys and implementation code.
 BasedOnStyles = Apify, ApifyContent
 ```
 
+### Actor READMEs
+
+Combine the content style with the Actor README style to keep editorial rules
+while applying the no-em-dash rule. Turn off `ApifyContent.EmDashSpacing`,
+since the README style already flags every em dash:
+
+```ini
+[actors/**/README.md]
+BasedOnStyles = Apify, ApifyContent, ApifyActorReadme
+ApifyContent.EmDashSpacing = NO
+Apify.EmDashAvoidance = NO
+```
+
 ### Repositories with several content types
 
 Use path-specific sections when a repository contains several kinds of content:
@@ -162,12 +182,19 @@ Use path-specific sections when a repository contains several kinds of content:
 ```ini
 [docs/**/*.{md,mdx}]
 BasedOnStyles = Apify, ApifyDocs
+Apify.EmDashAvoidance = NO
 
 [copy/**/*.md]
 BasedOnStyles = Apify, ApifyUI
+Apify.EmDashAvoidance = NO
 
 [blog/**/*.{md,mdx}]
 BasedOnStyles = Apify, ApifyContent
+
+[actors/**/README.md]
+BasedOnStyles = Apify, ApifyContent, ApifyActorReadme
+ApifyContent.EmDashSpacing = NO
+Apify.EmDashAvoidance = NO
 ```
 
 ## Strictness and overrides
@@ -238,7 +265,7 @@ Node.js 18 or later:
 
 ```bash
 vale --no-global --config=tests/.vale.ini test tests/rules.test.yml
-for audience in docs ui content; do
+for audience in docs ui content actor-readme; do
   vale --no-global --config="tests/audiences/$audience/.vale.ini" test "tests/audiences/$audience/scope.test.yml"
 done
 node --test tests/compatibility.test.mjs tests/actions.test.mjs tests/package.test.mjs

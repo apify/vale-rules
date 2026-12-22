@@ -17,7 +17,7 @@ for (const [rule, fixtures] of byRule) {
   assert.ok(fixtures.some(c => c.want === ''), `${rule} needs a valid-text case`);
 }
 let total = 0;
-for (const style of ['Apify', 'ApifyDocs', 'ApifyUI', 'ApifyContent']) {
+for (const style of ['Apify', 'ApifyDocs', 'ApifyUI', 'ApifyContent', 'ApifyActorReadme']) {
   const rules = readdirSync(path.join(root, 'styles', style)).filter(n => n.endsWith('.yml'));
   const tested = rules.filter(n => byRule.has(path.join(root, 'styles', style, n))).length;
   total += rules.length;
