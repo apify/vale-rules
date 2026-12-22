@@ -2,9 +2,8 @@ extends: substitution
 level: warning
 message: "Use correct number formatting: '%s' instead of '%s'."
 ignorecase: false
-scope:
-  - summary
-  - heading
+# Body text and headings, not table cells. The summary scope doesn't run in a view.
+scope: 'sentence & ~table.cell & ~table.header'
 exceptions:
   # ISO dates YYYY-MM-DD
   - '\b\d{4}-\d{2}-\d{2}\b'

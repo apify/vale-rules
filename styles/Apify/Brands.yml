@@ -2,9 +2,8 @@ extends: substitution
 level: warning
 message: "Use the correct brand name or casing: '%s' instead of '%s'."
 ignorecase: false
-scope:
-  - summary
-  - heading
+# Body text and headings, not table cells. The summary scope doesn't run in a view.
+scope: 'sentence & ~table.cell & ~table.header'
 vocab: false
 # Vale checks an exception in one of two ways:
 # - An entry with no whitespace and no \s is tested against the matched word

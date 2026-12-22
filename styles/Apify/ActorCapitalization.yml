@@ -3,9 +3,8 @@ message: "Use '%s' instead of '%s' for the Apify product concept."
 ignorecase: false
 level: suggestion
 vocab: false
-scope:
-  - summary
-  - heading
+# Body text and headings, not table cells. The summary scope doesn't run in a view.
+scope: 'sentence & ~table.cell & ~table.header'
 
 exceptions:
   # Ordinary-language people, not the Apify product concept.
