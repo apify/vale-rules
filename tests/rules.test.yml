@@ -7035,6 +7035,20 @@
     "rule": "../styles/Apify/CompoundComma.yml"
   },
   {
+    "name": "CompoundComma: flag a capitalized noun subject before and you'll",
+    "format": "md",
+    "input": "Vale runs and you'll see an error.",
+    "want": "1:1:Apify.CompoundComma:Add a comma before the conjunction in 'Vale runs and you'll': it joins two complete sentences.\n",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
+    "name": "CompoundComma: allow a command whose plural object matches a verb form",
+    "format": "md",
+    "input": "Add works and you'll see them in the list.",
+    "want": "",
+    "rule": "../styles/Apify/CompoundComma.yml"
+  },
+  {
     "name": "QuotePunctuation: allow a quoted phrase after described it as",
     "format": "md",
     "input": "The team described it as \"very reliable.\"",
@@ -7045,6 +7059,13 @@
     "name": "QuotePunctuation: allow a quoted phrase after described the release as",
     "format": "md",
     "input": "The team described the release as \"very reliable.\"",
+    "want": "",
+    "rule": "../styles/Apify/QuotePunctuation.yml"
+  },
+  {
+    "name": "QuotePunctuation: allow a quoted phrase after a longer described-as attribution",
+    "format": "md",
+    "input": "The team described the release notes in detail as \"very reliable.\"",
     "want": "",
     "rule": "../styles/Apify/QuotePunctuation.yml"
   }

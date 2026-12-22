@@ -12,13 +12,16 @@ message: "Add a comma before the conjunction in '%s': it joins two complete sent
 # carry a particle ("Set up the process and it will run").
 # A pronoun subject such as "It works" or "Something breaks" is a statement,
 # not a command followed by its result, so it bypasses that exception below.
-# A noun subject ("Vale runs and you'll") reads like a command with a plural
-# object ("Add items and you'll") and is not caught.
+# A capitalized subject followed by a listed third-person verb form is also
+# treated as a statement. The subject and command-verb exceptions stay explicit
+# because a name or verb can also be a command with a plural object.
 scope: sentence
 nonword: true
 tokens:
   - "(?<!\\b(?:[Ii]f|[Ww]hen|[Oo]nce|[Ww]hile|[Bb]ecause|[Ss]ince|[Uu]nless|[Aa]lthough|[Aa]fter|[Bb]efore|[Uu]ntil|[Tt]hat|[Ww]hether|[Ww]here|[Ww]hich|[Ww]ho)\\b[^,;:]*)[a-z]{2,} but (?:it|it's|it’s|you|we|they|there|this|that|he|she)(?= (?!also\\b))"
   - "(?<!^(?:Just )?[A-Z]?[a-z]+ (?:(?:up|out|in|off|down|on) )?(?:the|a|an|your|this|that|these|those|it|them|us|me|each|every|all|any|some) [^,;:]*)(?<!^(?:Just )?[A-Z]?[a-z]+ (?:(?:up|out|in|off|down|on) )?(?:it|them|us|me)(?= and))(?<!^(?!(?:It|This|That|He|She|One|Nothing|Everything|Something|Anything|Everyone|Someone|Anyone|Nobody|Everybody|Somebody|Data)\\b)[A-Z][a-z]*(?:[a-rt-z]|ss) [a-z]*(?=[a-z]* and you))(?<!\\b(?:[Ii]f|[Ww]hen|[Oo]nce|[Ww]hile|[Bb]ecause|[Ss]ince|[Uu]nless|[Aa]lthough|[Aa]fter|[Bb]efore|[Uu]ntil|[Tt]hat|[Ww]hether|[Ww]here|[Ww]hich|[Ww]ho)\\b[^,;:]*)(?<!\\b(?:both|between|you|we|they|I) )\\b[a-z]{2,} and (?:they|we|it|he|she|I|there) (?:are|is|was|were|will|can|could|would|should|have|has|had|do|does|did|may|might|must|don't|doesn't|can't|won't|also|then|needs?|gets?|takes?|makes?|runs?|returns?|works?|adds?|uses?|saves?|shows?|starts?|stops?|keeps?|gives?|lets?)\\b"
+  # A named or capitalized subject followed by a common third-person verb is a statement, not a command with a plural object.
+  - "^(?!(?:It|This|That|He|She|One|Nothing|Everything|Something|Anything|Everyone|Someone|Anyone|Nobody|Everybody|Somebody|Data|Add|Build|Check|Choose|Click|Create|Delete|Download|Enable|Enter|Find|Get|Go|Install|Open|Run|Save|Select|Set|Start|Stop|Use|View)\\b)[A-Z][a-z]+ (?:breaks|changes|depends|fails|gets|happens|has|is|keeps|lets|makes|needs|returns|runs|saves|shows|starts|stops|takes|uses|works) and (?:you'll|you’ll)\\b"
   # A contraction is a subject and a verb in one word.
   - "(?<!^(?:Just )?[A-Z]?[a-z]+ (?:(?:up|out|in|off|down|on) )?(?:the|a|an|your|this|that|these|those|it|them|us|me|each|every|all|any|some) [^,;:]*)(?<!^(?:Just )?[A-Z]?[a-z]+ (?:(?:up|out|in|off|down|on) )?(?:it|them|us|me)(?= and))(?<!^(?!(?:It|This|That|He|She|One|Nothing|Everything|Something|Anything|Everyone|Someone|Anyone|Nobody|Everybody|Somebody|Data)\\b)[A-Z][a-z]*(?:[a-rt-z]|ss) [a-z]*(?=[a-z]* and you))(?<!\\b(?:[Ii]f|[Ww]hen|[Oo]nce|[Ww]hile|[Bb]ecause|[Ss]ince|[Uu]nless|[Aa]lthough|[Aa]fter|[Bb]efore|[Uu]ntil|[Tt]hat|[Ww]hether|[Ww]here|[Ww]hich|[Ww]ho)\\b[^,;:]*)[a-z]{2,} (?:and|but) (?:you're|you’re|we're|we’re|they're|they’re|it's|it’s|you'll|you’ll|we'll|we’ll|it'll|it’ll|they'll|they’ll|you've|you’ve|we've|we’ve)\\b"
   - "[a-z]{2,} so (?:don't|don’t|you'll|you’ll|we'll|we’ll|let's|let’s)\\b"
