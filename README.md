@@ -36,6 +36,7 @@ versions are not supported.
 
    [*.{md,mdx}]
    BasedOnStyles = Apify, ApifyDocs
+   Apify.EmDashAvoidance = NO
    ```
 
 2. Download the package:
@@ -131,11 +132,15 @@ may include unreleased changes.
 
 ## Team configurations
 
+Docs, UI copy, and Actor READMEs ban em dashes. Their configurations turn off
+`Apify.EmDashAvoidance`, so each em dash gets one message.
+
 ### Documentation
 
 ```ini
 [*.{md,mdx}]
 BasedOnStyles = Apify, ApifyDocs
+Apify.EmDashAvoidance = NO
 ```
 
 ### Console and product copy
@@ -143,6 +148,7 @@ BasedOnStyles = Apify, ApifyDocs
 ```ini
 [copy/**/*.{md,txt}]
 BasedOnStyles = Apify, ApifyUI
+Apify.EmDashAvoidance = NO
 ```
 
 For JSON, TypeScript, or TSX, use a Vale View or an extraction step to isolate
@@ -166,6 +172,7 @@ since the README style already flags every em dash:
 [actors/**/README.md]
 BasedOnStyles = Apify, ApifyContent, ApifyActorReadme
 ApifyContent.EmDashSpacing = NO
+Apify.EmDashAvoidance = NO
 ```
 
 ### Repositories with several content types
@@ -175,9 +182,11 @@ Use path-specific sections when a repository contains several kinds of content:
 ```ini
 [docs/**/*.{md,mdx}]
 BasedOnStyles = Apify, ApifyDocs
+Apify.EmDashAvoidance = NO
 
 [copy/**/*.md]
 BasedOnStyles = Apify, ApifyUI
+Apify.EmDashAvoidance = NO
 
 [blog/**/*.{md,mdx}]
 BasedOnStyles = Apify, ApifyContent
@@ -185,6 +194,7 @@ BasedOnStyles = Apify, ApifyContent
 [actors/**/README.md]
 BasedOnStyles = Apify, ApifyContent, ApifyActorReadme
 ApifyContent.EmDashSpacing = NO
+Apify.EmDashAvoidance = NO
 ```
 
 ## Strictness and overrides

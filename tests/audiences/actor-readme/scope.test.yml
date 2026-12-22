@@ -46,5 +46,12 @@
     "format": "md",
     "input": "The run failed\u2014check the log.",
     "absent": "ApifyContent.EmDashSpacing"
+  },
+  {
+    "name": "Actor README reports a cluster of em dashes only through the ban",
+    "format": "md",
+    "input": "The run — the first one — failed — twice.",
+    "contains": "ApifyActorReadme.ActorReadmeEmDash",
+    "absent": "Apify.EmDashAvoidance"
   }
 ]

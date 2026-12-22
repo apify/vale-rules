@@ -43,5 +43,11 @@
       "Apify.IeEgConfusion"
     ],
     "contains": "Apify.NoCommaAfterEg"
+  },
+  {
+    "name": "content flags a third em dash in a paragraph",
+    "format": "md",
+    "input": "The run — the first one — failed — twice.",
+    "contains": "Apify.EmDashAvoidance"
   }
 ]
